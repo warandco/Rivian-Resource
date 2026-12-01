@@ -74,8 +74,9 @@
     .acc-card-inner { display: flex; gap: 0; }
 
     .acc-card-img {
-      width: 200px;
-      min-height: 200px;
+      width: 220px;
+      aspect-ratio: 4 / 3;
+      align-self: flex-start;
       flex-shrink: 0;
       overflow: hidden;
       background: var(--bg-secondary);
@@ -212,7 +213,7 @@
 
     @media (max-width: 640px) {
       .acc-card-inner { flex-direction: column; }
-      .acc-card-img { width: 100%; min-height: 180px; }
+      .acc-card-img { width: 100%; }
       .acc-card-body { padding: 18px; }
       .acc-review { padding: 18px; }
     }
@@ -227,7 +228,7 @@
       <div class="page-eyebrow">Gear &amp; Accessories</div>
       <h1 class="page-title">Rivian Accessory Reviews</h1>
       <p class="page-sub">Real-world reviews, install impressions, and tested accessories for the R1S, R1T and R2 — each labeled with the models it fits.</p>
-      <p class="page-sub" style="font-size:13px; margin-top:8px; opacity:.8;">This page contains affiliate links. As an Amazon Associate, I earn from qualifying purchases at no additional cost to you.</p>
+      <p style="font-size:11.5px; margin-top:10px; color:var(--text-dim); line-height:1.5;">Contains affiliate links. As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
   </div>
 
