@@ -4,16 +4,16 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Rivian Delivery Checklist — 62-Point Inspection for R2, R1S &amp; R1T</title>
-  <meta name="description" content="Don't sign until you check all 62 items. Owner-built delivery inspection checklist for the Rivian R2, R1S, and R1T — exterior, interior, tech, road test, and active recalls. Takes under an hour."/>
+  <title>Rivian Delivery Checklist — 50-Point Inspection for R2, R1S &amp; R1T</title>
+  <meta name="description" content="Don't sign until you check all 50 items. Owner-built delivery inspection checklist for the Rivian R2, R1S, and R1T — exterior, interior, tech, road test, and active recalls. Takes under an hour."/>
   <link rel="canonical" href="https://www.rivianresource.com/delivery/"/>
-  <meta property="og:title" content="Rivian R2, R1S &amp; R1T Delivery Checklist — 62-Point Inspection Guide"/>
-  <meta property="og:description" content="A 62-point delivery inspection checklist for the Rivian R2, R1S, and R1T. Six sections covering exterior, interior, powertrain, tech, and documentation — designed to complete in under an hour."/>
+  <meta property="og:title" content="Rivian R2, R1S &amp; R1T Delivery Checklist — 50-Point Inspection Guide"/>
+  <meta property="og:description" content="A 50-point delivery inspection checklist for the Rivian R2, R1S, and R1T. Six sections covering exterior, interior, powertrain, tech, and documentation — designed to complete in under an hour."/>
   <meta property="og:image" content="https://www.rivianresource.com/r1s.jpg"/>
   <meta property="og:url" content="https://www.rivianresource.com/delivery/"/>
   <meta property="og:type" content="website"/>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"WebPage","name":"Rivian Delivery Checklist","url":"https://www.rivianresource.com/delivery/","description":"A 62-point delivery inspection checklist for the Rivian R2, R1S, and R1T.","dateModified":"2026-11-15","publisher":{"@type":"Organization","name":"Rivian Resource","url":"https://www.rivianresource.com/"}}
+  {"@context":"https://schema.org","@type":"WebPage","name":"Rivian Delivery Checklist","url":"https://www.rivianresource.com/delivery/","description":"A 50-point delivery inspection checklist for the Rivian R2, R1S, and R1T.","dateModified":"2026-11-15","publisher":{"@type":"Organization","name":"Rivian Resource","url":"https://www.rivianresource.com/"}}
   </script>
   <link rel="icon" type="image/svg+xml" href="/images/logo.svg?v=2">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
@@ -236,6 +236,8 @@
       .model-ct { margin-left: 3px; }
       .print-top-btn { grid-column: 1 / -1; margin-left: 0; justify-content: center; padding: 8px 12px; border-radius: 8px; }
     }
+    .crit-toggle { display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--text-muted); padding:8px 2px 0; cursor:pointer; user-select:none; }
+    .crit-toggle input { width:16px; height:16px; accent-color: var(--green); cursor:pointer; margin:0; }
     .checklist-item.hidden-by-filter { display: none; }
     .checklist-section.hidden-by-filter { display: none; }
     /* ── SECTION CARDS ── */
@@ -697,7 +699,7 @@
 <!-- PROGRESS -->
 <div class="progress-bar-wrap">
   <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-  <div class="progress-label" id="progressLabel">0 / 62</div>
+  <div class="progress-label" id="progressLabel">0 / 50</div>
   <div class="progress-pct" id="progressPct">0%</div>
   <button type="button" class="progress-reset" id="progressReset" onclick="resetChecklist()" aria-label="Reset checklist" hidden><svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-5"/></svg>Reset</button>
 </div>
@@ -709,7 +711,7 @@
     <p class="page-sub"><strong style="color:#fff;">Inspect before you sign</strong> — that's when you have the most leverage. Most items pass in seconds; the point is catching the rare problem while it's still easy to document. Tap each item, flag and photograph anything off, then paste the issue list into a service request in the app.</p>
     <p class="header-ref">Ordered without a referral code? Ask your Rivian Guide to add one before delivery — <a href="/rivian-referral-code/">how it works →</a></p>
     <div class="header-stats">
-      <div class="stat-pill"><strong id="itemsStat">62</strong> items</div>
+      <div class="stat-pill"><strong id="itemsStat">50</strong> items</div>
       <div class="stat-pill"><strong>~45 min</strong> inspection</div>
       <div class="stat-pill"><strong>6</strong> sections</div>
       <div class="stat-pill">Reviewed <strong>Nov 2026</strong></div>
@@ -744,6 +746,7 @@
       <button type="button" class="print-top-btn" id="printTopBtn" onclick="printChecklist()"><svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span id="printTopLabel">Print checklist</span></button>
     </div>
     <div class="model-hint" id="modelHint"></div>
+    <label class="crit-toggle"><input type="checkbox" id="critOnly" onchange="toggleCriticalOnly(this.checked)"> Short on time? Show only <span class="badge badge-critical">Critical</span> items — don't sign without these.</label>
     <div class="print-help" id="printHelpTop" role="status" style="display:none;"><strong>Print menu didn't open?</strong> In Safari, tap the Share button, then <strong>Print</strong>. If you opened this link inside an app (Reddit, Google, Gmail), first tap the compass or "Open in Safari," then print.</div>
     <!-- JUMP NAV -->
     <nav class="jump-nav">
@@ -755,7 +758,7 @@
       <a href="#sec-docs">Recalls &amp; Docs</a>
     </nav>
     <!-- ══════════════════════════════════
-         1. EXTERIOR — 15 items
+         1. EXTERIOR — 14 items
     ═══════════════════════════════════════ -->
     <div class="checklist-section" id="sec-exterior">
       <div class="section-header" onclick="toggleSection('exterior')">
@@ -769,7 +772,7 @@
           </div>
         </div>
         <div class="section-right">
-          <div class="section-progress" id="prog-exterior">0/15</div>
+          <div class="section-progress" id="prog-exterior">0/14</div>
           <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
       </div>
@@ -778,7 +781,7 @@
           <div class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
           <div class="check-content">
             <div class="check-label">Vehicle matches your order confirmation</div>
-            <div class="check-note">Cross-check exterior color, interior color/material, wheel spec, battery pack, and all packages against the window sticker.</div>
+            <div class="check-note">Cross-check exterior color, interior color/material, wheel spec, battery pack, and all packages against the window sticker. If the sticker lists a reinforced underbody shield (standard on Quad, included with All-Terrain) or a tow hitch, look underneath and confirm it’s installed, with the trailer wiring connector present.</div>
           </div>
           <span class="badge badge-critical">Critical</span>
         </div>
@@ -793,16 +796,8 @@
         <div class="checklist-item" data-models="r1t r1s r2" onclick="toggleCheck(this,'exterior')">
           <div class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
           <div class="check-content">
-            <div class="check-label">Paint — no chips, scratches, or swirl marks</div>
-            <div class="check-note">Check all four corners and the hood leading edge in daylight or under the service center lights.</div>
-          </div>
-          <span class="badge badge-important">Important</span>
-        </div>
-        <div class="checklist-item" data-models="r1t r1s r2" onclick="toggleCheck(this,'exterior')">
-          <div class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
-          <div class="check-content">
-            <div class="check-label">Bumpers and body panels match the body color</div>
-            <div class="check-note">Look at the front and rear bumpers next to the fenders in daylight. Bumpers are painted separately from the body, so a shade mismatch is worth checking. Don't accept a "we'll swap it later" promise without it in writing.</div>
+            <div class="check-label">Paint — no chips, scratches, swirls, or color mismatch</div>
+            <div class="check-note">Check all four corners and the hood leading edge in daylight or under the service center lights. Bumpers are painted separately, so compare their shade against the fenders. Don’t accept a “we’ll swap it later” promise without it in writing.</div>
           </div>
           <span class="badge badge-important">Important</span>
         </div>
@@ -828,7 +823,7 @@
             <div class="check-label">Headlights — no condensation, all beam modes work</div>
             <div class="check-note">Check for moisture inside the housing. Test DRL, low beam, and high beam, and watch for a "Low beam lights not working" message.</div>
           </div>
-          <span class="badge badge-critical">Critical</span>
+          <span class="badge badge-important">Important</span>
         </div>
         <div class="checklist-item" data-models="r1t r1s r2" onclick="toggleCheck(this,'exterior')">
           <div class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
@@ -859,14 +854,6 @@
           <div class="check-content">
             <div class="check-label">Undercarriage — no shipping straps or transport blocks left on</div>
             <div class="check-note">Crouch and look under all four corners for transport straps, blocks, loose or hanging panels, and any signs of fluid leaks.</div>
-          </div>
-          <span class="badge badge-critical">Critical</span>
-        </div>
-        <div class="checklist-item" data-models="r1t r1s" onclick="toggleCheck(this,'exterior')">
-          <div class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
-          <div class="check-content">
-            <div class="check-label">Reinforced underbody shield present (if on sticker)</div>
-            <div class="check-note">Standard on Quad and included with the All-Terrain Package. If it's on your window sticker, look underneath and confirm it's actually installed.</div>
           </div>
           <span class="badge badge-important">Important</span>
         </div>
@@ -899,14 +886,6 @@
           <div class="check-content">
             <div class="check-label">Gear Tunnel doors flush and latch easily <span class="model-tag">R1T</span></div>
             <div class="check-note">Open and close both sides. Each door should latch without excessive force and sit flush with the body.</div>
-          </div>
-          <span class="badge badge-important">Important</span>
-        </div>
-        <div class="checklist-item" data-models="r1t r1s r2" onclick="toggleCheck(this,'exterior')">
-          <div class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
-          <div class="check-content">
-            <div class="check-label">Tow hitch and tow package present (if ordered)</div>
-            <div class="check-note">If towing equipment is on your order or window sticker, confirm the hitch receiver is installed and the trailer wiring connector is present.</div>
           </div>
           <span class="badge badge-important">Important</span>
         </div>
@@ -975,7 +954,7 @@
       </div>
     </div>
     <!-- ══════════════════════════════════
-         3. INTERIOR — 15 items
+         3. INTERIOR — 10 items
     ═══════════════════════════════════════ -->
     <div class="checklist-section" id="sec-interior">
       <div class="section-header" onclick="toggleSection('interior')">
@@ -989,7 +968,7 @@
           </div>
         </div>
         <div class="section-right">
-          <div class="section-progress" id="prog-interior">0/15</div>
+          <div class="section-progress" id="prog-interior">0/10</div>
           <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
       </div>
@@ -997,8 +976,8 @@
         <div class="checklist-item" data-models="r1t r1s r2" onclick="toggleCheck(this,'interior')">
           <div class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
           <div class="check-content">
-            <div class="check-label">Trim panels — no gaps, defects, or sharp seams</div>
-            <div class="check-note">Run your hand along all trim edges. A defect in the wood/composite trim is easy to catch this way. Turn on every interior and ambient light while you're at it.</div>
+            <div class="check-label">Trim, gloveboxes, and storage — no gaps, defects, or loose latches</div>
+            <div class="check-note">Run your hand along all trim edges. A defect in the wood/composite trim is easy to catch this way. Turn on every interior and ambient light while you're at it. Open and close every glovebox and storage compartment; the R2 has two gloveboxes.</div>
           </div>
           <span class="badge badge-important">Important</span>
         </div>
@@ -1013,8 +992,8 @@
         <div class="checklist-item" data-models="r1t r1s r2" onclick="toggleCheck(this,'interior')">
           <div class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
           <div class="check-content">
-            <div class="check-label">Powered seat adjustments work in every direction — both fronts</div>
-            <div class="check-note">Test every axis on both front seats. Also test second-row fold/slide, and third-row fold on R1S (if equipped).</div>
+            <div class="check-label">Seats — every power adjustment, heat, and ventilation works</div>
+            <div class="check-note">Test every axis on both front seats, then every heat and ventilation level (as equipped), including heated rear seats. Also test second-row fold/slide, and third-row fold on R1S (if equipped).</div>
           </div>
           <span class="badge badge-important">Important</span>
         </div>
@@ -1045,16 +1024,8 @@
         <div class="checklist-item" data-models="r1t r1s r2" onclick="toggleCheck(this,'interior')">
           <div class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
           <div class="check-content">
-            <div class="check-label">Glovebox(es) open, latch, and stay closed</div>
-            <div class="check-note">Open and close every glovebox and storage compartment. The R2 has dual gloveboxes — check both.</div>
-          </div>
-          <span class="badge badge-important">Important</span>
-        </div>
-        <div class="checklist-item" data-models="r1t r1s r2" onclick="toggleCheck(this,'interior')">
-          <div class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
-          <div class="check-content">
             <div class="check-label">Heat produces warm air quickly</div>
-            <div class="check-note">Set climate to max heat. Warm air should arrive within a few minutes; a long delay is worth flagging before you sign.</div>
+            <div class="check-note">Set climate to max heat. Warm air should arrive within a few minutes; a long delay is worth flagging before you sign. This one’s personal: my own R1S developed a heater fault, so I don’t skip it.</div>
           </div>
           <span class="badge badge-critical">Critical</span>
         </div>
@@ -1069,56 +1040,16 @@
         <div class="checklist-item" data-models="r1t r1s r2" onclick="toggleCheck(this,'interior')">
           <div class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
           <div class="check-content">
-            <div class="check-label">Seat heating and ventilation work (as equipped)</div>
-            <div class="check-note">Test every level on both front seats, plus any heated rear seats (as equipped).</div>
-          </div>
-          <span class="badge badge-note">Note</span>
-        </div>
-        <div class="checklist-item" data-models="r1t r1s r2" onclick="toggleCheck(this,'interior')">
-          <div class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
-          <div class="check-content">
-            <div class="check-label">Rivian Torch present in driver's door — powers on</div>
-            <div class="check-note">The rechargeable Torch comes standard in the driver's door on R1 and on R2 Performance and Premium. Press to eject it and confirm it powers on.</div>
+            <div class="check-label">Included equipment present — Torch, adapters, mats, spare</div>
+            <div class="check-note">Compare against your order and window sticker. Confirm the Rivian Torch is in the driver’s door and powers on (R1, R2 Performance and Premium); the J1772 AC adapter (all 2026+) and, on Quad, the Combo CCS1 DC adapter; the air compressor kit (standard on Quad); floor mats; and the spare, jack and tools if ordered (R1 All-Terrain, R2 optional). These are easy to leave behind in the delivery rush. <a href="/calculator/" onclick="event.stopPropagation()" style="color:var(--green); text-decoration:none; font-weight:600;">Estimate your home charging cost →</a></div>
           </div>
           <span class="badge badge-important">Important</span>
-        </div>
-        <div class="checklist-item" data-models="r1t r1s" onclick="toggleCheck(this,'interior')">
-          <div class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
-          <div class="check-content">
-            <div class="check-label">Air Compressor Kit present with hose and adapters</div>
-            <div class="check-note">If equipped (standard on Quad; on other R1 trims check your window sticker), confirm the air hose kit and adapters are in the vehicle.</div>
-          </div>
-          <span class="badge badge-important">Important</span>
-        </div>
-        <div class="checklist-item" data-models="r1t r1s r2" onclick="toggleCheck(this,'interior')">
-          <div class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
-          <div class="check-content">
-            <div class="check-label">Charging equipment on your order is present</div>
-            <div class="check-note">All 2026+ Rivian vehicles come with a J1772 AC adapter; Quad configurations also include a Combo CCS1 DC adapter. Confirm these — plus any charger or adapters you added to your order — are physically in the vehicle. <a href="/calculator/" onclick="event.stopPropagation()" style="color:var(--green); text-decoration:none; font-weight:600;">Estimate your home charging cost →</a></div>
-          </div>
-          <span class="badge badge-important">Important</span>
-        </div>
-        <div class="checklist-item" data-models="r1t r1s" onclick="toggleCheck(this,'interior')">
-          <div class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
-          <div class="check-content">
-            <div class="check-label">Included items present — floor mats and any kits on your order</div>
-            <div class="check-note">Compare against your order and window sticker. Items like floor mats and kits are easy to leave behind at the service center in the delivery rush.</div>
-          </div>
-          <span class="badge badge-note">Note</span>
         </div>
         <div class="checklist-item" data-models="r1t r1s r2" onclick="toggleCheck(this,'interior')">
           <div class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
           <div class="check-content">
             <div class="check-label">Any ordered accessories accounted for</div>
             <div class="check-note">Camp speaker, crossbars, roof tent, bike rack — verify each is physically in the vehicle. Missing accessories are far harder to chase after you drive away.</div>
-          </div>
-          <span class="badge badge-important">Important</span>
-        </div>
-        <div class="checklist-item" data-models="r1t r1s r2" onclick="toggleCheck(this,'interior')">
-          <div class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
-          <div class="check-content">
-            <div class="check-label">Spare tire kit present (if ordered)</div>
-            <div class="check-note">The R1 All-Terrain Package includes a spare (full-size on R1T); a compact spare is an optional add-on on every R2 trim. If it's on your order, verify the spare, jack and tools are present.</div>
           </div>
           <span class="badge badge-important">Important</span>
         </div>
@@ -1150,13 +1081,13 @@
             <div class="check-label">Screens work — center touchscreen, driver display and rear screen</div>
             <div class="check-note">Tap all corners and edges of the 15.6" center screen (same size on R1 and R2) and look for dead zones or backlight bleed. Confirm the driver display shows speed and range, and on R1 that the rear console screen responds.</div>
           </div>
-          <span class="badge badge-critical">Critical</span>
+          <span class="badge badge-important">Important</span>
         </div>
         <div class="checklist-item" data-models="r1t r1s r2" onclick="toggleCheck(this,'tech')">
           <div class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
           <div class="check-content">
-            <div class="check-label">Every camera view displays clearly on the center screen</div>
-            <div class="check-note">Shift to reverse and confirm the rear view appears promptly, then cycle through every camera view, including the overhead view. Look for blank, distorted or obstructed feeds, and check each lens outside for cracks.</div>
+            <div class="check-label">Every camera view displays clearly — screen and Gear Guard</div>
+            <div class="check-note">Shift to reverse and confirm the rear view appears promptly, then cycle through every camera view, including the overhead view. Look for blank, distorted or obstructed feeds, and check each lens outside for cracks. Then open Gear Guard live view in the app and confirm every feed is clear there too.</div>
           </div>
           <span class="badge badge-critical">Critical</span>
         </div>
@@ -1206,7 +1137,7 @@
             <div class="check-label">No pending recall-related software updates</div>
             <div class="check-note">Confirm there's no pending update in the Rivian app. Several recalls are fixed over the air — e.g. the September 2026 rearview camera recall (26V-597) needs software 2026.23+ on R1 or 2026.31.40+ on R2 — so a pending update can mean an open recall.</div>
           </div>
-          <span class="badge badge-important">Important</span>
+          <span class="badge badge-critical">Critical</span>
         </div>
         <div class="checklist-item" data-models="r1t r1s r2" onclick="toggleCheck(this,'tech')">
           <div class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
@@ -1214,7 +1145,7 @@
             <div class="check-label">Paid upgrades and subscriptions show as active</div>
             <div class="check-note">If you bought Autonomy+, the Performance Upgrade, Connect+ or any other upgrade, confirm it appears as active in the vehicle or the Rivian app before you leave.</div>
           </div>
-          <span class="badge badge-important">Important</span>
+          <span class="badge badge-critical">Critical</span>
         </div>
         <div class="checklist-item" data-models="r1t r1s r2" onclick="toggleCheck(this,'tech')">
           <div class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
@@ -1227,31 +1158,15 @@
         <div class="checklist-item" data-models="r1t r1s r2" onclick="toggleCheck(this,'tech')">
           <div class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
           <div class="check-content">
-            <div class="check-label">All USB-C ports functional — bring a cable and test</div>
-            <div class="check-note">Test the front console and rear ports with your own cable.</div>
-          </div>
-          <span class="badge badge-note">Note</span>
-        </div>
-        <div class="checklist-item" data-models="r1t r1s r2" onclick="toggleCheck(this,'tech')">
-          <div class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
-          <div class="check-content">
-            <div class="check-label">Power outlets work — 120V and 12V</div>
-            <div class="check-note">Plug a phone charger or small device into every 120V outlet and the 12V socket and confirm each one powers on. Check the cabin and the cargo area. 120V outlets may need to be turned on from the center display first.</div>
-          </div>
-          <span class="badge badge-note">Note</span>
-        </div>
-        <div class="checklist-item" data-models="r1t r1s r2" onclick="toggleCheck(this,'tech')">
-          <div class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
-          <div class="check-content">
-            <div class="check-label">Gear Guard camera feeds visible in app with clean images</div>
-            <div class="check-note">Verify every camera feed shows a clear image in the app's live view.</div>
+            <div class="check-label">USB-C ports and power outlets all work</div>
+            <div class="check-note">Bring a cable and test the front console and rear USB-C ports. Plug a small device into every 120V outlet and the 12V socket, in the cabin and cargo area. 120V outlets may need to be turned on from the center display first.</div>
           </div>
           <span class="badge badge-note">Note</span>
         </div>
       </div>
     </div>
     <!-- ══════════════════════════════════
-         5. ROAD TEST — 7 items
+         5. ROAD TEST — 6 items
     ═══════════════════════════════════════ -->
     <div class="checklist-section" id="sec-roadtest">
       <div class="section-header" onclick="toggleSection('roadtest')">
@@ -1265,7 +1180,7 @@
           </div>
         </div>
         <div class="section-right">
-          <div class="section-progress" id="prog-roadtest">0/7</div>
+          <div class="section-progress" id="prog-roadtest">0/6</div>
           <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
       </div>
@@ -1273,8 +1188,8 @@
         <div class="checklist-item" data-models="r1t r1s r2" onclick="toggleCheck(this,'roadtest')">
           <div class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
           <div class="check-content">
-            <div class="check-label">Steering wheel centered when wheels are pointed straight</div>
-            <div class="check-note">Before you move, sit with the wheels straight and check that the spokes are level. An off-center wheel needs an alignment visit to fix — flag it now.</div>
+            <div class="check-label">Alignment — wheel centered and no pull</div>
+            <div class="check-note">Before you move, sit with the wheels straight and check that the steering spokes are level. Then, on a flat straight road, briefly relax your grip. An off-center wheel or a consistent pull both mean an alignment visit, so document it before signing.</div>
           </div>
           <span class="badge badge-important">Important</span>
         </div>
@@ -1283,14 +1198,6 @@
           <div class="check-content">
             <div class="check-label">Air suspension cycles through all height modes (if equipped)</div>
             <div class="check-note">Standard on every R1. Cycle through the ride heights from lowest to highest and confirm full travel each way, with no suspension warnings.</div>
-          </div>
-          <span class="badge badge-important">Important</span>
-        </div>
-        <div class="checklist-item" data-models="r1t r1s r2" onclick="toggleCheck(this,'roadtest')">
-          <div class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
-          <div class="check-content">
-            <div class="check-label">Vehicle tracks straight — no pull to one side</div>
-            <div class="check-note">On a flat, straight road, briefly relax your grip. A consistent pull suggests an alignment issue — easier to document before signing.</div>
           </div>
           <span class="badge badge-important">Important</span>
         </div>
@@ -1329,7 +1236,7 @@
       </div>
     </div>
     <!-- ══════════════════════════════════
-         6. RECALLS & DOCS — 6 items
+         6. RECALLS & DOCS — 4 items
     ═══════════════════════════════════════ -->
     <div class="checklist-section" id="sec-docs">
       <div class="section-header" onclick="toggleSection('docs')">
@@ -1343,7 +1250,7 @@
           </div>
         </div>
         <div class="section-right">
-          <div class="section-progress" id="prog-docs">0/6</div>
+          <div class="section-progress" id="prog-docs">0/4</div>
           <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
       </div>
@@ -1370,7 +1277,7 @@
             <div class="check-label">Any delivery issues photographed with timestamps</div>
             <div class="check-note">Do this before leaving. Timestamped photos document that an issue was present at delivery.</div>
           </div>
-          <span class="badge badge-important">Important</span>
+          <span class="badge badge-critical">Critical</span>
         </div>
         <div class="checklist-item" data-models="r1t r1s r2" onclick="toggleCheck(this,'docs')">
           <div class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
@@ -1378,7 +1285,7 @@
             <div class="check-label">Service request filed in Rivian app for any noted issues</div>
             <div class="check-note">Open a service ticket before you leave so every issue is on record from day one, and ask the delivery specialist to note issues in your delivery paperwork.</div>
           </div>
-          <span class="badge badge-important">Important</span>
+          <span class="badge badge-critical">Critical</span>
         </div>
       </div>
     </div>
@@ -1548,6 +1455,12 @@
 <script>
   const SECTIONS = ['exterior', 'glass', 'interior', 'tech', 'roadtest', 'docs'];
   let currentModel = 'all';
+  let criticalOnly = false;
+  function toggleCriticalOnly(on) {
+    criticalOnly = on;
+    if (typeof gtag === 'function' && on) gtag('event', 'critical_only_view', { model: currentModel });
+    recompute();
+  }
 
   const MODEL_HINTS = {
     all: 'Showing all items. Pick your model to hide checks that don’t apply to it.',
@@ -1570,7 +1483,7 @@
       const items = [...sec.querySelectorAll('.checklist-item')];
       let vis = 0, chk = 0;
       items.forEach(it => {
-        const show = itemMatches(it, currentModel);
+        const show = itemMatches(it, currentModel) && (!criticalOnly || !!it.querySelector('.badge-critical'));
         it.classList.toggle('hidden-by-filter', !show);
         if (show) { vis++; if (it.classList.contains('checked')) chk++; }
       });
@@ -1658,11 +1571,11 @@
     document.querySelectorAll('.checklist-item').forEach((el) => {
       state.push(el.classList.contains('checked') ? 1 : 0);
     });
-    localStorage.setItem('rivian-checklist-v6', JSON.stringify(state));
+    localStorage.setItem('rivian-checklist-v7', JSON.stringify(state));
   }
-  function clearState() { localStorage.removeItem('rivian-checklist-v6'); }
+  function clearState() { localStorage.removeItem('rivian-checklist-v7'); }
   function restoreState() {
-    const saved = localStorage.getItem('rivian-checklist-v6');
+    const saved = localStorage.getItem('rivian-checklist-v7');
     if (!saved) return;
     let state;
     try { state = JSON.parse(saved); } catch (e) { return; }
