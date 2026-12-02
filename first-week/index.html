@@ -850,7 +850,7 @@
           <div class="check-content">
             <div class="check-label">Home charging working</div>
             <div class="check-note">Rivian's Wall Charger delivers 11 kW on a dedicated 60-amp circuit. A NEMA 14-50 outlet gets about 9 kW, and a standard 120V outlet adds roughly 3 miles of range per hour. Use a licensed electrician for any new circuit.</div>
-            <div class="check-pick"><span>My pick:</span> Tesla Wall Connector — <a href="https://link.amazon/B05q8vHsa" target="_blank" rel="noopener noreferrer sponsored">Amazon</a> · <a href="https://shop.tesla.com/product/wall-connector?sku=1517085-02-E" target="_blank" rel="noopener noreferrer">Tesla</a> · <a href="/accessories/#tesla-wall-connector">Review</a></div>
+            <div class="check-pick"><span>My pick:</span> Tesla Wall Connector — <a href="https://link.amazon/B05q8vHsa" target="_blank" rel="noopener noreferrer sponsored">Amazon</a> · <a href="https://shop.tesla.com/product/wall-connector?sku=1517085-02-E" target="_blank" rel="noopener noreferrer">Tesla</a> · <a href="/accessories/#tesla-wall-connector">Review</a> · Compare: <a href="https://link.amazon/B01eEhG4o" target="_blank" rel="noopener noreferrer sponsored" data-product="Rivian Wall Charger">Rivian Wall Charger</a></div>
           </div>
           <span class="badge badge-critical">Priority</span>
         </div>
@@ -1083,7 +1083,7 @@
         <div class="fb-body">
           <div class="fb-name">Tesla Wall Connector <span class="model-tag">NACS R1 &amp; R2</span></div>
         </div>
-        <div class="fb-links"><a href="https://link.amazon/B05q8vHsa" target="_blank" rel="noopener noreferrer sponsored" class="fb-btn">Amazon</a><a href="https://shop.tesla.com/product/wall-connector?sku=1517085-02-E" target="_blank" rel="noopener noreferrer" class="fb-btn">Tesla</a><a href="/accessories/#tesla-wall-connector" class="fb-review">Review</a></div>
+        <div class="fb-links"><a href="https://link.amazon/B05q8vHsa" target="_blank" rel="noopener noreferrer sponsored" class="fb-btn">Amazon</a><a href="https://shop.tesla.com/product/wall-connector?sku=1517085-02-E" target="_blank" rel="noopener noreferrer" class="fb-btn">Tesla</a><a href="https://link.amazon/B01eEhG4o" target="_blank" rel="noopener noreferrer sponsored" data-product="Rivian Wall Charger" class="fb-btn">Rivian Wall Charger</a><a href="/accessories/#tesla-wall-connector" class="fb-review">Review</a></div>
       </div>
       <div class="fb-item">
         <div class="fb-body">
@@ -1252,6 +1252,7 @@
       const n = a.closest('.fb-item') && a.closest('.fb-item').querySelector('.fb-name');
       product = n ? n.firstChild.textContent.trim() : '';
     }
+    if (a.dataset.product) product = a.dataset.product;
     gtag('event', 'affiliate_click', { placement: inline ? 'inline' : 'list', product: product, link_text: a.textContent.trim(), page: location.pathname });
   }, true);
   document.querySelectorAll('.checklist-item a').forEach(a => a.addEventListener('click', e => e.stopPropagation()));
