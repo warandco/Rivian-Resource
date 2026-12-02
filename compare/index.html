@@ -342,7 +342,7 @@
   <div class="compare-page">
 
     <div class="disclaimer">
-      Specifications, pricing, charging speeds, and estimated ranges may change over time and can vary based on wheels, tires, options, software updates, and production revisions. Displayed pricing does not include destination fees (R1S: $1,895 · R2: $1,495), taxes, registration, premium paint colors, interior upgrades, accessories, or optional equipment. R2 Standard (RWD) arrives in 2027; R2 Premium arrives Late 2026; R2 Performance available Spring 2026. R2 Standard range is Rivian's estimated figure, not EPA-rated. Ranges shown for AWD trims are EPA estimates based on standard wheel configurations; actual range varies. Always verify final configuration details directly at Rivian.com before ordering.
+      Specifications, pricing, charging speeds, and estimated ranges may change over time and can vary based on wheels, tires, options, software updates, and production revisions. Displayed pricing does not include destination fees (R1S: $1,895 · R2: $1,495), taxes, registration, premium paint colors, interior upgrades, accessories, or optional equipment. R2 Performance is delivering now; R2 Premium is due late 2026; R2 Standard trims arrive in 2027. R2 fast-charging speed is a tested figure — Rivian doesn't publish a peak rate. R2 Standard range is Rivian's estimated figure, not EPA-rated. Ranges shown for AWD trims are EPA estimates based on standard wheel configurations; actual range varies. Always verify final configuration details directly at Rivian.com before ordering.
     </div>
 
     <!-- BUILDERS -->
@@ -353,33 +353,32 @@
       <div class="builder-card">
         <div class="builder-header">
           <div class="builder-title">R1S Builder</div>
-          <div class="builder-sub">2026 Gen 2 · All configs AWD</div>
+          <div class="builder-sub">2027 · All configs AWD</div>
         </div>
         <div class="builder-content">
 
           <div class="builder-group">
             <div class="builder-label">Drive System</div>
             <select class="builder-select" id="r1sDrive" onchange="onDriveChange()">
-              <option value="dual" selected>Dual Motor</option>
-              <option value="tri">Tri Motor</option>
-              <option value="quad">Quad Motor</option>
+              <option value="dual" selected>Premium — Dual Motor</option>
+              <option value="tri">Performance — Tri Motor</option>
+              <option value="quad">Quad — Quad Motor</option>
             </select>
           </div>
 
           <div class="builder-group">
             <div class="builder-label">Battery Pack</div>
             <select class="builder-select" id="r1sBattery" onchange="updateComparison()">
-              <option value="standard">Standard — 92.5 kWh · 270 mi</option>
-              <option value="large">Large — 108.5 kWh · 329 mi</option>
-              <option value="max" selected>Max — 141.5 kWh · 410 mi</option>
+              <option value="large">Standard — 108.5 kWh · 329 mi</option>
+              <option value="max" selected>Long Range — ~140 kWh · 410 mi (+$7,000)</option>
             </select>
           </div>
 
           <div class="builder-group" id="perfGroup">
-            <div class="builder-label">Performance Upgrade <span style="font-size:10px;color:var(--text-dim);">+$5,000 · Large &amp; Max only</span></div>
+            <div class="builder-label">Power Upgrade <span style="font-size:10px;color:var(--text-dim);">+$5,000 · Premium only</span></div>
             <select class="builder-select" id="r1sPerformance" onchange="updateComparison()">
               <option value="standard">Standard Output — 533 hp · 4.5s 0-60</option>
-              <option value="performance" selected>Performance — 665 hp · 3.4s 0-60</option>
+              <option value="performance" selected>Power Upgrade — 665 hp · 3.4s 0-60</option>
             </select>
           </div>
 
@@ -412,9 +411,9 @@
           <div class="builder-group">
             <div class="builder-label">Trim</div>
             <select class="builder-select" id="r2Trim" onchange="onTrimChange()">
-              <option value="performance" selected>Performance — 656 hp · $57,990 · Spring 2026</option>
+              <option value="performance" selected>Performance — 656 hp · $57,990 · Delivering now</option>
               <option value="premium">Premium — 450 hp · $53,990 · Late 2026</option>
-              <option value="standard">Standard — 350 hp · $48,490 · 2027 (RWD)</option>
+              <option value="standard">Standard Long Range — 350 hp · $48,490 · 2027 (RWD)</option>
             </select>
           </div>
 
@@ -427,7 +426,7 @@
           </div>
 
           <div class="builder-note" id="r2WheelNote">
-            Tow hooks are standard on Performance and Premium trims. Towing requires the optional tow package (~$1,500). R2 Standard includes a tow package option; towing capacity not yet published.
+            Tow hooks are standard on Performance and Premium trims. Towing 4,400 lb requires the optional tow package (~$950). R2 Standard RWD is rated to tow 3,500 lb.
           </div>
 
         </div>
@@ -541,7 +540,7 @@
 
       <div class="compare-row">
         <div class="compare-label">Ground clearance</div>
-        <div class="compare-cell winner">14.9 in (air susp.)</div>
+        <div class="compare-cell winner">Up to 14.7 in (air susp.)</div>
         <div class="compare-cell">9.6 in</div>
       </div>
 
@@ -596,7 +595,7 @@
       <div class="compare-row">
         <div class="compare-label">Curb weight</div>
         <div class="compare-cell" id="r1s-weight"></div>
-        <div class="compare-cell" id="r2-weight">~4,850 lb est.</div>
+        <div class="compare-cell" id="r2-weight">~5,000 lb</div>
       </div>
 
     </div>
@@ -639,7 +638,7 @@
 
 
     <div class="disclaimer" style="margin-top:18px;">
-      Specifications sourced from Rivian.com and official Rivian release materials as of May 2026. R2 Standard range (345 mi) is Rivian's estimated figure; EPA rating not yet published. R2 width reflects mirrors-folded measurement per Rivian's published comparison spec. Always verify at Rivian.com before ordering.
+      Specifications sourced from Rivian.com, official Rivian release materials, and published reviews as of December 2026. R2 Standard range (345 mi) is Rivian's estimated figure; EPA rating not yet published. R2 width reflects mirrors-folded measurement per Rivian's published comparison spec. Always verify at Rivian.com before ordering.
     </div>
 
   </div>
@@ -662,21 +661,21 @@
 
   const PERF_UPGRADE = 5000;
 
-  // Wheel cost adders per drivetrain — source: Rivian configurator May 2026
+  // Wheel cost adders per drivetrain — source: Rivian configurator, updated Dec 2026 for 2027 trims
   const WHEEL_COST = {
     dual: { std: 0, '22range': 1000, '22dark': 2000, '20at': 3700, '20atdark': 5700 },
     tri:  { std: 0, '22range': 1000, '22dark': 1000, '20at': 3700, '20atdark': 4700 },
     quad: { std: 0 },
   };
 
-  // EPA range per drivetrain per wheel — source: Rivian configurator May 2026
+  // EPA range per drivetrain per wheel — source: Rivian configurator, updated Dec 2026 for 2027 trims
   const WHEEL_RANGE = {
     dual: {
       std:       { max: 410, large: 329, standard: 270 },
       '22range': { max: 410, large: 329, standard: 270 },
       '22dark':  { max: 410, large: 329, standard: 270 },
-      '20at':    { max: 289, large: 289, standard: 289 },
-      '20atdark':{ max: 289, large: 289, standard: 289 },
+      '20at':    { max: 370, large: 289, standard: 289 },
+      '20atdark':{ max: 370, large: 289, standard: 289 },
     },
     tri: {
       std: 371, '22range': 371, '22dark': 371, '20at': 329, '20atdark': 329,
@@ -705,7 +704,7 @@
   const R1S_BATTERY = {
     standard: '92.5 kWh',
     large:    '108.5 kWh',
-    max:      '141.5 kWh',
+    max:      '~140 kWh',
   };
 
   // ── R2 SPECS ─────────────────────────────
@@ -719,7 +718,7 @@
       hp: 656, torque: 609, zero60: 3.6, price: 57990,
       drivetrain: 'Dual Motor AWD',
       battery: '~87.9 kWh',
-      charge: '210–217 kW',
+      charge: '~190 kW peak (tested)',
       isRWD: false,
       // Wheels: std=21" Liquid Tungsten (incl, 330 mi EPA), alt=20" Black Sand AT (+$1k, 314 mi EPA)
       stdRange: 330, altRange: 314,
@@ -727,13 +726,13 @@
       altRangeLabel: '314 mi EPA',
       suspension: 'Semi-active suspension',
       towing: '4,400 lb (tow pkg req.)',
-      availability: 'Spring 2026',
+      availability: 'Delivering now',
     },
     premium: {
       hp: 450, torque: 537, zero60: 4.6, price: 53990,
       drivetrain: 'Dual Motor AWD',
       battery: '~87.9 kWh',
-      charge: '210–217 kW',
+      charge: '~190 kW peak (tested)',
       isRWD: false,
       // Wheels: std=20" Bicolor Carbon (incl, 330 mi EPA), alt=21" Liquid Tungsten (+$2k, EPA TBD)
       stdRange: 330, altRange: null,
@@ -754,7 +753,7 @@
       stdRangeLabel: '345 mi est. (not EPA-rated)',
       altRangeLabel: 'Range not yet published',
       suspension: 'Fixed suspension',
-      towing: 'Not yet published',
+      towing: '3,500 lb',
       availability: '2027',
     },
   };
@@ -851,24 +850,24 @@
     const noteEl = document.getElementById('r2WheelNote');
 
     if (trim === 'performance') {
-      subEl.textContent = 'Spring 2026 · Dual Motor AWD · ~87.9 kWh';
+      subEl.textContent = 'Delivering now · Dual Motor AWD · ~87.9 kWh';
       wheelSel.innerHTML = `
         <option value="std" selected>21" Liquid Tungsten All-Season (included · 330 mi EPA)</option>
         <option value="alt">20" Black Sand All-Terrain +$1,000 · 314 mi EPA</option>`;
-      noteEl.textContent = 'Tow hooks standard. Towing 4,400 lb requires optional tow package (~$1,500). Launch Package (limited time) includes tow package, Autonomy+, and Launch Green paint option.';
+      noteEl.textContent = 'Tow hooks standard. Towing 4,400 lb requires optional tow package (~$950). Launch Package (limited time) includes tow package, Autonomy+, and Launch Green paint option.';
     } else if (trim === 'premium') {
       subEl.textContent = 'Late 2026 · Dual Motor AWD · ~87.9 kWh';
       wheelSel.innerHTML = `
         <option value="std" selected>20" Bicolor Carbon All-Season (included · 330 mi EPA)</option>
         <option value="alt">21" Liquid Tungsten All-Season +$2,000 · EPA range not yet published</option>`;
-      noteEl.textContent = 'Tow hooks standard. Towing 4,400 lb requires optional tow package (~$1,500). EPA range on 21" wheel upgrade not yet published by Rivian.';
+      noteEl.textContent = 'Tow hooks standard. Towing 4,400 lb requires optional tow package (~$950). EPA range on 21" wheel upgrade not yet published by Rivian.';
     } else {
       // standard RWD
       subEl.textContent = '2027 · Single Motor RWD · ~87.9 kWh est.';
       wheelSel.innerHTML = `
         <option value="std" selected>19" Machined Graphite All-Season (included · 345 mi est.)</option>
         <option value="alt">20" Bicolor Carbon All-Season +$1,000 · Range not yet published</option>`;
-      noteEl.textContent = 'R2 Standard (RWD Long Range) arrives first half of 2027 at $48,490. Range of 345 mi is Rivian\'s estimate — not yet EPA-rated. Towing capacity not yet published.';
+      noteEl.textContent = 'R2 Standard Long Range (RWD) arrives in 2027 at $48,490; a base Standard RWD ($44,990) and Standard AWD Long Range ($51,990) follow. Range of 345 mi is Rivian\'s estimate, not yet EPA-rated. Rated to tow 3,500 lb.';
     }
     updateComparison();
   }
@@ -893,20 +892,20 @@
       r1sBasePrice = BASE_PRICE.dual[battery];
       if (perf === 'performance' && battery !== 'standard') r1sBasePrice += PERF_UPGRADE;
       r1sBasePrice += (WHEEL_COST.dual[wheels] || 0);
-      r1sPerfLabel = perf === 'performance' && battery !== 'standard' ? 'Performance' : 'Standard Output';
-      r1sConfigLabel = `Dual ${battery.charAt(0).toUpperCase() + battery.slice(1)} · ${r1sPerfLabel} · ${r1sBatteryLabel}`;
+      r1sPerfLabel = perf === 'performance' && battery !== 'standard' ? 'Power Upgrade' : 'Standard Output';
+      r1sConfigLabel = `Premium ${battery === 'max' ? 'Long Range' : 'Standard'} · ${r1sPerfLabel} · ${r1sBatteryLabel}`;
     } else if (drive === 'tri') {
       r1sSpecs = R1S_SPECS.tri.max.performance;
       r1sDrivetrain = 'Tri Motor AWD';
       r1sBatteryLabel = R1S_BATTERY.max;
       r1sBasePrice = BASE_PRICE.tri.max + (WHEEL_COST.tri[wheels] || 0);
-      r1sConfigLabel = `Tri Max · ${r1sBatteryLabel}`;
+      r1sConfigLabel = `Performance (Tri Motor) · ${r1sBatteryLabel}`;
     } else {
       r1sSpecs = R1S_SPECS.quad.max.performance;
       r1sDrivetrain = 'Quad Motor AWD';
       r1sBatteryLabel = R1S_BATTERY.max;
       r1sBasePrice = BASE_PRICE.quad.max;
-      r1sConfigLabel = `Quad Max · ${r1sBatteryLabel}`;
+      r1sConfigLabel = `Quad · ${r1sBatteryLabel}`;
     }
 
     // R1S Range
@@ -1019,7 +1018,7 @@
     // R2 weight — RWD Standard will be lighter
     const r2WeightEl = document.getElementById('r2-weight');
     if (r2WeightEl) {
-      r2WeightEl.textContent = r2.isRWD ? '~4,200 lb est.' : '~4,850 lb est.';
+      r2WeightEl.textContent = r2.isRWD ? '~4,200 lb est.' : '~5,000 lb';
     }
   }
 
