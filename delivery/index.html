@@ -1662,6 +1662,23 @@
     c.appendChild(b); c.appendChild(n); c.appendChild(pn);
   });
 
+  // Affiliate click tracking: where on the page the click happened (inline pick vs. shopping list).
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[rel~="sponsored"]');
+    if (!a || typeof gtag !== 'function') return;
+    const inline = !!a.closest('.checklist-item');
+    let product = '';
+    if (inline) {
+      const pick = a.closest('.check-pick');
+      const label = a.closest('.checklist-item').querySelector('.check-label');
+      product = (pick ? pick.textContent.replace(/^[^:]*:/, '').split(/—|·/)[0].trim() : '') || (label ? label.textContent.trim() : '');
+      if (/^(Amazon|R1|R2)$/.test(product) && label) product = label.textContent.trim();
+    } else {
+      const n = a.closest('.fb-item') && a.closest('.fb-item').querySelector('.fb-name');
+      product = n ? n.firstChild.textContent.trim() : '';
+    }
+    gtag('event', 'affiliate_click', { placement: inline ? 'inline' : 'list', product: product, link_text: a.textContent.trim(), page: location.pathname });
+  }, true);
   restoreState();
   applyIssues();
   applyModelFilter('all');
