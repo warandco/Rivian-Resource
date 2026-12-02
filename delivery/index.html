@@ -420,6 +420,9 @@
       margin-bottom: 4px;
     }
     .done-banner-sub { font-size: 12px; color: rgba(255,255,255,.7); line-height: 1.5; }
+    .done-banner-link { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--green-light); text-decoration: none; }
+    .done-banner-link:hover { text-decoration: underline; }
+    @media print { .done-banner-link { display: none !important; } }
     /* ── OWNER NOTE ── */
     .owner-note {
       background: var(--card);
@@ -1290,6 +1293,7 @@
     <div class="done-banner" id="doneBanner">
       <div class="done-banner-title">&#10003; Inspection Complete</div>
       <div class="done-banner-sub">All items checked. File any open service requests before you drive away — then go enjoy your Rivian.</div>
+      <a href="#first-buys" class="done-banner-link">What I bought in my first week →</a>
     </div>
     <!-- DEFECT LOG SUMMARY -->
     <div class="issues-box" id="issuesBox" aria-live="polite">
