@@ -692,6 +692,11 @@
       .issues-box.visible { display: block !important; background: #fff; border: 1px solid #999; break-inside: avoid; }
       .issues-box h3 { color: #000; }
     }
+    .check-pick { margin-top: 6px; font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+    .check-pick span { font-weight: 700; color: var(--text); margin-right: 2px; }
+    .check-pick a { color: var(--green); font-weight: 600; text-decoration: none; }
+    .check-pick a:hover { text-decoration: underline; }
+    .checklist-item.checked .check-pick { opacity: .6; }
   </style>
 </head>
 <body>
@@ -719,6 +724,7 @@
   <div class="main-col">
     <div class="owner-note">
       <p><strong>Haven't taken delivery yet?</strong> Start with the <a href="/delivery/" style="color:var(--green); text-decoration:none; font-weight:600;">delivery inspection checklist →</a> It covers what to check before you sign.</p>
+      <p style="margin-top:6px; font-size:12px;">Some product links earn me a commission as an Amazon Associate, at no extra cost to you. I only list what I bought and use.</p>
     </div>
     <div class="model-filter" id="modelFilter" role="group" aria-label="Filter checklist by model">
       <span class="model-filter-label">Model</span>
@@ -757,6 +763,7 @@
           <div class="check-content">
             <div class="check-label">Phone key working on every driver's phone</div>
             <div class="check-note">Set it up in the Rivian app, or as a Rivian Digital Key in your phone's wallet on 2025+ vehicles. Then test it for real: walk away and confirm it locks, come back and confirm it unlocks before you touch the handle.</div>
+            <div class="check-pick"><span>How-to:</span> <a href="https://rivian.com/support/article/what-is-rivian-digital-key" target="_blank" rel="noopener noreferrer">Rivian Digital Key setup</a></div>
           </div>
           <span class="badge badge-critical">Priority</span>
         </div>
@@ -824,6 +831,7 @@
           <div class="check-content">
             <div class="check-label">Home charging working</div>
             <div class="check-note">Rivian's Wall Charger delivers 11 kW on a dedicated 60-amp circuit. A NEMA 14-50 outlet gets about 9 kW, and a standard 120V outlet adds roughly 3 miles of range per hour. Use a licensed electrician for any new circuit.</div>
+            <div class="check-pick"><span>My pick:</span> Tesla Wall Connector — <a href="https://link.amazon/B05q8vHsa" target="_blank" rel="noopener noreferrer sponsored">Amazon</a> · <a href="https://shop.tesla.com/product/wall-connector?sku=1517085-02-E" target="_blank" rel="noopener noreferrer">Tesla</a> · <a href="/accessories/#tesla-wall-connector">Review</a></div>
           </div>
           <span class="badge badge-critical">Priority</span>
         </div>
@@ -832,6 +840,7 @@
           <div class="check-content">
             <div class="check-label">Daily charge limit set to 70–80%</div>
             <div class="check-note">Rivian recommends 70–80% for everyday driving and 100% only before long trips, to help preserve the battery. Set it in the Energy app in the vehicle or in the Rivian app.</div>
+            <div class="check-pick"><span>How-to:</span> <a href="https://rivian.com/stories/ev-home-charging-rivian" target="_blank" rel="noopener noreferrer">Rivian's home charging guide</a></div>
           </div>
           <span class="badge badge-important">Recommended</span>
         </div>
@@ -839,7 +848,8 @@
           <div class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
           <div class="check-content">
             <div class="check-label">Charging scheduled for off-peak hours</div>
-            <div class="check-note">If your utility has a cheaper overnight rate, schedule charging around it. The Rivian app's Schedule Recommendation feature can find off-peak times from your utility and update them when rates change. <a href="/calculator/" onclick="event.stopPropagation()" style="color:var(--green); text-decoration:none; font-weight:600;">Estimate your home charging cost →</a></div>
+            <div class="check-note">If your utility has a cheaper overnight rate, schedule charging around it. The Rivian app's Schedule Recommendation feature can find off-peak times from your utility and update them when rates change.</div>
+            <div class="check-pick"><span>Tool:</span> <a href="/calculator/">Estimate your home charging cost</a></div>
           </div>
           <span class="badge badge-important">Recommended</span>
         </div>
@@ -856,6 +866,7 @@
           <div class="check-content">
             <div class="check-label">The right adapter in the vehicle</div>
             <div class="check-note"><strong>R2 and 2026+ R1 (NACS port):</strong> carry a CCS1 adapter for CCS-only stations like Electrify America. Quad configurations include Rivian's own. <strong>2022–2025 R1 (CCS port):</strong> carry a NACS adapter for Tesla Superchargers.</div>
+            <div class="check-pick"><span>My pick:</span> A2Z CCS1 to NACS adapter — <a href="https://link.amazon/B07cGWtrj" target="_blank" rel="noopener noreferrer sponsored">Amazon</a> · <a href="/accessories/#a2z-adapter">Review</a></div>
           </div>
           <span class="badge badge-important">Recommended</span>
         </div>
@@ -891,6 +902,7 @@
           <div class="check-content">
             <div class="check-label">USB drive installed for Gear Guard</div>
             <div class="check-note">Gear Guard saves video only when a drive is installed. Plug it into the center console USB port directly, not through a hub. Owners report a 128 GB minimum, up to 2 TB, and at least 20 MB/s write speed. Format it from the Gear Guard settings screen, which also runs a speed check.</div>
+            <div class="check-pick"><span>My pick:</span> Samsung T7 Shield 1TB — <a href="https://link.amazon/B02RpBHF1" target="_blank" rel="noopener noreferrer sponsored">Amazon</a> · <a href="/accessories/#t7shield-review">Review</a></div>
           </div>
           <span class="badge badge-critical">Priority</span>
         </div>
@@ -926,6 +938,7 @@
           <div class="check-content">
             <div class="check-label">Software up to date</div>
             <div class="check-note">Check the Rivian app for a pending update and install it. Several Rivian recalls are fixed over the air, so a pending update can mean an open recall.</div>
+            <div class="check-pick"><span>Track rollouts:</span> <a href="https://rivianroamer.com" target="_blank" rel="noopener noreferrer">Rivian Roamer</a></div>
           </div>
           <span class="badge badge-critical">Priority</span>
         </div>
@@ -934,6 +947,7 @@
           <div class="check-content">
             <div class="check-label">Autonomy+ trial end date on your calendar</div>
             <div class="check-note">If Autonomy+ wasn't in your order, you get a 60-day trial starting on delivery day. After that it's $49.99/month or $2,500 one-time, and Rivian Rewards points can go toward the one-time purchase. Decide before day 60 rather than after it lapses.</div>
+            <div class="check-pick"><span>Details:</span> <a href="https://rivian.com/support/article/autonomy-plus-upgrade" target="_blank" rel="noopener noreferrer">Rivian's Autonomy+ page</a></div>
           </div>
           <span class="badge badge-important">Recommended</span>
         </div>
@@ -1009,6 +1023,7 @@
           <div class="check-content">
             <div class="check-label">Screen protectors installed</div>
             <div class="check-note">Install before the screens collect scratches and fingerprints.</div>
+            <div class="check-pick"><span>My pick:</span> TWRAPS matte — <a href="https://amzn.to/4d0EwyM" target="_blank" rel="noopener noreferrer sponsored">R1</a> · <a href="https://link.amazon/B09qHexvt" target="_blank" rel="noopener noreferrer sponsored">R2</a> · <a href="/accessories/#twscreen-review">Review</a></div>
           </div>
           <span class="badge badge-note">Optional</span>
         </div>
@@ -1017,6 +1032,7 @@
           <div class="check-content">
             <div class="check-label">Jack pucks in the vehicle</div>
             <div class="check-note">R1s need pucks to be lifted safely, and not every mobile tire service carries them. R2 owners: R1 pucks don't fit.</div>
+            <div class="check-pick"><span>My pick:</span> <a href="https://link.amazon/B03dEUQbk" target="_blank" rel="noopener noreferrer sponsored">Amazon</a> · <a href="/accessories/#spare-review">Review</a></div>
           </div>
           <span class="badge badge-note">Optional</span>
         </div>
@@ -1201,6 +1217,7 @@
     document.querySelectorAll('.checklist-item').forEach(it => { if (itemMatches(it, model)) n++; });
     el.textContent = n;
   });
+  document.querySelectorAll('.checklist-item a').forEach(a => a.addEventListener('click', e => e.stopPropagation()));
   restoreState();
   applyModelFilter('all');
   (function initJumpNav() {
