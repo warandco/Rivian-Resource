@@ -23,6 +23,11 @@
   </url>
 
   <url>
+    <loc>https://www.rivianresource.com/first-week/</loc>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
     <loc>https://www.rivianresource.com/accessories/</loc>
     <priority>0.8</priority>
   </url>
