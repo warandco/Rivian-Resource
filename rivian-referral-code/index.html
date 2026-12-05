@@ -140,6 +140,11 @@
     .mobile-copy-bar-code { font-family:'DM Sans',sans-serif; font-size:16px; font-weight:800; color:#fff; letter-spacing:0.04em; }
     .mobile-copy-bar-perks { font-size:11px; color:#9FE1CB; }
     .mobile-copy-bar-btn { display:flex; align-items:center; gap:6px; background:var(--green-light); color:#0a2e22; border:none; padding:10px 18px; border-radius:var(--radius-sm); font-family:'Figtree',sans-serif; font-size:13px; font-weight:700; cursor:pointer; white-space:nowrap; flex-shrink:0; }
+    .mobile-copy-bar-btn { text-decoration:none; padding:10px 14px; }
+    .mobile-copy-bar .mobile-copy-bar-text { flex:1; min-width:0; }
+    .mobile-copy-bar-perks { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .mobile-copy-bar-actions { display:flex; align-items:center; gap:8px; flex-shrink:0; }
+    .mobile-copy-bar-copy { display:flex; align-items:center; justify-content:center; width:38px; height:38px; background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.25); border-radius:var(--radius-sm); cursor:pointer; }
     .mobile-copy-bar-copied { font-size:12px; color:var(--green-light); font-weight:600; display:none; text-align:center; width:100%; }
     @media (max-width:680px) { .mobile-copy-bar { display:flex; flex-wrap:wrap; } body { padding-bottom:72px; } }
 
@@ -176,9 +181,9 @@
       </div>
 
       <div class="btn-row">
-        <a href="https://rivian.com/configurations/list?reprCode=SCOTT4395475" target="_blank" rel="noopener noreferrer" class="btn-primary">Configure on Rivian →</a>
+        <a href="https://rivian.com/configurations/list?reprCode=SCOTT4395475" target="_blank" rel="noopener noreferrer" class="btn-primary">Start your R1 order — code applied →</a>
       </div>
-      <p style="font-size:13px;color:var(--text-dim);margin-top:14px;">Code applied automatically. Or <button onclick="heroCopy()" style="background:none;border:none;color:var(--green);font-size:13px;font-weight:600;cursor:pointer;padding:0;font-family:inherit;">copy SCOTT4395475</button> to enter manually.</p>
+      <p style="font-size:13px;color:var(--text-dim);margin-top:14px;">Opens Rivian's configurator with SCOTT4395475 already applied. Or <button onclick="heroCopy()" style="background:none;border:none;color:var(--green);font-size:13px;font-weight:600;cursor:pointer;padding:0;font-family:inherit;">copy SCOTT4395475</button> to enter manually.</p>
       <div class="copied-msg" id="heroCopied">✓ Copied — paste SCOTT4395475 at checkout</div>
       <div style="max-width:520px; margin:18px auto 0; padding:12px 16px; background:#fef9ec; border:1px solid rgba(186,117,23,0.25); border-radius:10px; font-size:13.5px; color:var(--text-muted); line-height:1.6; text-align:left;"><strong style="color:var(--text);">Already ordered without a code?</strong> Rivian's terms say codes can't be applied retroactively, but some owners report a Rivian Guide adding one before delivery. It's not guaranteed — if you want to try, call your Guide early and ask about adding SCOTT4395475.</div>
     </div>
@@ -319,12 +324,12 @@
   <div class="mobile-copy-bar" id="mobileCopyBar">
     <div class="mobile-copy-bar-text">
       <div class="mobile-copy-bar-code">SCOTT4395475</div>
-      <div class="mobile-copy-bar-perks">3 months free charging · up to 500 pts</div>
+      <div class="mobile-copy-bar-perks">3 mo. free charging · up to 500 pts</div>
     </div>
-    <button class="mobile-copy-bar-btn" onclick="mobileCopy()">
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-      Copy Code
-    </button>
+    <div class="mobile-copy-bar-actions">
+      <a href="https://rivian.com/configurations/list?reprCode=SCOTT4395475" target="_blank" rel="noopener noreferrer" class="mobile-copy-bar-btn">Apply code →</a>
+      <button type="button" class="mobile-copy-bar-copy" onclick="mobileCopy()" aria-label="Copy code SCOTT4395475"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+    </div>
     <div class="mobile-copy-bar-copied" id="mobileCopied">✓ Copied — paste at checkout</div>
   </div>
 
@@ -332,9 +337,9 @@
   <script src="/shared.js"></script>
   <script>
     /* COPY */
-    function copyToClipboard(cb){navigator.clipboard.writeText('SCOTT4395475').then(()=>{if(typeof gtag==='function')gtag('event','copy_referral_code',{event_category:'engagement'});cb();}).catch(cb);}
+    function copyToClipboard(cb){navigator.clipboard.writeText('SCOTT4395475').then(()=>{if(typeof gtag==='function')gtag('event','copy_referral_code',{event_category:'engagement',method:'button',page_path:location.pathname});cb();}).catch(cb);}
     function heroCopy(){copyToClipboard(()=>{const el=document.getElementById('heroCopied');el.style.display='block';setTimeout(()=>el.style.display='none',4000);});}
-    function mobileCopy(){copyToClipboard(()=>{const bar=document.getElementById('mobileCopyBar'),cp=document.getElementById('mobileCopied');bar.querySelector('.mobile-copy-bar-text').style.display='none';bar.querySelector('.mobile-copy-bar-btn').style.display='none';cp.style.display='block';setTimeout(()=>{bar.querySelector('.mobile-copy-bar-text').style.display='';bar.querySelector('.mobile-copy-bar-btn').style.display='';cp.style.display='none';},3500);});}
+    function mobileCopy(){copyToClipboard(()=>{const bar=document.getElementById('mobileCopyBar'),cp=document.getElementById('mobileCopied');bar.querySelector('.mobile-copy-bar-text').style.display='none';bar.querySelector('.mobile-copy-bar-actions').style.display='none';cp.style.display='block';setTimeout(()=>{bar.querySelector('.mobile-copy-bar-text').style.display='';bar.querySelector('.mobile-copy-bar-actions').style.display='';cp.style.display='none';},3500);});}
 
     /* FAQ */
     function toggleFaq(btn){const item=btn.closest('.faq-item'),isOpen=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(el=>el.classList.remove('open'));if(!isOpen)item.classList.add('open');}

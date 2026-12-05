@@ -13,6 +13,11 @@
   script.src = 'https://www.googletagmanager.com/gtag/js?id=G-SB8DBC8NBQ';
   document.head.appendChild(script);
 
+  // Track the referral code copied by hand (selecting the text), not just via Copy buttons
+  document.addEventListener('copy', function() {
+    var sel = (window.getSelection && String(window.getSelection())) || '';
+    if (sel.indexOf('SCOTT4395475') !== -1) gtag('event', 'copy_referral_code', { method: 'manual', page_path: location.pathname });
+  });
   // Track clicks on any referral link (reprCode) site-wide
   document.addEventListener('click', function(e) {
     var a = e.target.closest && e.target.closest('a[href*="reprCode="]');
