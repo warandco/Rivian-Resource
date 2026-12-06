@@ -61,9 +61,8 @@
 
 
     /* ─── MODEL FILTER + GROUPS ─── */
-    .fit-filter { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
-    .fit-filter-label { font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 14px; color: var(--text); margin-right: 2px; }
-    .fit-empty { font-size: 14px; color: var(--text-dim); margin: 16px 0; }
+    .fit-note-top { font-size: 14px; color: var(--text-muted); background: #fff; border: 1px solid #e6eaee; border-radius: 10px; padding: 11px 14px; line-height: 1.6; }
+    .fit-note-top a { color: var(--green-dark, #155e4a); font-weight: 600; }
     .acc-group { margin-top: 28px; }
     .acc-group-head { margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid #e6eaee; }
     .acc-group-head h2 { font-family: 'DM Sans', sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
@@ -175,13 +174,7 @@
     <div class="acc-layout">
 
       <div>
-        <div class="fit-filter" role="group" aria-label="Filter by model">
-          <span class="fit-filter-label">Fits my Rivian:</span>
-          <button type="button" class="filter-btn active" data-fit="all">All</button>
-          <button type="button" class="filter-btn" data-fit="r1">R1S / R1T</button>
-          <button type="button" class="filter-btn" data-fit="r2">R2</button>
-        </div>
-        <p class="fit-empty" hidden>Nothing here fits that model yet.</p>
+        <p class="fit-note-top">Every item is labeled with the Rivians it fits. <strong>R2 owners:</strong> the <a href="#a2z-adapter">CCS adapter</a>, <a href="#tesla-wall-connector">wall connector</a>, <a href="#t7shield-review">Gear Guard SSD</a> and <a href="#twscreen-review">screen protectors</a> (R2 version) fit your car.</p>
 
         <section class="acc-group" id="essentials">
           <div class="acc-group-head"><h2>Day-one essentials</h2><p>What most new owners need in the first week.</p></div>
@@ -503,33 +496,6 @@
   function openHash(){ var el=location.hash&&document.querySelector(location.hash); var d=el&&el.querySelector('.acc-more'); if(d) d.open=true; }
   openHash(); window.addEventListener('hashchange', openHash);
   document.querySelectorAll('.acc-more').forEach(function(d){ d.addEventListener('toggle', function(){ if(d.open && typeof gtag==='function'){ var c=d.closest('.acc-card'); var t=c&&c.querySelector('.acc-card-title'); gtag('event','review_expand',{product:t?t.textContent.trim():'',page:location.pathname}); } }); });
-})();
-</script>
-<script>
-(function(){
-  var KEY='rr-fit-filter';
-  var btns=document.querySelectorAll('.fit-filter .filter-btn');
-  function apply(fit, track, persist){
-    btns.forEach(function(b){ b.classList.toggle('active', b.dataset.fit===fit); });
-    var shown=0;
-    document.querySelectorAll('.acc-card[data-fits]').forEach(function(c){
-      var ok = fit==='all' || c.dataset.fits.split(' ').indexOf(fit)!==-1;
-      c.style.display = ok ? '' : 'none'; if (ok) shown++;
-    });
-    document.querySelectorAll('.acc-group').forEach(function(g){
-      g.style.display = g.querySelector('.acc-card:not([style*="display: none"])') ? '' : 'none';
-    });
-    document.querySelectorAll('.quick-links-card .resource-row[data-fits]').forEach(function(r){
-      r.style.display = (fit==='all' || r.dataset.fits.split(' ').indexOf(fit)!==-1) ? '' : 'none';
-    });
-    document.querySelector('.fit-empty').hidden = shown>0;
-    if (persist !== false) { try { localStorage.setItem(KEY, fit); } catch(e){} }
-    if (track && typeof gtag==='function') gtag('event','accessory_fit_filter',{model:fit});
-  }
-  btns.forEach(function(b){ b.addEventListener('click', function(){ apply(b.dataset.fit, true); }); });
-  var saved='all'; try { saved=localStorage.getItem(KEY)||'all'; } catch(e){}
-  var fromLink = !!location.hash;
-  apply(fromLink ? 'all' : saved, false, !fromLink);
 })();
 </script>
 </body>
