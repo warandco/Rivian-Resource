@@ -61,135 +61,52 @@
 
     /* ─── ACCESSORY CARD ─── */
     .acc-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+      background: #fff;
+      border: 1px solid #dfe3e8;
+      border-radius: 14px;
+      box-shadow: 0 1px 2px rgba(17,24,39,.04), 0 4px 14px rgba(17,24,39,.05);
+      margin-bottom: 28px;
       overflow: hidden;
-      margin-bottom: 16px;
-      transition: border-color 0.2s ease;
+      transition: border-color .2s ease, box-shadow .2s ease;
+      scroll-margin-top: 80px;
     }
+    .acc-card:hover { border-color: #c9d2db; box-shadow: 0 2px 4px rgba(17,24,39,.05), 0 8px 22px rgba(17,24,39,.07); }
 
-    .acc-card:hover { border-color: var(--border-hover); }
+    .acc-card-inner { display: grid; grid-template-columns: 210px 1fr; gap: 24px; padding: 24px; align-items: start; }
 
-    .acc-card-inner { display: flex; gap: 0; }
+    .acc-card-img { aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; background: #f3f5f7; }
+    .acc-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .acc-card-img img.contain { object-fit: contain; background: #fff; padding: 8px; }
 
-    .acc-card-img {
-      width: 220px;
-      aspect-ratio: 4 / 3;
-      align-self: flex-start;
-      flex-shrink: 0;
-      overflow: hidden;
-      background: var(--bg-secondary);
-    }
-
-    .acc-card-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .acc-card-body { padding: 24px 28px; flex: 1; }
+    .acc-card-body { min-width: 0; }
 
     .tag.fit { background: var(--text, #111827); color: #fff; border-color: transparent; }
-    .fit-note { font-size: 12.5px; color: var(--text-muted); background: var(--bg-secondary, #f5f6f8); border-left: 3px solid var(--green); border-radius: 0 6px 6px 0; padding: 8px 12px; margin: 10px 0 14px; line-height: 1.55; }
-    .acc-card-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
+    .acc-card-meta { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+    .acc-card-title { font-family: 'DM Sans', sans-serif; font-size: 21px; font-weight: 800; color: var(--text); letter-spacing: -0.02em; margin-bottom: 8px; line-height: 1.2; }
+    .acc-card-excerpt { font-size: 15px; color: var(--text-muted); line-height: 1.65; margin-bottom: 12px; }
+    .fit-note { font-size: 13px; color: var(--text-muted); background: #f5f7f9; border-radius: 8px; padding: 9px 12px; margin: 0 0 12px; line-height: 1.55; }
+    .fit-note strong { color: var(--text); }
 
-    .acc-card-title {
-      font-family: 'DM Sans', sans-serif;
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--text);
-      letter-spacing: -0.02em;
-      margin-bottom: 10px;
-      line-height: 1.2;
-    }
+    .acc-verdict { font-size: 14.5px; color: var(--text); line-height: 1.55; margin: 0 0 16px; padding-left: 12px; border-left: 3px solid var(--green); }
+    .acc-verdict span { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--green); margin-bottom: 2px; }
 
-    .acc-card-excerpt {
-      font-size: 15px;
-      color: var(--text-muted);
-      line-height: 1.7;
-      margin-bottom: 18px;
-    }
+    .acc-card-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
 
-    .acc-card-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-
-    /* ─── FULL REVIEW (expanded) ─── */
-    .acc-review {
-      border-top: 1px solid var(--border);
-      padding: 24px 28px;
-      background: var(--bg-secondary);
-    }
-
-    .acc-review p {
-      font-size: 15px;
-      color: var(--text-muted);
-      line-height: 1.8;
-      margin-bottom: 14px;
-    }
-
-    .acc-review p:last-child { margin-bottom: 0; }
-
-    .acc-more { margin-bottom: 14px; }
-    .acc-more summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 14px; color: var(--green-dark, #155e4a); padding: 2px 0; }
-    .acc-more summary::-webkit-details-marker { display: none; }
-    .acc-more summary::after { content: '+'; font-size: 18px; line-height: 1; }
-    .acc-more[open] summary::after { content: '\2212'; }
-    .acc-more[open] summary { margin-bottom: 10px; }
-    .acc-more-body p:last-child { margin-bottom: 0; }
-    .verdict-inline { margin-top: 0 !important; }
+    /* ─── FULL REVIEW (collapsible row inside the card) ─── */
+    .acc-review { border-top: 1px solid #edf0f3; padding: 0 24px; background: #fff; }
+    .acc-review p { font-size: 15px; color: var(--text-muted); line-height: 1.75; margin-bottom: 14px; }
     .acc-review strong { color: var(--text); font-weight: 600; }
+    .acc-more summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 14px; color: var(--green-dark, #155e4a); padding: 14px 0; }
+    .acc-more summary::-webkit-details-marker { display: none; }
+    .acc-more summary::after { content: '+'; font-size: 20px; line-height: 1; color: var(--text-dim); }
+    .acc-more[open] summary::after { content: '\2212'; }
+    .acc-more summary:hover { color: var(--green); }
+    .acc-more-body { padding: 0 0 20px; }
+    .acc-more-body p:last-child { margin-bottom: 0; }
 
-    .acc-review ol {
-      list-style: none;
-      counter-reset: steps;
-      margin: 12px 0;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .acc-review ol li {
-      counter-increment: steps;
-      font-size: 15px;
-      color: var(--text-muted);
-      padding-left: 30px;
-      position: relative;
-      line-height: 1.6;
-    }
-
-    .acc-review ol li::before {
-      content: counter(steps);
-      position: absolute;
-      left: 0;
-      width: 20px;
-      height: 20px;
-      background: var(--green-pale);
-      color: var(--green);
-      border-radius: 50%;
-      font-size: 11px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      top: 2px;
-    }
-
-    .verdict-inline {
-      background: var(--green-dark);
-      border-radius: var(--radius-sm);
-      padding: 14px 18px;
-      margin-top: 16px;
-    }
-
-    .verdict-inline-label { font-size: 10px; font-weight: 600; color: #9FE1CB; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
-    .verdict-inline p { font-size: 14px; color: rgba(255,255,255,0.85); line-height: 1.6; margin: 0 !important; }
+    .acc-review ol { list-style: none; counter-reset: steps; margin: 12px 0; display: flex; flex-direction: column; gap: 8px; }
+    .acc-review ol li { counter-increment: steps; font-size: 15px; color: var(--text-muted); padding-left: 30px; position: relative; line-height: 1.6; }
+    .acc-review ol li::before { content: counter(steps); position: absolute; left: 0; width: 20px; height: 20px; background: var(--green-pale); color: var(--green); border-radius: 50%; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; top: 2px; }
 
     .pro-tip {
       background: var(--green-pale);
@@ -220,10 +137,11 @@
     .acc-sidebar { display: flex; flex-direction: column; gap: 16px; position: sticky; top: 80px; }
 
     @media (max-width: 640px) {
-      .acc-card-inner { flex-direction: column; }
-      .acc-card-img { width: 100%; }
-      .acc-card-body { padding: 18px; }
-      .acc-review { padding: 18px; }
+      .acc-card-inner { grid-template-columns: 1fr; gap: 16px; padding: 16px; }
+      .acc-card-img { aspect-ratio: 16 / 9; }
+      .acc-card-actions .cta-btn { flex: 1 1 auto; text-align: center; }
+      .acc-review { padding: 0 16px; }
+      .acc-card { margin-bottom: 20px; }
     }
   </style>
 </head>
@@ -266,6 +184,7 @@
               <div class="acc-card-title">Samsung T7 Shield 1TB</div>
               <p class="acc-card-excerpt">The go-to recommendation across Rivian forums for Gear Guard storage. Heat-resistant, compact, and recognized by Rivian immediately on first plug-in.</p>
               <p class="fit-note"><strong>R1 &amp; R2:</strong> On the R2, the storage port is the USB-C in the center glove box. R2 owners report some drives aren't recognized with faster USB 3.2 cables — if that happens, try a USB 2.0 USB-C cable.</p>
+              <p class="acc-verdict"><span>Verdict</span>Easy recommendation, especially for owners in hot climates. The Shield variant is worth the small premium.</p>
               <div class="acc-card-actions">
                 <a href="https://link.amazon/B02RpBHF1" target="_blank" rel="sponsored noopener noreferrer" class="cta-btn">View on Amazon</a>
                 <a href="https://amzn.to/4u3v43M" target="_blank" rel="sponsored noopener noreferrer" class="link-btn">90° USB-C Adapters</a>
@@ -284,10 +203,6 @@
             </ol>
             <p>Setup was immediate — Rivian recognized the drive right away without any issues. Everything has worked flawlessly since.</p>
             </div></details>
-            <div class="verdict-inline">
-              <div class="verdict-inline-label">Verdict</div>
-              <p>Easy recommendation, especially for owners in hot climates. The Shield variant is worth the small premium.</p>
-            </div>
           </div>
         </div>
 
@@ -295,7 +210,7 @@
         <div class="acc-card" data-category="charging" id="a2z-adapter">
           <div class="acc-card-inner">
             <div class="acc-card-img">
-              <img src="/images/a2z.jpg" alt="A2Z CCS1 to NACS Adapter">
+              <img class="contain" src="/images/a2z.jpg" alt="A2Z CCS1 to NACS Adapter">
             </div>
             <div class="acc-card-body">
               <div class="acc-card-meta">
@@ -305,6 +220,7 @@
               <div class="acc-card-title">A2Z CCS1 to NACS Adapter</div>
               <p class="acc-card-excerpt">For Rivian owners with a NACS port, a CCS1 adapter is essentially required right now. Every local Adventure Network station I've visited has been CCS1 — this gets you charging without issues.</p>
               <p class="fit-note"><strong>Who needs it:</strong> 2026+ R1S/R1T and every R2 — they have a NACS port. Earlier R1s with a CCS1 port don't need this adapter.</p>
+              <p class="acc-verdict"><span>Verdict</span>Highly recommend. Keep it in the frunk and forget about it until you need it.</p>
               <div class="acc-card-actions">
                 <a href="https://link.amazon/B07cGWtrj" target="_blank" rel="sponsored noopener noreferrer" class="cta-btn">View on Amazon</a>
               </div>
@@ -315,10 +231,6 @@
             <p>Usage is straightforward. Connect the adapter to the charging cable first before plugging into the vehicle. Every session so far has been recognized immediately with charging starting right away.</p>
             <p>I chose the A2Z version based on strong feedback from other Rivian owners, and it's less expensive than the Rivian-branded adapter (currently ~$200). One important note: if an adapter causes damage to the vehicle, Rivian states that damage would not be covered under warranty. I view that as an unlikely scenario, but worth knowing.</p>
             </div></details>
-            <div class="verdict-inline">
-              <div class="verdict-inline-label">Verdict</div>
-              <p>Highly recommend. Keep it in the frunk and forget about it until you need it.</p>
-            </div>
           </div>
         </div>
 
@@ -336,6 +248,7 @@
               <div class="acc-card-title">Tesla Wall Connector</div>
               <p class="acc-card-excerpt">The home Level 2 charger I installed right after delivery. Clean design, easy app, and it does exactly what it's supposed to. Great buy at its usual price, not at the inflated one.</p>
               <p class="fit-note"><strong>Who it fits:</strong> 2026+ R1S/R1T and every R2 plug straight in, since they have a NACS port. Earlier R1s with a CCS1 port would need an adapter, or the Tesla Universal Wall Connector instead.</p>
+              <p class="acc-verdict"><span>Verdict</span>I wouldn't buy it at the inflated price, but when it drops back to a normal level, I'd jump all over it.</p>
               <div class="acc-card-actions">
                 <a href="https://link.amazon/B05q8vHsa" target="_blank" rel="sponsored noopener noreferrer" class="cta-btn">View on Amazon</a>
                 <a href="https://shop.tesla.com/product/wall-connector?sku=1517085-02-E" target="_blank" rel="noopener noreferrer" class="link-btn">Tesla Shop</a>
@@ -351,10 +264,6 @@
             <p>If you're shopping now, compare it with the <a href="https://link.amazon/B01eEhG4o" target="_blank" rel="noopener noreferrer sponsored" data-product="Rivian Wall Charger" class="inline-link">Rivian Wall Charger</a>, which is currently listed for less. I haven't used it, but on paper it charges at the same speed: up to 48 amps, or 11.5 kW, on a dedicated 60-amp circuit. It also has a 24-foot cable and gets software updates over Wi-Fi. The Amazon link is the NACS version, for 2026+ vehicles and the R2. If you have a 2022–2025 R1, get the <a href="https://gearshop.rivian.com/products/rivian-wall-charger-j1772" target="_blank" rel="noopener noreferrer" class="inline-link">J1772 version from Rivian's Gear Shop</a> instead. Given what I said about brand consistency, at today's prices I'd look hard at it.</p>
             <p>Back to the Tesla charger. Here's what I like: it's a very clean design, the app is easy to navigate, and the charger does exactly what it's supposed to do. I've also had to stop at Tesla Superchargers on a few road trips, so it helped to have the Tesla app and an account set up in advance.</p>
             </div></details>
-            <div class="verdict-inline">
-              <div class="verdict-inline-label">Verdict</div>
-              <p>I wouldn't buy it at the inflated price, but when it drops back to a normal level, I'd jump all over it.</p>
-            </div>
           </div>
         </div>
 
@@ -362,7 +271,7 @@
         <div class="acc-card" data-category="charging" id="twcharger-review">
           <div class="acc-card-inner">
             <div class="acc-card-img">
-              <img src="/images/twcharger.jpg" alt="TWRAPS Dual Wireless Phone Charger">
+              <img class="contain" src="/images/twcharger.jpg" alt="TWRAPS Dual Wireless Phone Charger">
             </div>
             <div class="acc-card-body">
               <div class="acc-card-meta">
@@ -372,6 +281,7 @@
               <div class="acc-card-title">TWRAPS Dual Wireless Charger</div>
               <p class="acc-card-excerpt">One of the best additions I've made to the R1S. MagSafe compatibility solves the sliding phone problem entirely. Looks factory installed in the Dark Ash Wood variant.</p>
               <p class="fit-note"><strong>R1 only</strong> (Gen 1 and Gen 2). R2 owners can skip it — the R2's built-in pad already uses magnetic Qi2 charging.</p>
+              <p class="acc-verdict"><span>Verdict</span>5 stars. Huge improvement over the factory setup. Looks great, works reliably, and the cable routing is clean.</p>
               <div class="acc-card-actions">
                 <a href="https://link.amazon/B03d0qu65" target="_blank" rel="sponsored noopener noreferrer" class="cta-btn">View on Amazon</a>
                 <a href="https://amzn.to/4u3v43M" target="_blank" rel="sponsored noopener noreferrer" class="link-btn">90° USB-C Adapters</a>
@@ -388,10 +298,6 @@
               <p>Pick up <a href="https://amzn.to/4u3v43M" target="_blank" rel="sponsored noopener noreferrer">90-degree USB-C adapters</a> for the center console so cables don't stick up awkwardly into the storage area.</p>
             </div>
             </div></details>
-            <div class="verdict-inline">
-              <div class="verdict-inline-label">Verdict</div>
-              <p>5 stars. Huge improvement over the factory setup. Looks great, works reliably, and the cable routing is clean.</p>
-            </div>
           </div>
         </div>
 
@@ -409,6 +315,7 @@
               <div class="acc-card-title">TWRAPS Screen Protectors (Matte)</div>
               <p class="acc-card-excerpt">A cheap, smart way to protect the screens you use every drive. The matte finish hides fingerprints and smudges, and each film fits its screen like a glove.</p>
               <p class="fit-note"><strong>R1 &amp; R2:</strong> TWRAPS makes separate kits. Use the main button for R1S/R1T and the R2 Version link for the R2.</p>
+              <p class="acc-verdict"><span>Verdict</span>The films are perfectly cut and fit each screen like a glove. I highly recommend them, and I wouldn't hesitate to buy them again if I ever need to replace one.</p>
               <div class="acc-card-actions">
                 <a href="https://amzn.to/4d0EwyM" target="_blank" rel="sponsored noopener noreferrer" class="cta-btn">View on Amazon (R1S/R1T)</a>
                 <a href="https://link.amazon/B09qHexvt" target="_blank" rel="sponsored noopener noreferrer" class="link-btn">R2 Version</a>
@@ -427,10 +334,6 @@
               <p>Install during the day. Good natural light makes it much easier to spot dust before it gets trapped under the film.</p>
             </div>
             </div></details>
-            <div class="verdict-inline">
-              <div class="verdict-inline-label">Verdict</div>
-              <p>The films are perfectly cut and fit each screen like a glove. I highly recommend them, and I wouldn't hesitate to buy them again if I ever need to replace one.</p>
-            </div>
           </div>
         </div>
 
@@ -448,6 +351,7 @@
               <div class="acc-card-title">Rivian R1S All-Weather Floor Mats</div>
               <p class="acc-card-excerpt">Two small kids, regular hikes, and a few camping trips a year make these a necessity for me. They fit perfectly, clean up easily, and have been in since delivery day.</p>
               <p class="fit-note"><strong>R1S:</strong> Made for the R1S. Check that the listing matches your seating layout, since captain's chairs change the second-row floor.</p>
+              <p class="acc-verdict"><span>Verdict</span>If your Rivian sees kids, trails, or weather, put these in on day one.</p>
               <div class="acc-card-actions">
                 <a href="https://link.amazon/B05BvXw4X" target="_blank" rel="sponsored noopener noreferrer" class="cta-btn">View on Amazon</a>
               </div>
@@ -458,10 +362,6 @@
             <p>These fit perfectly. They carry the Rivian logo, so they look like they belong in the car, and they're easy to clean.</p>
             <p>They've been installed since the day I took delivery, and I've never been tempted to swap the mats that came with the car back in.</p>
             </div></details>
-            <div class="verdict-inline">
-              <div class="verdict-inline-label">Verdict</div>
-              <p>If your Rivian sees kids, trails, or weather, put these in on day one.</p>
-            </div>
           </div>
         </div>
 
@@ -480,6 +380,7 @@
               <div class="acc-card-title">Compact Spare Tire Kit</div>
               <p class="acc-card-excerpt">Haven't had to use it yet, and I hope I never do. It fits snugly under the rear cargo area and comes with most of the tools you need to swap a tire.</p>
               <p class="fit-note"><strong>R1 only:</strong> This is the R1 kit, and the jack pucks fit R1 lift points. The R2 uses a different jack point, so R1 pucks won't fit.</p>
+              <p class="acc-verdict"><span>Verdict</span>No final verdict until I actually need it. For now, it's peace of mind that stores neatly out of the way.</p>
               <div class="acc-card-actions">
                 <a href="https://gearshop.rivian.com/products/compact-spare-tire" target="_blank" rel="noopener noreferrer" class="cta-btn">Rivian Gear Shop</a>
                 <a href="https://link.amazon/B03dEUQbk" target="_blank" rel="sponsored noopener noreferrer" class="link-btn">Jack Pucks</a>
@@ -495,10 +396,6 @@
               <p>In general, Rivians require jack pucks to be lifted. Here's a <a href="https://link.amazon/B03dEUQbk" target="_blank" rel="sponsored noopener noreferrer">well-reviewed set</a>. Shops like Discount Tire are prepared with these, but I imagine not every mobile maintenance vehicle has them. The Compact Spare Tire Kit doesn't require pucks, though.</p>
             </div>
             </div></details>
-            <div class="verdict-inline">
-              <div class="verdict-inline-label">Verdict</div>
-              <p>No final verdict until I actually need it. For now, it's peace of mind that stores neatly out of the way.</p>
-            </div>
           </div>
         </div>
 
