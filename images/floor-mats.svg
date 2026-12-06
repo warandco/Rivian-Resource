@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Owner photo coming soon">
-  <rect width="400" height="300" fill="#eaf6f0"/>
-  <g fill="none" stroke="#1D9E75" stroke-width="6" stroke-linejoin="round" opacity=".85">
-    <path d="M130 80h140l14 140H116z"/>
-    <path d="M150 115h100M146 145h108M142 175h116" stroke-width="4" opacity=".6"/>
-  </g>
-  <text x="200" y="262" text-anchor="middle" font-family="Figtree, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#155e4a">Owner photo coming soon</text>
-</svg>
