@@ -7,6 +7,11 @@
     e.preventDefault();
     var done = function () {
       if (typeof gtag === 'function') gtag('event', 'copy_referral_code', { event_category: 'engagement', method: 'button', page_path: location.pathname });
+      if (btn.dataset.copiedText) {
+        var orig = btn.textContent; btn.textContent = btn.dataset.copiedText;
+        setTimeout(function () { btn.textContent = orig; }, 3000);
+        return;
+      }
       var card = btn.closest('.g-code');
       var msg = card && card.querySelector('.g-copied');
       if (msg) { msg.style.display = 'block'; setTimeout(function () { msg.style.display = 'none'; }, 4000); }

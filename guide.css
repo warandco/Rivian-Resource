@@ -74,6 +74,11 @@ a { color: var(--green-dark); }
 .g-code-fine { font-size: 13px; color: var(--text-dim); margin-top: 10px; }
 .g-copied { display: none; font-size: 13px; font-weight: 600; color: var(--green-dark); margin-top: 6px; }
 
+/* Quiet inline code line */
+.g-quiet-code { font-size: 14px; color: var(--text-dim); margin: -4px 2px 18px; line-height: 1.6; }
+.g-quiet-code strong { color: var(--text); letter-spacing: .03em; }
+.g-quiet-code a { color: var(--green-dark); font-weight: 600; }
+
 /* Next-step cards */
 .g-next { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 8px; }
 .g-next a { display: block; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; text-decoration: none; color: var(--text); transition: border-color .15s, transform .15s; }
@@ -115,7 +120,7 @@ footer { max-width: 780px; margin: 0 auto; padding: 20px 16px 40px; font-size: 1
   .g-code-value { font-size: 19px; }
 }
 @media print {
-  #site-nav, .top-nav, footer, .g-toolbar button, .g-code, .g-next { display: none !important; }
+  #site-nav, .top-nav, footer, .g-toolbar button, .g-code, .g-quiet-code, .g-next { display: none !important; }
   body { background: #fff; }
   .g-header { background: #fff; padding: 0 0 10px; }
   .g-title { color: #000; font-size: 22px; }
