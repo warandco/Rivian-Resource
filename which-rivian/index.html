@@ -22,7 +22,43 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@600;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/shared.css">
-  <link rel="stylesheet" href="/guide.css">
+  <link rel="stylesheet" href="/guide.css?v=3">
+  <style>
+    .g-picker { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px 20px 20px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(17,24,39,.04); }
+    .g-picker-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 4px; }
+    .g-picker h2 { font-family: 'DM Sans', sans-serif; font-size: 21px; font-weight: 800; }
+    .g-picker-progress { font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 700; color: var(--green-dark); white-space: nowrap; }
+    .g-picker-intro { font-size: 14px; color: var(--text-dim); margin-bottom: 18px; }
+    .g-q { margin-bottom: 18px; }
+    .g-q-label { font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 15px; color: var(--text); margin-bottom: 8px; }
+    .g-q-num { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--green-pale); color: var(--green-dark); font-size: 12px; font-weight: 800; margin-right: 7px; vertical-align: 1px; transition: background .15s, color .15s; }
+    .g-q.answered .g-q-num { background: var(--green); color: #fff; }
+    .g-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+    .g-opt { -webkit-appearance: none; appearance: none; position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; font-family: 'Figtree', sans-serif; background: #fff; border: 1.5px solid var(--border); border-radius: 10px; padding: 11px 36px 11px 14px; cursor: pointer; color: var(--text); transition: border-color .15s, background .15s, box-shadow .15s; }
+    .g-opt:hover { border-color: #9fd8c1; box-shadow: 0 2px 8px rgba(29,158,117,.08); }
+    .g-opt:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+    .g-opt-main { font-weight: 700; font-size: 15px; line-height: 1.3; }
+    .g-opt-sub { font-size: 12.5px; color: var(--text-dim); line-height: 1.35; }
+    .g-opt::after { content: ''; position: absolute; right: 12px; top: 50%; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%; border: 1.5px solid var(--border); background: #fff; transition: all .15s; }
+    .g-opt[aria-pressed="true"] { border-color: var(--green); background: var(--green-pale); box-shadow: 0 0 0 1px var(--green) inset; }
+    .g-opt[aria-pressed="true"]::after { border-color: var(--green); background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/11px no-repeat; }
+    .g-result { display: none; margin-top: 4px; background: var(--green-pale); border: 1px solid #bfe5d4; border-radius: 12px; padding: 18px 18px 16px; }
+    .g-result.show { display: block; animation: gfade .25s ease-out; }
+    @keyframes gfade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .g-result-label { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--green-dark); }
+    .g-result-model { font-family: 'DM Sans', sans-serif; font-size: 26px; font-weight: 800; margin: 2px 0 8px; }
+    .g-result ul { padding-left: 18px; margin-bottom: 14px; }
+    .g-result li { font-size: 14.5px; color: var(--text-muted); margin-bottom: 5px; }
+    .g-result-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .g-result-ref { font-size: 13px; color: var(--text-dim); margin-top: 12px; }
+    .g-result-ref a { color: var(--green-dark); font-weight: 600; }
+    .g-model-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 6px; }
+    .g-model { border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
+    .g-model-name { font-family: 'DM Sans', sans-serif; font-weight: 800; font-size: 17px; }
+    .g-model-price { font-size: 13px; color: var(--green-dark); font-weight: 700; margin-bottom: 6px; }
+    .g-model p { font-size: 14px; margin-bottom: 8px; }
+    @media (max-width: 520px) { .g-opts { grid-template-columns: 1fr 1fr; } .g-q[data-q="tow"] .g-opts, .g-q[data-q="budget"] .g-opts { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
 <div id="site-nav"></div>
@@ -39,37 +75,40 @@
 <main class="g-wrap">
 
   <section class="g-picker" id="picker">
-    <h2>Find your Rivian</h2>
-    <p class="g-picker-intro">Pick one answer per question. Your recommendation appears when all four are answered.</p>
+    <div class="g-picker-head">
+      <h2>Find your Rivian</h2>
+      <span class="g-picker-progress" id="pickProgress">0 of 4</span>
+    </div>
+    <p class="g-picker-intro">Tap one answer for each question. Your recommendation appears after the fourth.</p>
 
     <div class="g-q" data-q="body">
-      <div class="g-q-label">1. Truck or SUV?</div>
+      <div class="g-q-label"><span class="g-q-num">1</span>Truck or SUV?</div>
       <div class="g-opts">
-        <button type="button" class="g-opt" data-v="suv" aria-pressed="false">SUV</button>
-        <button type="button" class="g-opt" data-v="truck" aria-pressed="false">Pickup truck</button>
+        <button type="button" class="g-opt" data-v="suv" aria-pressed="false"><span class="g-opt-main">SUV</span><span class="g-opt-sub">R2 or R1S</span></button>
+        <button type="button" class="g-opt" data-v="truck" aria-pressed="false"><span class="g-opt-main">Pickup truck</span><span class="g-opt-sub">R1T</span></button>
       </div>
     </div>
     <div class="g-q" data-q="seats">
-      <div class="g-q-label">2. How many seats do you need?</div>
+      <div class="g-q-label"><span class="g-q-num">2</span>How many seats do you need?</div>
       <div class="g-opts">
-        <button type="button" class="g-opt" data-v="5" aria-pressed="false">5 or fewer</button>
-        <button type="button" class="g-opt" data-v="7" aria-pressed="false">6 or 7</button>
+        <button type="button" class="g-opt" data-v="5" aria-pressed="false"><span class="g-opt-main">5 or fewer</span><span class="g-opt-sub">Two rows</span></button>
+        <button type="button" class="g-opt" data-v="7" aria-pressed="false"><span class="g-opt-main">6 or 7</span><span class="g-opt-sub">Third row</span></button>
       </div>
     </div>
     <div class="g-q" data-q="tow">
-      <div class="g-q-label">3. Heaviest thing you'll tow?</div>
+      <div class="g-q-label"><span class="g-q-num">3</span>Heaviest thing you'll tow?</div>
       <div class="g-opts">
-        <button type="button" class="g-opt" data-v="light" aria-pressed="false">Nothing, or under 4,400 lb</button>
-        <button type="button" class="g-opt" data-v="mid" aria-pressed="false">4,400–7,700 lb</button>
-        <button type="button" class="g-opt" data-v="heavy" aria-pressed="false">Over 7,700 lb</button>
+        <button type="button" class="g-opt" data-v="light" aria-pressed="false"><span class="g-opt-main">Under 4,400 lb</span><span class="g-opt-sub">Nothing, bikes, small trailer</span></button>
+        <button type="button" class="g-opt" data-v="mid" aria-pressed="false"><span class="g-opt-main">4,400–7,700 lb</span><span class="g-opt-sub">Boat, mid-size camper</span></button>
+        <button type="button" class="g-opt" data-v="heavy" aria-pressed="false"><span class="g-opt-main">Over 7,700 lb</span><span class="g-opt-sub">Large travel trailer</span></button>
       </div>
     </div>
     <div class="g-q" data-q="budget">
-      <div class="g-q-label">4. Budget, before options?</div>
+      <div class="g-q-label"><span class="g-q-num">4</span>Budget, before options?</div>
       <div class="g-opts">
-        <button type="button" class="g-opt" data-v="low" aria-pressed="false">Under $60k</button>
-        <button type="button" class="g-opt" data-v="mid" aria-pressed="false">$60k–$90k</button>
-        <button type="button" class="g-opt" data-v="high" aria-pressed="false">Over $90k</button>
+        <button type="button" class="g-opt" data-v="low" aria-pressed="false"><span class="g-opt-main">Under $60k</span></button>
+        <button type="button" class="g-opt" data-v="mid" aria-pressed="false"><span class="g-opt-main">$60k–$90k</span></button>
+        <button type="button" class="g-opt" data-v="high" aria-pressed="false"><span class="g-opt-main">Over $90k</span></button>
       </div>
     </div>
 
@@ -169,7 +208,10 @@
       var b = e.target.closest('.g-opt'); if (!b) return;
       q.querySelectorAll('.g-opt').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
       answers[q.dataset.q] = b.dataset.v;
-      if (Object.keys(answers).length === qs.length) show(pick(answers));
+      q.classList.add('answered');
+      var n = Object.keys(answers).length;
+      document.getElementById('pickProgress').textContent = n === qs.length ? 'Done' : n + ' of ' + qs.length;
+      if (n === qs.length) show(pick(answers));
     });
   });
 
@@ -211,6 +253,6 @@
 })();
 </script>
 <script src="/nav-init.js"></script>
-<script src="/guide.js"></script>
+<script src="/guide.js?v=3"></script>
 </body>
 </html>
