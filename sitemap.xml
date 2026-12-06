@@ -34,6 +34,16 @@
 
 
   <url>
+    <loc>https://www.rivianresource.com/which-rivian/</loc>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.rivianresource.com/r2-buying-guide/</loc>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
     <loc>https://www.rivianresource.com/r1s-buying-guide/</loc>
     <priority>0.8</priority>
   </url>

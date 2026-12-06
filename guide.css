@@ -106,6 +106,31 @@ a { color: var(--green-dark); }
 .g-toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
 .g-progress { font-family: 'DM Sans', sans-serif; font-weight: 800; color: var(--green-dark); font-size: 14px; margin-right: auto; }
 
+/* Picker (which-rivian) */
+.g-picker { background: var(--card); border: 1.5px solid var(--green); border-radius: var(--radius); padding: 20px 20px 18px; margin-bottom: 16px; }
+.g-picker h2 { font-family: 'DM Sans', sans-serif; font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+.g-picker-intro { font-size: 14px; color: var(--text-dim); margin-bottom: 14px; }
+.g-q { margin-bottom: 14px; }
+.g-q-label { font-weight: 700; font-size: 14px; margin-bottom: 7px; }
+.g-opts { display: flex; flex-wrap: wrap; gap: 7px; }
+.g-opt { font-family: 'Figtree', sans-serif; font-size: 14px; font-weight: 600; padding: 8px 13px; border-radius: 20px; border: 1.5px solid var(--border); background: #fff; color: var(--text-muted); cursor: pointer; transition: border-color .15s, background .15s; }
+.g-opt:hover { border-color: var(--green); }
+.g-opt[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+.g-result { display: none; margin-top: 6px; background: var(--green-pale); border: 1px solid #bfe5d4; border-radius: var(--radius); padding: 16px 18px; }
+.g-result.show { display: block; }
+.g-result-label { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--green-dark); }
+.g-result-model { font-family: 'DM Sans', sans-serif; font-size: 22px; font-weight: 800; margin: 2px 0 8px; }
+.g-result ul { padding-left: 18px; margin-bottom: 12px; }
+.g-result li { font-size: 14px; color: var(--text-muted); margin-bottom: 4px; }
+.g-result-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.g-result-ref { font-size: 13px; color: var(--text-dim); margin-top: 10px; }
+.g-result-ref a { color: var(--green-dark); font-weight: 600; }
+.g-model-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 6px; }
+.g-model { border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
+.g-model-name { font-family: 'DM Sans', sans-serif; font-weight: 800; font-size: 17px; }
+.g-model-price { font-size: 13px; color: var(--green-dark); font-weight: 700; margin-bottom: 6px; }
+.g-model p { font-size: 14px; margin-bottom: 8px; }
+
 /* Sources */
 .g-sources { font-size: 13px; color: var(--text-dim); }
 .g-sources li { font-size: 13px; color: var(--text-dim); }
