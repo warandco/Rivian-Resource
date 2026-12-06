@@ -187,7 +187,7 @@
         <div>
           <div class="hero-eyebrow">Independent · Not affiliated with Rivian</div>
           <h1 class="hero-title">The latest <em>Rivian news</em>, plus the tools to buy and own one right.</h1>
-          <p class="hero-sub">Rivian headlines from the sources that cover it best, a delivery checklist that catches problems before you sign, and a directory of the best tools the Rivian community has built.</p>
+          <p class="hero-sub">Rivian headlines from established auto and EV outlets, an honest R1S buying guide, a delivery checklist that catches problems before you sign, and a directory of the best tools the Rivian community has built.</p>
           <div class="hero-cta-row">
             <a href="#digest" class="btn-primary">Latest news &darr;</a>
             <a href="/delivery/" class="btn-secondary">Delivery checklist</a>
@@ -236,7 +236,7 @@
               <h2 class="digest-title">Latest Rivian News</h2>
               <span class="digest-date" id="newsUpdated"></span>
             </div>
-            <p class="digest-intro">The latest Rivian headlines from leading EV news outlets. Links open the original story.</p>
+            <p class="digest-intro">The latest Rivian headlines from established auto and EV outlets. Links open the original story.</p>
             <ul class="news-list" id="newsList" aria-live="polite">
               <li class="news-loading">Loading headlines…</li>
             </ul>
@@ -390,7 +390,7 @@
               <button class="copy-btn" type="button" onclick="copyCode(this)">Copy</button>
             </div>
             <a href="https://rivian.com/configurations/list?reprCode=SCOTT4395475" target="_blank" rel="noopener noreferrer" style="display:block; text-align:center; margin:10px 0 8px; padding:9px 12px; background:var(--green, #1D9E75); color:#fff; font-weight:700; font-size:13px; border-radius:7px; text-decoration:none;">Configure on Rivian &rarr;</a>
-            <div style="font-size:11px; color:var(--text-dim); line-height:1.5; margin-bottom:8px;">Code applies automatically. Already ordered without one? Ask your Rivian Guide to add it before delivery.</div>
+            <div style="font-size:11px; color:var(--text-dim); line-height:1.5; margin-bottom:8px;">Code applies automatically. Enter it before you confirm: Rivian's terms say codes can't be added after ordering.</div>
             <a href="/rivian-referral-code/" class="ref-more">How referral rewards work &rarr;</a>
           </div>
 
@@ -439,7 +439,7 @@
         .then(data => {
           if (!data.items || !data.items.length) return showFallback();
           list.innerHTML = '';
-          data.items.forEach(item => {
+          data.items.slice(0, 8).forEach(item => {
             const li = document.createElement('li');
             li.className = 'news-item';
             const a = document.createElement('a');
