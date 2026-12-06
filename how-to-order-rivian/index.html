@@ -40,7 +40,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@600;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/shared.css">
-  <link rel="stylesheet" href="/guide.css?v=3">
+  <link rel="stylesheet" href="/guide.css?v=4">
 </head>
 <body>
 <div id="site-nav"></div>
@@ -50,7 +50,7 @@
     <div class="g-eyebrow">Buying guide · R2, R1S &amp; R1T</div>
     <h1 class="g-title">How to order a Rivian, step by step</h1>
     <p class="g-sub">The whole process, from demo drive to delivery day, including the two moments you can't undo: confirming your order and skipping the referral code.</p>
-    <p class="g-meta">Process and offers checked Dec 6, 2026. Confirm details with <a href="https://rivian.com/offers" rel="noopener" target="_blank">Rivian</a> or your Guide.<br>Written by an R1S owner · <a href="/about/">About this site</a></p>
+    <p class="g-meta">Process and offers checked <span data-r="meta.checked">Dec 6, 2026</span>. Confirm details with <a href="https://rivian.com/offers" rel="noopener" target="_blank">Rivian</a> or your Guide.<br>Written by an R1S owner · <a href="/about/">About this site</a></p>
   </div>
 </header>
 
@@ -96,7 +96,11 @@
   <section class="g-section" id="step-3">
     <h2><span class="g-step-num">3</span>Check current offers</h2>
     <p>Rivian posts its current financing rates, lease deals, and discounts at <a href="https://rivian.com/offers" rel="noopener" target="_blank">rivian.com/offers</a>. Offers usually require both ordering <em>and taking delivery</em> by a deadline, often month-end, so an in-stock vehicle may be the only way to qualify.</p>
-    <p>As of December 2026, Rivian is taking $2,000–$8,000 off remaining 2026 R1 inventory and offering promotional APRs on select builds, with ordering and delivery required by December 31. Details change monthly. Read the offer terms on Rivian's page, not a summary.</p>
+    <div class="g-offers" data-offers>
+      <div class="g-offers-label">Rivian's current offers</div>
+      <p class="g-offers-fallback">Offers change monthly, often with order-and-deliver-by deadlines. See what's running now at <a href="https://rivian.com/offers" rel="noopener" target="_blank">rivian.com/offers</a>.</p>
+    </div>
+    <p>Details change monthly. Read the offer terms on Rivian's page, not a summary.</p>
     <div class="g-note"><strong>Ask before you stack.</strong> Rivian's rewards terms say rewards aren't combined with other promotional offers unless an offer says otherwise. If a current deal matters to you, ask your Rivian Guide whether it works alongside a referral code before you confirm.</div>
   </section>
 
@@ -224,6 +228,6 @@
   <p style="margin-top:8px;">Independent owner resource · Not affiliated with Rivian Automotive, Inc.</p>
 </footer>
 <script src="/nav-init.js"></script>
-<script src="/guide.js?v=3"></script>
+<script src="/guide.js?v=4"></script>
 </body>
 </html>

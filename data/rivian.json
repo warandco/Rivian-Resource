@@ -1,0 +1,33 @@
+{
+  "_readme": "Single source of truth for prices, availability and the 'checked' date on the buyer guide pages. Edit a value here and commit: a GitHub Action updates every page that shows it. Prices exclude destination. Derived values (price gaps) are calculated automatically.",
+  "meta": {
+    "checked": "Dec 6, 2026"
+  },
+  "prices": {
+    "r1s.premium": "$83,990",
+    "r1s.premium_lr": "$90,990",
+    "r1s.performance": "$106,990",
+    "r1s.quad": "$121,990",
+    "r1t.premium": "$79,990",
+    "r1.power_upgrade": "$5,000",
+    "r1.destination": "$1,895",
+    "r2.performance": "$57,990",
+    "r2.premium": "$53,990",
+    "r2.standard_lr": "$48,490",
+    "r2.standard": "$44,990",
+    "r2.destination": "$1,495"
+  },
+  "availability": {
+    "r2.performance": "Delivering now",
+    "r2.premium": "Late 2026",
+    "r2.standard_lr": "First half 2027",
+    "r2.standard": "Later 2027"
+  },
+  "derived": {
+    "r1.long_range_add": "r1s.premium_lr - r1s.premium",
+    "gap.r1s_perf_vs_premium_lr": "r1s.performance - r1s.premium_lr",
+    "gap.r1s_premium_lr_vs_r2_perf": "r1s.premium_lr - r2.performance",
+    "gap.r2_perf_vs_premium": "r2.performance - r2.premium",
+    "r2.performance_otd": "r2.performance + r2.destination"
+  }
+}

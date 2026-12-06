@@ -343,7 +343,7 @@
   <div class="compare-page">
 
     <div class="disclaimer">
-      Specifications, pricing, charging speeds, and estimated ranges may change over time and can vary based on wheels, tires, options, software updates, and production revisions. Displayed pricing does not include destination fees (R1S: $1,895 · R2: $1,495), taxes, registration, premium paint colors, interior upgrades, accessories, or optional equipment. R2 Performance is delivering now; R2 Premium is due late 2026; R2 Standard trims arrive in 2027. R2 fast-charging speed is a tested figure — Rivian doesn't publish a peak rate. R2 Standard range is Rivian's estimated figure, not EPA-rated. Ranges shown for AWD trims are EPA estimates based on standard wheel configurations; actual range varies. Always verify final configuration details directly at Rivian.com before ordering.
+      Specifications, pricing, charging speeds, and estimated ranges may change over time and can vary based on wheels, tires, options, software updates, and production revisions. Displayed pricing does not include destination fees (R1S: <span data-r="r1.destination">$1,895</span> · R2: <span data-r="r2.destination">$1,495</span>), taxes, registration, premium paint colors, interior upgrades, accessories, or optional equipment. R2 Performance is delivering now; R2 Premium is due late 2026; R2 Standard trims arrive in 2027. R2 fast-charging speed is a tested figure — Rivian doesn't publish a peak rate. R2 Standard range is Rivian's estimated figure, not EPA-rated. Ranges shown for AWD trims are EPA estimates based on standard wheel configurations; actual range varies. Always verify final configuration details directly at Rivian.com before ordering.
     </div>
 
     <!-- BUILDERS -->
@@ -371,12 +371,12 @@
             <div class="builder-label">Battery Pack</div>
             <select class="builder-select" id="r1sBattery" onchange="updateComparison()">
               <option value="large">Standard — 108.5 kWh · 329 mi</option>
-              <option value="max" selected>Long Range — ~140 kWh · 410 mi (+$7,000)</option>
+              <option value="max" selected>Long Range — ~140 kWh · 410 mi (+<span data-r="r1.long_range_add">$7,000</span>)</option>
             </select>
           </div>
 
           <div class="builder-group" id="perfGroup">
-            <div class="builder-label">Power Upgrade <span style="font-size:10px;color:var(--text-dim);">+$5,000 · Premium only</span></div>
+            <div class="builder-label">Power Upgrade <span style="font-size:10px;color:var(--text-dim);">+<span data-r="r1.power_upgrade">$5,000</span> · Premium only</span></div>
             <select class="builder-select" id="r1sPerformance" onchange="updateComparison()">
               <option value="standard">Standard Output — 533 hp · 4.5s 0-60</option>
               <option value="performance" selected>Power Upgrade — 665 hp · 3.4s 0-60</option>
@@ -412,9 +412,9 @@
           <div class="builder-group">
             <div class="builder-label">Trim</div>
             <select class="builder-select" id="r2Trim" onchange="onTrimChange()">
-              <option value="performance" selected>Performance — 656 hp · $57,990 · Delivering now</option>
-              <option value="premium">Premium — 450 hp · $53,990 · Late 2026</option>
-              <option value="standard">Standard Long Range — 350 hp · $48,490 · 2027 (RWD)</option>
+              <option value="performance" selected>Performance — 656 hp · <span data-r="r2.performance">$57,990</span> · Delivering now</option>
+              <option value="premium">Premium — 450 hp · <span data-r="r2.premium">$53,990</span> · Late 2026</option>
+              <option value="standard">Standard Long Range — 350 hp · <span data-r="r2.standard_lr">$48,490</span> · 2027 (RWD)</option>
             </select>
           </div>
 

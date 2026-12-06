@@ -1,0 +1,43 @@
+name: Apply Rivian data to pages
+
+# When data/rivian.json changes (edited on GitHub, from your phone, or by the weekly
+# check), this rewrites every price, availability date and "checked" date on the site.
+on:
+  push:
+    branches: [main]
+    paths: ['data/rivian.json']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Apply data
+        run: python3 scripts/apply_data.py
+      - name: Commit updated pages
+        run: |
+          if git diff --quiet; then
+            echo "No page changes."
+            echo "CHANGED=0" >> "$GITHUB_ENV"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Apply data/rivian.json to pages"
+            git push
+            echo "CHANGED=1" >> "$GITHUB_ENV"
+          fi
+      - name: Rebuild GitHub Pages
+        if: env.CHANGED == '1'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages build request not needed or not supported; the push will trigger it."

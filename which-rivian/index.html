@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@600;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/shared.css">
-  <link rel="stylesheet" href="/guide.css?v=3">
+  <link rel="stylesheet" href="/guide.css?v=4">
   <style>
     .g-picker { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px 20px 20px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(17,24,39,.04); }
     .g-picker-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 4px; }
@@ -89,7 +89,7 @@
     <div class="g-eyebrow">Buying guide · Every Rivian</div>
     <h1 class="g-title">Which Rivian should you buy?</h1>
     <p class="g-sub">R2, R1S, or R1T. Answer four questions for a recommendation, or skip to the side-by-side.</p>
-    <p class="g-meta">Prices and specs checked Dec 6, 2026. Confirm at <a href="https://rivian.com" rel="noopener" target="_blank">rivian.com</a> before ordering.<br>Written by a Rivian owner · <a href="/about/">About this site</a></p>
+    <p class="g-meta">Prices and specs checked <span data-r="meta.checked">Dec 6, 2026</span>. Confirm at <a href="https://rivian.com" rel="noopener" target="_blank">rivian.com</a> before ordering.<br>Written by a Rivian owner · <a href="/about/">About this site</a></p>
   </div>
 </header>
 
@@ -152,7 +152,7 @@
         <thead><tr><th></th><th>R2</th><th>R1S</th><th>R1T</th></tr></thead>
         <tbody>
           <tr><td>Type</td><td>Mid-size SUV</td><td>Full-size 3-row SUV</td><td>Pickup truck</td></tr>
-          <tr><td>Starts at</td><td>$57,990 now · $48,490 in 2027</td><td>$83,990</td><td>$79,990</td></tr>
+          <tr><td>Starts at</td><td><span data-r="r2.performance">$57,990</span> now · <span data-r="r2.standard_lr">$48,490</span> in 2027</td><td><span data-r="r1s.premium">$83,990</span></td><td><span data-r="r1t.premium">$79,990</span></td></tr>
           <tr><td>Seats</td><td>5</td><td>7 (6 with captain's chairs)</td><td>5</td></tr>
           <tr><td>Max range</td><td>330 mi EPA (345 mi est. Standard LR)</td><td>410 mi EPA</td><td>420 mi EPA</td></tr>
           <tr><td>Max towing</td><td>4,400 lb</td><td>7,700 lb</td><td>11,000 lb</td></tr>
@@ -162,7 +162,7 @@
         </tbody>
       </table>
     </div>
-    <p class="g-disclaimer">Prices exclude destination ($1,495 on R2, $1,895 on R1). Max range is the best-case trim on its most efficient wheels. R1T towing is 11,000 lb on Long Range, Performance, and Quad, and 7,700 lb on the standard battery.</p>
+    <p class="g-disclaimer">Prices exclude destination (<span data-r="r2.destination">$1,495</span> on R2, <span data-r="r1.destination">$1,895</span> on R1). Max range is the best-case trim on its most efficient wheels. R1T towing is 11,000 lb on Long Range, Performance, and Quad, and 7,700 lb on the standard battery.</p>
   </section>
 
   <section class="g-section m-band" id="who">
@@ -170,7 +170,7 @@
     <div class="m-grid">
       <a class="m-card" href="/r2-buying-guide/">
         <div class="m-top"><span class="m-name">R2</span><span class="m-tag">Mid-size SUV</span></div>
-        <div class="m-price">From $57,990</div>
+        <div class="m-price">From <span data-r="r2.performance">$57,990</span></div>
         <div class="m-stats">
           <div><b>5</b><span>seats</span></div>
           <div><b>330</b><span>mi range</span></div>
@@ -181,7 +181,7 @@
       </a>
       <a class="m-card" href="/r1s-buying-guide/">
         <div class="m-top"><span class="m-name">R1S</span><span class="m-tag">3-row SUV</span></div>
-        <div class="m-price">From $83,990</div>
+        <div class="m-price">From <span data-r="r1s.premium">$83,990</span></div>
         <div class="m-stats">
           <div><b>7</b><span>seats</span></div>
           <div><b>410</b><span>mi range</span></div>
@@ -192,7 +192,7 @@
       </a>
       <a class="m-card" href="/r1s-buying-guide/#trims">
         <div class="m-top"><span class="m-name">R1T</span><span class="m-tag">Pickup</span></div>
-        <div class="m-price">From $79,990</div>
+        <div class="m-price">From <span data-r="r1t.premium">$79,990</span></div>
         <div class="m-stats">
           <div><b>5</b><span>seats</span></div>
           <div><b>420</b><span>mi range</span></div>
@@ -289,6 +289,6 @@
 })();
 </script>
 <script src="/nav-init.js"></script>
-<script src="/guide.js?v=3"></script>
+<script src="/guide.js?v=4"></script>
 </body>
 </html>
