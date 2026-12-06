@@ -58,6 +58,20 @@
     .g-model-price { font-size: 13px; color: var(--green-dark); font-weight: 700; margin-bottom: 6px; }
     .g-model p { font-size: 14px; margin-bottom: 8px; }
     @media (max-width: 520px) { .g-opts { grid-template-columns: 1fr 1fr; } .g-q[data-q="tow"] .g-opts, .g-q[data-q="budget"] .g-opts { grid-template-columns: 1fr; } }
+    .m-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 4px; }
+    .m-card { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 12px; padding: 16px; text-decoration: none; color: var(--text); background: #fff; transition: border-color .15s, box-shadow .15s, transform .15s; }
+    .m-card:hover { border-color: var(--green); box-shadow: 0 4px 14px rgba(29,158,117,.10); transform: translateY(-2px); }
+    .m-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .m-name { font-family: 'DM Sans', sans-serif; font-size: 24px; font-weight: 800; letter-spacing: -.01em; }
+    .m-tag { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--text-dim); background: var(--bg); border-radius: 20px; padding: 3px 9px; white-space: nowrap; }
+    .m-price { font-size: 14px; font-weight: 700; color: var(--green-dark); margin: 2px 0 12px; }
+    .m-stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 10px 0; margin-bottom: 12px; text-align: center; }
+    .m-stats div + div { border-left: 1px solid var(--border); }
+    .m-stats b { display: block; font-family: 'DM Sans', sans-serif; font-size: 17px; font-weight: 800; color: var(--text); }
+    .m-stats span { font-size: 11.5px; color: var(--text-dim); }
+    .m-for { font-size: 14px; color: var(--text-muted); line-height: 1.5; margin-bottom: 12px; flex: 1; }
+    .m-cta { font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 700; color: var(--green-dark); }
+    @media (max-width: 680px) { .m-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -146,27 +160,42 @@
 
   <section class="g-section" id="who">
     <h2>Who each one is for</h2>
-    <div class="g-model-grid">
-      <div class="g-model">
-        <div class="g-model-name">R2</div>
-        <div class="g-model-price">From $57,990 (Performance, delivering now)</div>
-        <p>Five seats, quick in every trim, and much easier to park. For most households that don't need a third row, it's the best value Rivian makes.</p>
-        <a href="/r2-buying-guide/">Which R2 to buy →</a>
-      </div>
-      <div class="g-model">
-        <div class="g-model-name">R1S</div>
-        <div class="g-model-price">From $83,990</div>
-        <p>Three rows, air suspension, up to 410 miles, and 7,700 lb of towing. The family hauler that also goes off-road.</p>
-        <a href="/r1s-buying-guide/">Which R1S to buy →</a>
-      </div>
-      <div class="g-model">
-        <div class="g-model-name">R1T</div>
-        <div class="g-model-price">From $79,990</div>
-        <p>The pickup. It shares the R1S's trims and powertrains, adds a bed and gear tunnel, and tows up to 11,000 lb.</p>
-        <a href="/r1s-buying-guide/#trims">Trims (shared with R1S) →</a>
-      </div>
+    <div class="m-grid">
+      <a class="m-card" href="/r2-buying-guide/">
+        <div class="m-top"><span class="m-name">R2</span><span class="m-tag">Mid-size SUV</span></div>
+        <div class="m-price">From $57,990</div>
+        <div class="m-stats">
+          <div><b>5</b><span>seats</span></div>
+          <div><b>330</b><span>mi range</span></div>
+          <div><b>4,400</b><span>lb tow</span></div>
+        </div>
+        <p class="m-for">Best value. For households that don't need a third row.</p>
+        <span class="m-cta">Which R2 to buy →</span>
+      </a>
+      <a class="m-card" href="/r1s-buying-guide/">
+        <div class="m-top"><span class="m-name">R1S</span><span class="m-tag">3-row SUV</span></div>
+        <div class="m-price">From $83,990</div>
+        <div class="m-stats">
+          <div><b>7</b><span>seats</span></div>
+          <div><b>410</b><span>mi range</span></div>
+          <div><b>7,700</b><span>lb tow</span></div>
+        </div>
+        <p class="m-for">The family hauler that also goes off-road. Air suspension.</p>
+        <span class="m-cta">Which R1S to buy →</span>
+      </a>
+      <a class="m-card" href="/r1s-buying-guide/#trims">
+        <div class="m-top"><span class="m-name">R1T</span><span class="m-tag">Pickup</span></div>
+        <div class="m-price">From $79,990</div>
+        <div class="m-stats">
+          <div><b>5</b><span>seats</span></div>
+          <div><b>420</b><span>mi range</span></div>
+          <div><b>11,000</b><span>lb tow</span></div>
+        </div>
+        <p class="m-for">Same trims as the R1S, plus a bed and gear tunnel.</p>
+        <span class="m-cta">See the trims →</span>
+      </a>
     </div>
-    <div class="g-tip">The R1T and R1S use the same 2027 trims: Premium, Performance, and Quad. Everything in the <a href="/r1s-buying-guide/">R1S guide</a> about trims, battery, Power Upgrade, and wheels applies to the R1T too. The R1T's ratings run slightly higher (up to 420 miles), and it tows more.</div>
+    <p class="g-disclaimer">Range and towing are the best case for each model. R2 is 330 mi EPA on Performance and Premium. R1T tows 11,000 lb on Long Range, Performance, and Quad.</p>
   </section>
 
   <section class="g-section" id="next">
