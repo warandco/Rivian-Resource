@@ -72,6 +72,13 @@
     .m-for { font-size: 14px; color: var(--text-muted); line-height: 1.5; margin-bottom: 12px; flex: 1; }
     .m-cta { font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 700; color: var(--green-dark); }
     @media (max-width: 680px) { .m-grid { grid-template-columns: 1fr; } }
+    .m-band { background: linear-gradient(160deg, #155e4a 0%, #0f4a3a 100%); border: none; color: #fff; position: relative; overflow: hidden; }
+    .m-band::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 85% -10%, rgba(110,231,183,.18), transparent 55%); pointer-events: none; }
+    .m-band > * { position: relative; }
+    .m-band h2 { color: #fff; }
+    .m-band .m-card { border-color: transparent; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+    .m-band .m-card:hover { border-color: var(--green-light); box-shadow: 0 10px 24px rgba(0,0,0,.25); }
+    .m-band .g-disclaimer { color: rgba(255,255,255,.65); margin-top: 14px; }
   </style>
 </head>
 <body>
@@ -158,7 +165,7 @@
     <p class="g-disclaimer">Prices exclude destination ($1,495 on R2, $1,895 on R1). Max range is the best-case trim on its most efficient wheels. R1T towing is 11,000 lb on Long Range, Performance, and Quad, and 7,700 lb on the standard battery.</p>
   </section>
 
-  <section class="g-section" id="who">
+  <section class="g-section m-band" id="who">
     <h2>Who each one is for</h2>
     <div class="m-grid">
       <a class="m-card" href="/r2-buying-guide/">
