@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>ParkPin: The Daily National Park &amp; Trail Map Game</title>
+  <title>Park Pin: The Daily National Park &amp; Trail Map Game</title>
   <meta name="description" content="A free daily map game. Five national parks, state parks, trails and landmarks every day. Tap where you think each one is, score by distance, and share your result."/>
   <link rel="canonical" href="https://www.rivianresource.com/parkpin/"/>
-  <meta property="og:title" content="ParkPin: The Daily Park Map Game"/>
+  <meta property="og:title" content="Park Pin: The Daily Park Map Game"/>
   <meta property="og:description" content="Five parks, trails and landmarks a day. How close can you pin them?"/>
   <meta property="og:image" content="https://www.rivianresource.com/parkpin/og.png"/>
   <meta property="og:url" content="https://www.rivianresource.com/parkpin/"/>
@@ -14,7 +14,7 @@
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="theme-color" content="#0e2a22"/>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"VideoGame","name":"ParkPin","url":"https://www.rivianresource.com/parkpin/","description":"A free daily map game about U.S. national parks, state parks, trails and landmarks.","genre":["Puzzle","Geography"],"gamePlatform":"Web browser","applicationCategory":"Game","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Rivian Resource","url":"https://www.rivianresource.com/"}}
+  {"@context":"https://schema.org","@type":"VideoGame","name":"Park Pin","url":"https://www.rivianresource.com/parkpin/","description":"A free daily map game about U.S. national parks, state parks, trails and landmarks.","genre":["Puzzle","Geography"],"gamePlatform":"Web browser","applicationCategory":"Game","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Rivian Resource","url":"https://www.rivianresource.com/"}}
   </script>
   <link rel="icon" type="image/svg+xml" href="/parkpin/icon.svg">
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"aabd2c264abb41589ccfd2223c79ae42"}'></script>
@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@600;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/shared.css">
-  <link rel="stylesheet" href="/parkpin/parkpin.css?v=1">
+  <link rel="stylesheet" href="/parkpin/parkpin.css?v=2">
 </head>
 <body style="margin:0">
 <div id="site-nav"></div>
@@ -30,10 +30,10 @@
 <main class="pp">
   <div class="pp-wrap">
     <header class="pp-head">
-      <a class="pp-logo" href="/parkpin/" aria-label="ParkPin home">
+      <a class="pp-logo" href="/parkpin/" aria-label="Park Pin home">
         <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#13362c" stroke="#7fe0b5" stroke-opacity=".35"/><path d="M6 25 L13 14 L17 19 L21 12 L28 25 Z" fill="#2f9e73"/><path d="M21 12 L24 17 L22 16.5 L20.5 18 Z" fill="#fffaf0"/><path d="M17 4.5 C12.8 4.5 10.5 7.6 10.5 10.6 C10.5 14.4 17 20 17 20 C17 20 23.5 14.4 23.5 10.6 C23.5 7.6 21.2 4.5 17 4.5Z" fill="#e7a83c" stroke="#0e2a22" stroke-width="1.4"/><circle cx="17" cy="10.8" r="2.4" fill="#0e2a22"/></svg>
         <div>
-          <div class="pp-logo-word">Park<span>Pin</span></div>
+          <div class="pp-logo-word">Park <span>Pin</span></div>
           <div class="pp-sub" id="ppSub">Daily puzzle</div>
         </div>
       </a>
@@ -93,7 +93,7 @@
         <div class="pp-stat"><b id="ppStBest">0</b><span>Best</span></div>
         <div class="pp-stat"><b id="ppStAvg">0</b><span>Average</span></div>
       </div>
-      <div class="pp-next">Next ParkPin in <b id="ppCountdown">--:--:--</b></div>
+      <div class="pp-next">Next Park Pin in <b id="ppCountdown">--:--:--</b></div>
     </section>
 
     <div class="pp-foot">
@@ -104,7 +104,7 @@
 
   <div class="pp-modal" id="ppModal" role="dialog" aria-modal="true" aria-labelledby="ppHowTitle">
     <div class="pp-modal-card">
-      <h2 id="ppHowTitle">How to play ParkPin</h2>
+      <h2 id="ppHowTitle">How to play Park Pin</h2>
       <ol>
         <li>Every day you get <b>5 places</b>: national parks, state parks, trails and landmarks across the U.S.</li>
         <li><b>Tap the map</b> where you think each one is, then <b>lock it in</b>.</li>
@@ -122,6 +122,6 @@
 <script src="/parkpin/map.js?v=1"></script>
 <script src="/parkpin/data.js?v=1"></script>
 <script src="/nav-init.js"></script>
-<script src="/parkpin/parkpin.js?v=1"></script>
+<script src="/parkpin/parkpin.js?v=2"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* ParkPin: a daily map game. Self-contained: needs data.js, map.js, d3-array, d3-geo. */
+/* Park Pin: a daily map game. Self-contained: needs data.js, map.js, d3-array, d3-geo. */
 (function () {
   'use strict';
   var DATA = window.PARKPIN_DATA, MAP = window.PARKPIN_MAP, d3 = window.d3;
@@ -209,7 +209,7 @@
 
   function shareText() {
     var t = total();
-    return 'ParkPin #' + puzzleNo + ' 🌲 ' + t + '/500\n' +
+    return 'Park Pin #' + puzzleNo + ' 🌲 ' + t + '/500\n' +
       game.rounds.map(function (r) { return square(r.pts); }).join('') + '\n' +
       rank(t) + '\nhttps://www.rivianresource.com/parkpin/';
   }

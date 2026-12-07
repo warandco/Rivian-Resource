@@ -1,4 +1,4 @@
-# ParkPin build tools
+# Park Pin build tools
 
 The game lives in `/parkpin/`. These scripts generate its data.
 
