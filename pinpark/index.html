@@ -48,7 +48,7 @@
     .ph-cta-sub { display: block; margin-top: 10px; font-size: 13px; color: rgba(244,239,227,.55); }
     .ph-hero img { width: 100%; height: auto !important; max-height: none !important; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: 14px; display: block; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
     .ph-body { padding: 34px 0 56px; }
-    .ph-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 14px 0 34px; }
+    .ph-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 14px 0 0; }
     .ph-step { background: #fff; border: 1px solid rgba(0,0,0,.08); border-radius: 14px; padding: 18px; }
     .ph-step b { display: block; font-family: 'DM Sans', sans-serif; font-size: 17px; margin-bottom: 4px; }
     .ph-step span { font-size: 14.5px; line-height: 1.5; color: #555; }
@@ -69,11 +69,26 @@
     .ph-empty { background: #fffdf5; border: 1px dashed #e7a83c; border-radius: 14px; padding: 18px; font-size: 15px; color: #5a4a2a; }
     .ph-replay { display: inline-block; margin: 0 18px 6px; font-weight: 700; font-size: 14px; color: #1f6b4e; }
     .ph-more { margin-top: 4px; background: none; border: 1px solid rgba(0,0,0,.15); border-radius: 10px; padding: 10px 14px; font-weight: 600; cursor: pointer; }
-    .ph-rivian { background: #f4f8f5; border-radius: 16px; padding: 22px 24px; margin-bottom: 34px; }
-    .ph-rivian p { margin: 6px 0 12px; line-height: 1.6; color: #333; }
-    .ph-rivian a.ph-link { font-weight: 700; color: #1f6b4e; margin-right: 18px; }
     .ph-faq h3 { font-family: 'DM Sans', sans-serif; font-size: 17px; margin: 18px 0 4px; }
     .ph-faq p { margin: 0; color: #444; line-height: 1.55; }
+    .ph-sec { margin-bottom: 44px; }
+    .ph-faq a, .ph-empty a { color: #1f6b4e; font-weight: 700; }
+    .ph-eyebrow-dk { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #2f9e73; margin-bottom: 6px; }
+    .ph-step .ph-num { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #0e2a22; color: #e7a83c; font-weight: 800; font-size: 13px; margin-bottom: 10px; }
+    .ph-step b { margin-top: 0; }
+    .ph-mode { display: flex; flex-direction: column; gap: 4px; background: #fff; border: 1px solid rgba(0,0,0,.08); border-radius: 14px; padding: 18px; text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; }
+    .ph-mode:hover { border-color: #e7a83c; transform: translateY(-2px); }
+    .ph-mode b { font-family: 'DM Sans', sans-serif; font-size: 17px; color: #1b2620; }
+    .ph-mode span { font-size: 14.5px; line-height: 1.5; color: #555; }
+    .ph-rivian { background: #eaf2ec; border-top: 1px solid rgba(0,0,0,.06); padding: 40px 0; margin: 12px 0 -56px; }
+    .ph-rivian-inner { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: center; }
+    .ph-rivian p { margin: 6px 0 0; line-height: 1.6; color: #333; max-width: 520px; }
+    .ph-rivian-links { display: grid; gap: 10px; }
+    .ph-rlink { display: flex; flex-direction: column; gap: 2px; background: #fff; border-radius: 12px; padding: 14px 16px; text-decoration: none; border: 1px solid rgba(0,0,0,.06); }
+    .ph-rlink:hover { border-color: #1f6b4e; }
+    .ph-rlink b { color: #1f6b4e; font-size: 15.5px; }
+    .ph-rlink span { color: #666; font-size: 13.5px; }
+    @media (max-width: 820px) { .ph-rivian-inner { grid-template-columns: 1fr; } }
     @media (max-width: 820px) { .ph-hero-inner { grid-template-columns: 1fr; } .ph-hero img { max-width: 440px; } .ph-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -97,27 +112,37 @@
   <main class="ph-body">
     <div class="container">
 
-      <h2 class="ph-h2">How it works</h2>
-      <div class="ph-grid">
-        <div class="ph-step"><b>1. Read the place</b><span>Each day brings five spots, easiest first: from Yellowstone to a national monument to a famous trailhead.</span></div>
-        <div class="ph-step"><b>2. Drop your pin</b><span>Tap the map and lock it in. The closer you land, the more points, up to 100. Lesser-known places are more forgiving.</span></div>
-        <div class="ph-step"><b>3. Share your score</b><span>A hint lights up the state but caps that place at 20 points. Share your 🟩🟨🟧 row and keep your streak going.</span></div>
-      </div>
+      <section class="ph-sec">
+        <div class="ph-eyebrow-dk">The basics</div>
+        <h2 class="ph-h2">How it works</h2>
+        <div class="ph-grid">
+          <div class="ph-step"><span class="ph-num">1</span><b>Read the place</b><span>Five spots a day, easiest first: from Yellowstone to a national monument to a famous trailhead.</span></div>
+          <div class="ph-step"><span class="ph-num">2</span><b>Drop your pin</b><span>Tap the map and lock it in. The closer you land, the more points, up to 100. Lesser-known places are more forgiving.</span></div>
+          <div class="ph-step"><span class="ph-num">3</span><b>Share your score</b><span>Post your 🟩🟨🟧 row and keep your streak going. Stuck? A 💡 hint lights up the state, but caps that place at 20 points.</span></div>
+        </div>
+      </section>
 
-      <h2 class="ph-h2" id="archive">Past puzzles</h2>
-      <p class="ph-lede">Every past day's five places and facts. Want to play one first? Each day has a replay link. Today's answers stay hidden until tomorrow.</p>
-      <div class="ph-arch" id="phArchive">
-        <div class="ph-empty">The archive opens tomorrow. Pin Park #1 launched December 7, 2026, so there's only today so far. <a href="https://playpinpark.com/?utm_source=rivianresource&amp;utm_medium=referral&amp;utm_content=hub_archive">Play it now →</a></div>
-      </div>
+      <section class="ph-sec">
+        <div class="ph-eyebrow-dk">After today's puzzle</div>
+        <h2 class="ph-h2">More ways to play</h2>
+        <div class="ph-grid">
+          <a class="ph-mode" href="https://playpinpark.com/?practice&amp;utm_source=rivianresource&amp;utm_medium=referral&amp;utm_content=hub_practice"><b>🎯 Practice</b><span>Five random places, any time. Doesn't touch your streak.</span></a>
+          <a class="ph-mode" href="https://playpinpark.com/?practice&amp;clue&amp;utm_source=rivianresource&amp;utm_medium=referral&amp;utm_content=hub_clue"><b>🧩 Clue mode</b><span>You get the fact, not the name. Work out where it is.</span></a>
+          <a class="ph-mode" href="https://playpinpark.com/archive/?utm_source=rivianresource&amp;utm_medium=referral&amp;utm_content=hub_pastpuzzles"><b>📅 Past puzzles</b><span>Missed a day? Replay any puzzle you skipped.</span></a>
+        </div>
+      </section>
 
-      <div class="ph-rivian">
-        <h2 class="ph-h2">Made for the road trip</h2>
-        <p>Pin Park started here, on a site built by an R1S owner who'd rather be at a trailhead. If one of today's places makes you want to go, these help you get there.</p>
-        <a class="ph-link" href="/which-rivian/">Which Rivian fits your trips? →</a>
-        <a class="ph-link" href="/accessories/">Gear we use on the trail →</a>
-      </div>
+      <section class="ph-sec" id="archive">
+        <div class="ph-eyebrow-dk">Answers</div>
+        <h2 class="ph-h2">Past puzzles, revealed</h2>
+        <p class="ph-lede">Every past day's five places and facts. Spoilers ahead, so each day has a link to play it first. Today's answers stay hidden until tomorrow.</p>
+        <div class="ph-arch" id="phArchive">
+          <div class="ph-empty">Answers start showing up tomorrow. Pin Park #1 launched December 7, 2026, so there's only today so far. <a href="https://playpinpark.com/?utm_source=rivianresource&amp;utm_medium=referral&amp;utm_content=hub_archive">Play it now →</a></div>
+        </div>
+      </section>
 
-      <div class="ph-faq">
+      <section class="ph-sec ph-faq">
+        <div class="ph-eyebrow-dk">Good to know</div>
         <h2 class="ph-h2">Questions</h2>
         <h3>Where do I play?</h3>
         <p>At <a href="https://playpinpark.com/?utm_source=rivianresource&amp;utm_medium=referral&amp;utm_content=hub_faq">playpinpark.com</a>, on any phone or computer browser.</p>
@@ -127,9 +152,23 @@
         <p>Free, with no account. Your scores and streak are saved in your browser on your device.</p>
         <h3>How are the facts checked?</h3>
         <p>Against the National Park Service, state park agencies and other official sources. Spot a mistake and it gets fixed.</p>
-      </div>
+      </section>
 
     </div>
+
+    <section class="ph-rivian">
+      <div class="container ph-rivian-inner">
+        <div>
+          <div class="ph-eyebrow-dk">From Rivian Resource</div>
+          <h2 class="ph-h2">Want to see these places for real?</h2>
+          <p>Pin Park is made by Rivian Resource, an independent guide built by an R1S owner in Las Vegas. If a puzzle gives you trip ideas, here's where to start.</p>
+        </div>
+        <div class="ph-rivian-links">
+          <a class="ph-rlink" href="/which-rivian/"><b>Which Rivian fits your trips?</b><span>A quick picker for R1S, R1T and R2</span></a>
+          <a class="ph-rlink" href="/accessories/"><b>Gear we use on the trail</b><span>Owner-tested accessories</span></a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
