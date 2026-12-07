@@ -67,6 +67,7 @@
     .ph-day li em { font-style: normal; font-size: 12px; font-weight: 700; color: #2f9e73; margin-left: 6px; text-transform: uppercase; letter-spacing: .05em; }
     .ph-day li p { margin: 3px 0 0; font-size: 14.5px; color: #555; line-height: 1.5; }
     .ph-empty { background: #fffdf5; border: 1px dashed #e7a83c; border-radius: 14px; padding: 18px; font-size: 15px; color: #5a4a2a; }
+    .ph-replay { display: inline-block; margin: 0 18px 6px; font-weight: 700; font-size: 14px; color: #1f6b4e; }
     .ph-more { margin-top: 4px; background: none; border: 1px solid rgba(0,0,0,.15); border-radius: 10px; padding: 10px 14px; font-weight: 600; cursor: pointer; }
     .ph-rivian { background: #f4f8f5; border-radius: 16px; padding: 22px 24px; margin-bottom: 34px; }
     .ph-rivian p { margin: 6px 0 12px; line-height: 1.6; color: #333; }
@@ -104,7 +105,7 @@
       </div>
 
       <h2 class="ph-h2" id="archive">Past puzzles</h2>
-      <p class="ph-lede">Every past day's five places, with the fact that comes with each. Today's answers stay hidden until tomorrow.</p>
+      <p class="ph-lede">Every past day's five places and facts. Want to play one first? Each day has a replay link. Today's answers stay hidden until tomorrow.</p>
       <div class="ph-arch" id="phArchive">
         <div class="ph-empty">The archive opens tomorrow. Park Pin #1 launched December 7, 2026, so there's only today so far. <a href="https://playparkpin.com/?utm_source=rivianresource&amp;utm_medium=referral&amp;utm_content=hub_archive">Play it now →</a></div>
       </div>
@@ -168,7 +169,7 @@
       var st = p[2].split(',').map(function (s) { return NAMES[s] || s; }).join(' / ');
       return '<li><b>' + esc(p[0]) + '</b><em>' + esc(p[1]) + '</em> <small>· ' + esc(st) + '</small><p>' + esc(p[5]) + '</p></li>';
     }).join('');
-    html.push('<details class="ph-day"' + (i === todayIdx - 1 ? ' open' : '') + (shown >= PAGE ? ' hidden' : '') + '><summary>Park Pin #' + (i + 1) + ' <small>' + label + '</small></summary><ol>' + items + '</ol></details>');
+    html.push('<details class="ph-day"' + (i === todayIdx - 1 ? ' open' : '') + (shown >= PAGE ? ' hidden' : '') + '><summary>Park Pin #' + (i + 1) + ' <small>' + label + '</small></summary><a class="ph-replay" href="https://playparkpin.com/?p=' + (i + 1) + '&amp;utm_source=rivianresource&amp;utm_medium=referral&amp;utm_content=hub_replay">Play #' + (i + 1) + ' before you peek →</a><ol>' + items + '</ol></details>');
     shown++;
   }
   if (shown > PAGE) html.push('<button class="ph-more" id="phMore" type="button">Show older puzzles</button>');
