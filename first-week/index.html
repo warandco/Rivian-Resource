@@ -426,8 +426,7 @@
     .owner-note {
       background: var(--card);
       border: 1px solid var(--border);
-      border-left: 3px solid var(--green);
-      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      border-radius: var(--radius-sm);
       padding: 14px 16px;
     }
     .owner-note p {
@@ -687,7 +686,7 @@
     .issues-copy { padding: 9px 14px; border: none; border-radius: var(--radius-sm); background: var(--red-text); color: #fff; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
     @media print {
       .flag-btn, .flag-note, .issues-copy, .issues-hint { display: none !important; }
-      .checklist-item.flagged { box-shadow: none; border-left: 3px solid #000; }
+      .checklist-item.flagged { box-shadow: none; border: 2px solid #000; }
       .checklist-item.flagged .flag-note-print { display: block !important; margin-top: 4px; font-size: 11px; font-weight: 600; color: #000; }
       .issues-box.visible { display: block !important; background: #fff; border: 1px solid #999; break-inside: avoid; }
       .issues-box h3 { color: #000; }
@@ -709,8 +708,7 @@
 </div>
 <div class="page-header">
   <div class="page-header-inner">
-    <div class="eyebrow">After Delivery · R1T, R1S &amp; R2</div>
-    <h1 class="page-title">Your First Week With a Rivian</h1>
+<h1 class="page-title">Your First Week With a Rivian</h1>
     <p class="page-sub"><strong style="color:#fff;">You inspected it, signed, and drove home.</strong> These are the setup steps new owners most often miss: Gear Guard that records nothing, trials that lapse, charging left on defaults, and delivery tickets that stall. Work through them day by day, and your progress saves on this device.</p>
     <div class="header-stats">
       <div class="stat-pill"><strong id="itemsStat">26</strong> items</div>
@@ -723,7 +721,7 @@
 <div class="page-body">
   <div class="main-col">
     <div class="owner-note">
-      <p><strong>Haven't taken delivery yet?</strong> Start with the <a href="/delivery/" style="color:var(--green); text-decoration:none; font-weight:600;">delivery inspection checklist →</a> It covers what to check before you sign.</p>
+      <p><strong>Haven't taken delivery yet?</strong> Start with the <a href="/delivery/" style="color:var(--green); text-decoration:none; font-weight:600;">delivery inspection checklist</a> It covers what to check before you sign.</p>
       <p style="margin-top:6px; font-size:12px;">Some product links earn me a commission as an Amazon Associate, at no extra cost to you. I only list what I bought and use.</p>
     </div>
     <div class="model-filter" id="modelFilter" role="group" aria-label="Filter checklist by model">
@@ -748,7 +746,7 @@
             <svg viewBox="0 0 24 24" stroke="#1D9E75"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
           </div>
           <div>
-            <div class="section-title">Day 1 · Before your first long drive</div>
+            <div class="section-title">Day 1: Before your first long drive</div>
             <div class="section-sub">Keys, drivers, and paperwork</div>
           </div>
         </div>
@@ -805,7 +803,7 @@
           <div class="check-content">
             <div class="check-label">Everyone knows how to open the doors without power</div>
             <div class="check-note">Rivian doors open electronically, so find the manual releases in your Owner's Guide and show your passengers. The front doors have a manual latch in the front of the interior handle. The rear releases are harder to reach: on the R1 they sit behind a door trim panel, and on the R2 behind a small pop-out cover.</div>
-            <div class="check-pick"><span>Background:</span> <a href="https://insideevs.com/news/782927/rivian-r1s-r1t-emergency-door-release-diy-owners/" target="_blank" rel="noopener noreferrer">R1 rear releases</a> · <a href="https://techcrunch.com/2026/02/10/heres-how-rivian-changed-the-rear-door-manual-release-on-the-r2/" target="_blank" rel="noopener noreferrer">R2 changes</a></div>
+            <div class="check-pick"><span>Background:</span> <a href="https://insideevs.com/news/782927/rivian-r1s-r1t-emergency-door-release-diy-owners/" target="_blank" rel="noopener noreferrer">R1 rear releases</a>, <a href="https://techcrunch.com/2026/02/10/heres-how-rivian-changed-the-rear-door-manual-release-on-the-r2/" target="_blank" rel="noopener noreferrer">R2 changes</a></div>
           </div>
           <span class="badge badge-critical">Priority</span>
         </div>
@@ -814,7 +812,7 @@
           <div class="check-content">
             <div class="check-label">All-weather floor mats in before the first muddy day</div>
             <div class="check-note">If kids, pets, trails, or bad weather are part of your life, swap in all-weather mats right away. They're far easier to clean than carpet mats, and the carpet underneath stays like new.</div>
-            <div class="check-pick"><span>My pick:</span> Rivian All-Weather Floor Mats — <a href="https://link.amazon/B05BvXw4X" target="_blank" rel="noopener noreferrer sponsored" data-product="R1S All-Weather Floor Mats">R1S</a> · <a href="https://link.amazon/B03rzFT3T" target="_blank" rel="noopener noreferrer sponsored" data-product="R2 All-Weather Floor Mats">R2</a> · <a href="/accessories/#floor-mats-review">Review</a></div>
+            <div class="check-pick"><span>My pick:</span> Rivian All-Weather Floor Mats — <a href="https://link.amazon/B05BvXw4X" target="_blank" rel="noopener noreferrer sponsored" data-product="R1S All-Weather Floor Mats">R1S</a>, <a href="https://link.amazon/B03rzFT3T" target="_blank" rel="noopener noreferrer sponsored" data-product="R2 All-Weather Floor Mats">R2</a>, <a href="/accessories/#floor-mats-review">Review</a></div>
           </div>
           <span class="badge badge-note">Optional</span>
         </div>
@@ -835,7 +833,7 @@
             <svg viewBox="0 0 24 24" stroke="#2563eb"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
           </div>
           <div>
-            <div class="section-title">Days 1–2 · Charging</div>
+            <div class="section-title">Days 1–2: Charging</div>
             <div class="section-sub">Home charging, limits, and road trips</div>
           </div>
         </div>
@@ -850,7 +848,7 @@
           <div class="check-content">
             <div class="check-label">Home charging working</div>
             <div class="check-note">Rivian's Wall Charger delivers 11 kW on a dedicated 60-amp circuit. A NEMA 14-50 outlet gets about 9 kW, and a standard 120V outlet adds roughly 3 miles of range per hour. Use a licensed electrician for any new circuit.</div>
-            <div class="check-pick"><span>My pick:</span> Tesla Wall Connector — <a href="https://link.amazon/B05q8vHsa" target="_blank" rel="noopener noreferrer sponsored">Amazon</a> · <a href="https://shop.tesla.com/product/wall-connector?sku=1517085-02-E" target="_blank" rel="noopener noreferrer">Tesla</a> · <a href="/accessories/#tesla-wall-connector">Review</a> · Compare: <a href="https://link.amazon/B01eEhG4o" target="_blank" rel="noopener noreferrer sponsored" data-product="Rivian Wall Charger">Rivian Wall Charger (NACS)</a></div>
+            <div class="check-pick"><span>My pick:</span> Tesla Wall Connector — <a href="https://link.amazon/B05q8vHsa" target="_blank" rel="noopener noreferrer sponsored">Amazon</a>, <a href="https://shop.tesla.com/product/wall-connector?sku=1517085-02-E" target="_blank" rel="noopener noreferrer">Tesla</a>, <a href="/accessories/#tesla-wall-connector">Review</a>, Compare: <a href="https://link.amazon/B01eEhG4o" target="_blank" rel="noopener noreferrer sponsored" data-product="Rivian Wall Charger">Rivian Wall Charger (NACS)</a></div>
           </div>
           <span class="badge badge-critical">Priority</span>
         </div>
@@ -885,7 +883,7 @@
           <div class="check-content">
             <div class="check-label">The right adapter in the vehicle</div>
             <div class="check-note"><strong>R2 and 2026+ R1 (NACS port):</strong> carry a CCS1 adapter for CCS-only stations like Electrify America. Quad configurations include Rivian's own. <strong>2022–2025 R1 (CCS port):</strong> carry a NACS adapter for Tesla Superchargers.</div>
-            <div class="check-pick"><span>My pick:</span> A2Z CCS1 to NACS adapter — <a href="https://link.amazon/B07cGWtrj" target="_blank" rel="noopener noreferrer sponsored">Amazon</a> · <a href="/accessories/#a2z-adapter">Review</a></div>
+            <div class="check-pick"><span>My pick:</span> A2Z CCS1 to NACS adapter — <a href="https://link.amazon/B07cGWtrj" target="_blank" rel="noopener noreferrer sponsored">Amazon</a>, <a href="/accessories/#a2z-adapter">Review</a></div>
           </div>
           <span class="badge badge-important">Recommended</span>
         </div>
@@ -906,7 +904,7 @@
             <svg viewBox="0 0 24 24" stroke="#b97316"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
           </div>
           <div>
-            <div class="section-title">Days 2–3 · Gear Guard & cameras</div>
+            <div class="section-title">Days 2–3: Gear Guard & cameras</div>
             <div class="section-sub">Recording only works with a drive installed</div>
           </div>
         </div>
@@ -921,7 +919,7 @@
           <div class="check-content">
             <div class="check-label">USB drive installed for Gear Guard</div>
             <div class="check-note">Gear Guard saves video only when a drive is installed. Plug it into the center console USB port directly, not through a hub. Owners report a 128 GB minimum, up to 2 TB, and at least 20 MB/s write speed. Format it from the Gear Guard settings screen, which also runs a speed check.</div>
-            <div class="check-pick"><span>My pick:</span> Samsung T7 Shield 1TB — <a href="https://link.amazon/B02RpBHF1" target="_blank" rel="noopener noreferrer sponsored">Amazon</a> · <a href="/accessories/#t7shield-review">Review</a></div>
+            <div class="check-pick"><span>My pick:</span> Samsung T7 Shield 1TB — <a href="https://link.amazon/B02RpBHF1" target="_blank" rel="noopener noreferrer sponsored">Amazon</a>, <a href="/accessories/#t7shield-review">Review</a></div>
           </div>
           <span class="badge badge-critical">Priority</span>
         </div>
@@ -942,7 +940,7 @@
             <svg viewBox="0 0 24 24" stroke="#7c3aed"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
           </div>
           <div>
-            <div class="section-title">Days 3–5 · Software & trials</div>
+            <div class="section-title">Days 3–5: Software & trials</div>
             <div class="section-sub">Updates and the deadlines that sneak up</div>
           </div>
         </div>
@@ -995,7 +993,7 @@
             <svg viewBox="0 0 24 24" stroke="#c0392b"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           </div>
           <div>
-            <div class="section-title">Days 5–7 · Follow-up & protection</div>
+            <div class="section-title">Days 5–7: Follow-up & protection</div>
             <div class="section-sub">Close the loop on delivery day</div>
           </div>
         </div>
@@ -1042,7 +1040,7 @@
           <div class="check-content">
             <div class="check-label">Screen protectors installed</div>
             <div class="check-note">Install before the screens collect scratches and fingerprints.</div>
-            <div class="check-pick"><span>My pick:</span> TWRAPS matte screen protectors — <a href="https://amzn.to/4d0EwyM" target="_blank" rel="noopener noreferrer sponsored">R1</a> · <a href="https://link.amazon/B09qHexvt" target="_blank" rel="noopener noreferrer sponsored">R2</a> · <a href="/accessories/#twscreen-review">Review</a></div>
+            <div class="check-pick"><span>My pick:</span> TWRAPS matte screen protectors — <a href="https://amzn.to/4d0EwyM" target="_blank" rel="noopener noreferrer sponsored">R1</a>, <a href="https://link.amazon/B09qHexvt" target="_blank" rel="noopener noreferrer sponsored">R2</a>, <a href="/accessories/#twscreen-review">Review</a></div>
           </div>
           <span class="badge badge-note">Optional</span>
         </div>
@@ -1051,7 +1049,7 @@
           <div class="check-content">
             <div class="check-label">Jack pucks in the vehicle</div>
             <div class="check-note">R1s need pucks to be lifted safely, and not every mobile tire service carries them. R2 owners: R1 pucks don't fit.</div>
-            <div class="check-pick"><span>My pick:</span> Jack pucks — <a href="https://link.amazon/B03dEUQbk" target="_blank" rel="noopener noreferrer sponsored">Amazon</a> · <a href="/accessories/#spare-review">Review</a></div>
+            <div class="check-pick"><span>My pick:</span> Jack pucks — <a href="https://link.amazon/B03dEUQbk" target="_blank" rel="noopener noreferrer sponsored">Amazon</a>, <a href="/accessories/#spare-review">Review</a></div>
           </div>
           <span class="badge badge-note">Optional</span>
         </div>
@@ -1060,7 +1058,7 @@
     <div class="done-banner" id="doneBanner">
       <div class="done-banner-title">&#10003; First Week Done</div>
       <div class="done-banner-sub">Your Rivian is set up, protected, and recording. Enjoy it.</div>
-      <a href="#first-buys" class="done-banner-link">Week-one shopping list →</a>
+      <a href="#first-buys" class="done-banner-link">Week-one shopping list</a>
     </div>
     <div class="first-buys" id="first-buys">
       <div class="fb-head">
@@ -1110,7 +1108,7 @@
         </div>
         <div class="fb-links"><a href="https://link.amazon/B03dEUQbk" target="_blank" rel="noopener noreferrer sponsored" class="fb-btn">Amazon</a><a href="/accessories/#spare-review" class="fb-review">Review</a></div>
       </div>
-      <div class="fb-foot">As an Amazon Associate, I earn from qualifying purchases at no extra cost to you. <a href="/accessories/">All accessory reviews →</a></div>
+      <div class="fb-foot">As an Amazon Associate, I earn from qualifying purchases at no extra cost to you. <a href="/accessories/">All accessory reviews</a></div>
     </div>
     <div class="owner-note">
       <p>Something you wish you'd known in your first week? I'd love to hear it — <a href="mailto:rivianresource@gmail.com" style="color:var(--green); text-decoration:none;">rivianresource@gmail.com</a>.</p>
@@ -1150,7 +1148,7 @@
   <a href="/rivian-referral-code/">Referral Code</a>
   <a href="/about/">About</a>
 </div>
- <p style="margin-top:8px;">Independent owner resource · Not affiliated with Rivian Automotive, Inc.</p>
+ <p style="margin-top:8px;">Independent owner resource. Not affiliated with Rivian Automotive, Inc.</p>
 </footer>
 <script>
   const SECTIONS = ['day1', 'charging', 'gearguard', 'software', 'followup'];

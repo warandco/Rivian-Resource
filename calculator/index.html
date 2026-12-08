@@ -711,8 +711,7 @@
 
   <div class="page-header">
     <div class="container">
-      <div class="page-eyebrow">Owner Tool</div>
-      <h1 class="page-title">Rivian Charging Calculator</h1>
+<h1 class="page-title">Rivian Charging Calculator</h1>
       <p class="page-sub">Two calculators to help you understand your Rivian's real-world charging costs and time estimates. Personalized to your location, vehicle, and charger type.</p>
     </div>
   </div>
@@ -766,8 +765,8 @@
                 <label class="calc-label">Configuration</label>
                 <div class="calc-select-wrap">
                   <select id="battery" class="calc-input calc-select" onchange="calcCost()">
-                    <option value="2.5" selected>Dual Motor · 21–22" wheels — 40 kWh/100 mi</option>
-                    <option value="2.33">Dual Motor · 20" wheels — 43 kWh/100 mi</option>
+                    <option value="2.5" selected>Dual Motor, 21–22" wheels — 40 kWh/100 mi</option>
+                    <option value="2.33">Dual Motor, 20" wheels — 43 kWh/100 mi</option>
                     <option value="2.27">Tri / Quad Motor — 44 kWh/100 mi</option>
                   </select>
                 </div>
@@ -781,7 +780,7 @@
                   <input type="number" id="electricRate" value="0.16" min="0.05" max="0.60" step="0.01" class="calc-input calc-input-prefix" oninput="calcCost()">
                   <span class="calc-unit">/kWh</span>
                 </div>
-                <div class="calc-hint" id="elecRateHint">US avg ~$0.16 · Nevada ~$0.12</div>
+                <div class="calc-hint" id="elecRateHint">US avg ~$0.16, Nevada ~$0.12</div>
               </div>
 
               <div class="calc-field">
@@ -800,7 +799,7 @@
                   <input type="number" id="gasPrice" value="" min="2.00" max="8.00" step="0.01" class="calc-input calc-input-prefix" oninput="calcCost()">
                   <span class="calc-unit">/gal</span>
                 </div>
-                <div class="calc-hint"><span id="gasHint">Enter your local price</span> · <a href="https://gasprices.aaa.com" target="_blank" rel="noopener noreferrer" style="color:var(--green); text-decoration:none; font-weight:600;">Check AAA →</a></div>
+                <div class="calc-hint"><span id="gasHint">Enter your local price</span>, <a href="https://gasprices.aaa.com" target="_blank" rel="noopener noreferrer" style="color:var(--green); text-decoration:none; font-weight:600;">Check AAA</a></div>
               </div>
 
             </div>
@@ -837,7 +836,7 @@
               <div class="calc-ref-cta" style="margin-top:14px; padding:12px 14px; background:var(--green-pale, #eaf6f0); border:1px solid rgba(29,158,117,.25); border-radius:8px; font-size:13px; line-height:1.6; color:var(--text-muted);">
                 <strong style="color:var(--text);">Get 3 months of Adventure Network charging free.</strong> Ordering an R1S or R1T? Use owner referral code <strong style="color:var(--text);">SCOTT4395475</strong> for 3 months of free Adventure Network charging plus up to 500 Rivian Rewards points.
                 <div style="margin-top:8px; display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
-                  <a href="https://rivian.com/configurations/list?reprCode=SCOTT4395475" target="_blank" rel="noopener noreferrer" style="font-weight:700; color:#fff; background:var(--green, #1D9E75); padding:6px 12px; border-radius:6px; text-decoration:none; font-size:12px;">Configure on Rivian →</a>
+                  <a href="https://rivian.com/configurations/list?reprCode=SCOTT4395475" target="_blank" rel="noopener noreferrer" style="font-weight:700; color:#fff; background:var(--green, #1D9E75); padding:6px 12px; border-radius:6px; text-decoration:none; font-size:12px;">Configure on Rivian</a>
                   <a href="/rivian-referral-code/" style="font-weight:600; color:var(--green, #1D9E75); text-decoration:none; font-size:12px;">How it works</a>
                 </div>
               </div>
@@ -864,7 +863,7 @@
           <div class="model-grid" id="modelGrid">
             <button class="model-btn selected" data-model="r1s" onclick="selectModel(this)">
               <div class="model-btn-name">R1S</div>
-              <div class="model-btn-detail">SUV · 7 seats</div>
+              <div class="model-btn-detail">SUV, 7 seats</div>
             </button>
             <button class="model-btn" data-model="r1t" onclick="selectModel(this)">
               <div class="model-btn-name">R1T</div>
@@ -872,7 +871,7 @@
             </button>
             <button class="model-btn" data-model="r2" onclick="selectModel(this)">
               <div class="model-btn-name">R2</div>
-              <div class="model-btn-detail">Compact SUV · new</div>
+              <div class="model-btn-detail">Compact SUV, new</div>
             </button>
           </div>
         </div>
@@ -1031,7 +1030,7 @@
         </div>
 
         <!-- ABRP CALLOUT -->
-        <div class="card" style="padding:24px; border-left: 3px solid var(--green); border-radius: 0 var(--radius) var(--radius) 0;">
+        <div class="card" style="padding:24px;">
           <div class="section-label">Plan a specific trip</div>
           <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-top:8px;">
             <div style="flex:1; min-width:200px;">
@@ -1131,7 +1130,7 @@
 
         <div class="card" style="padding:20px; text-align:center;">
           <div class="section-label">Referral code</div>
-          <p style="font-size:12px; color:var(--text-muted); line-height:1.6; margin-bottom:10px;">Ordering an R1S or R1T? An owner referral code gets you Rivian Rewards points plus 3 months of free Adventure Network charging. <a href="/rivian-referral-code/" style="color:var(--green); text-decoration:none; font-weight:600;">How it works →</a></p>
+          <p style="font-size:12px; color:var(--text-muted); line-height:1.6; margin-bottom:10px;">Ordering an R1S or R1T? An owner referral code gets you Rivian Rewards points plus 3 months of free Adventure Network charging. <a href="/rivian-referral-code/" style="color:var(--green); text-decoration:none; font-weight:600;">How it works</a></p>
           <div style="font-family:'DM Sans',sans-serif; font-size:20px; font-weight:800; color:var(--green); letter-spacing:.04em;">SCOTT4395475</div>
         </div>
 
@@ -1211,7 +1210,7 @@
         gen2: [
           { id:'r2-perf',  label:'Performance',  motor:'Dual Motor AWD',   capacity:87.9, range:330, peakKw:217, dc1080:29, rangeNote:'EPA est.' },
           { id:'r2-prem',  label:'Premium',       motor:'Dual Motor AWD',   capacity:87.9, range:330, peakKw:217, dc1080:29, rangeNote:'EPA est.' },
-          { id:'r2-std',   label:'Standard',      motor:'Single Motor RWD', capacity:87.9, range:345, peakKw:150, rangeNote:'Rivian est. · not EPA-rated · avail. 2027' },
+          { id:'r2-std',   label:'Standard',      motor:'Single Motor RWD', capacity:87.9, range:345, peakKw:150, rangeNote:'Rivian est., not EPA-rated, avail. 2027' },
         ],
       },
     };
@@ -1312,7 +1311,7 @@
       let html = '';
       const gens = model === 'r2'
         ? [{ key:'gen2', label:'2026–2027' }]
-        : [{ key:'gen2', label:'2025+ (Gen 2)' }, { key:'gen1', label:'2022–2024 (Gen 1 · CCS1)' }];
+        : [{ key:'gen2', label:'2025+ (Gen 2)' }, { key:'gen1', label:'2022–2024 (Gen 1, CCS1)' }];
       gens.forEach(({ key, label }) => {
         if (!data[key]) return;
         html += `<div class="trim-gen-label">${label}</div><div class="vehicle-grid">`;
@@ -1323,7 +1322,7 @@
             <button class="vehicle-btn${sel}" data-vehicle="${trim.id}">
               <div style="font-family:'DM Sans',sans-serif;font-size:13px;font-weight:700;color:var(--text);margin-bottom:2px;">${trim.label}</div>
               <div style="font-size:11px;color:var(--text-dim);margin-bottom:4px;">${trim.motor}</div>
-              <span class="vehicle-btn-pack">${trim.capacity} kWh · ${rangeLabel}</span>
+              <span class="vehicle-btn-pack">${trim.capacity} kWh, ${rangeLabel}</span>
             </button>`;
         });
         html += '</div>';
@@ -1724,8 +1723,8 @@
     const BATTERY_OPTIONS = {
       // Wall-to-wheel efficiency (mi/kWh) from EPA kWh/100 mi — includes charging losses.
       r1: [
-        { value: '2.5',  label: 'Dual Motor · 21–22" wheels — 40 kWh/100 mi', selected: true },
-        { value: '2.33', label: 'Dual Motor · 20" wheels — 43 kWh/100 mi' },
+        { value: '2.5',  label: 'Dual Motor, 21–22" wheels — 40 kWh/100 mi', selected: true },
+        { value: '2.33', label: 'Dual Motor, 20" wheels — 43 kWh/100 mi' },
         { value: '2.27', label: 'Tri / Quad Motor — 44 kWh/100 mi' },
       ],
       r2: [

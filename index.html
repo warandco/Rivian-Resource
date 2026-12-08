@@ -48,7 +48,6 @@
     @media (max-width: 760px) { .hero-inner { grid-template-columns: 1fr; gap: 24px; } }
     .hero-eyebrow { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--green); margin-bottom: 12px; }
     .hero-title { font-family: 'DM Sans', sans-serif; font-size: clamp(24px, 3.5vw, 38px); font-weight: 800; line-height: 1.18; letter-spacing: -.025em; margin-bottom: 14px; max-width: 580px; }
-    .hero-title em { font-style: normal; color: var(--green); }
     .hero-sub { font-size: 15px; color: var(--text-muted); line-height: 1.7; max-width: 500px; margin-bottom: 24px; }
     .hero-cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
     .btn-primary, .btn-secondary {
@@ -79,11 +78,10 @@
     .main-col, .sidebar-col { display: flex; flex-direction: column; gap: 16px; }
     .sidebar-col { position: sticky; top: 20px; }
 
-    .section-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--text-dim); margin-bottom: 14px; }
+    .section-label { font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 12px; }
     .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
 
     /* ── DIGEST ── */
-    .digest-card { border-left: 4px solid var(--green); }
     .digest-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
     .digest-title { font-family: 'DM Sans', sans-serif; font-size: clamp(17px, 2vw, 21px); font-weight: 800; letter-spacing: -.02em; }
     .digest-date { font-size: 12px; font-weight: 600; color: var(--text-dim); }
@@ -199,8 +197,7 @@
     <div class="container">
       <div class="hero-inner">
         <div>
-          <div class="hero-eyebrow">Built by an R1S owner in Las Vegas</div>
-          <h1 class="hero-title">The independent <em>Rivian</em> resource.</h1>
+<h1 class="hero-title">Rivian guides from an R1S owner in Las Vegas.</h1>
           <p class="hero-sub">Honest buying guides for every model, a delivery checklist that catches problems before you sign, owner-tested gear, the latest headlines, and a daily park game.</p>
           <div class="hero-cta-row">
             <a href="/which-rivian/" class="btn-primary">Which Rivian should you buy?</a>
@@ -209,7 +206,7 @@
         </div>
         <div class="stock-card">
           <div class="stock-head">
-            <span class="stock-label">RIVN · Nasdaq</span>
+            <span class="stock-label">RIVN, Nasdaq</span>
             <span class="stock-note">Delayed quote</span>
           </div>
           <!-- TradingView mini symbol overview: price, change, 1-month chart (free, no API key) -->
@@ -335,7 +332,7 @@
           <a href="https://playpinpark.com/?utm_source=rivianresource&amp;utm_medium=referral&amp;utm_content=home_banner" class="pp-banner">
             <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#13362c" stroke="#7fe0b5" stroke-opacity=".35"/><path d="M6 25 L13 14 L17 19 L21 12 L28 25 Z" fill="#2f9e73"/><path d="M21 12 L24 17 L22 16.5 L20.5 18 Z" fill="#fffaf0"/><path d="M17 4.5 C12.8 4.5 10.5 7.6 10.5 10.6 C10.5 14.4 17 20 17 20 C17 20 23.5 14.4 23.5 10.6 C23.5 7.6 21.2 4.5 17 4.5Z" fill="#e7a83c" stroke="#0e2a22" stroke-width="1.4"/><circle cx="17" cy="10.8" r="2.4" fill="#0e2a22"/></svg>
             <span class="pp-banner-text"><span class="pp-banner-title">Pin <b>Park</b> <em>Daily game</em></span><span class="pp-banner-sub">Five parks, trails and landmarks a day. How close can you pin them?</span></span>
-            <span class="pp-banner-cta">Play today's →</span>
+            <span class="pp-banner-cta">Play today's</span>
           </a>
 
           <!-- RECALL CHECKER -->
@@ -344,7 +341,7 @@
             <div class="recall-row">
               <div class="recall-desc">Active recalls affect recent R1S, R1T and R2 builds. Check a VIN before delivery or a used purchase.</div>
               <input id="vinInput" type="text" placeholder="Enter 17-digit VIN" maxlength="17" class="vin-input" aria-label="VIN" />
-              <a id="vinBtn" href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener noreferrer" class="btn-check">Check NHTSA &rarr;</a>
+              <a id="vinBtn" href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener noreferrer" class="btn-check">Check NHTSA</a>
             </div>
           </div>
 
@@ -356,23 +353,23 @@
                 <div class="accessory-name">Samsung T7 Shield 1TB</div>
                 <div class="accessory-desc">Heat-resistant Gear Guard SSD — R1 &amp; R2, formats in-vehicle</div>
               </div>
-              <a href="https://amzn.to/4ttCWun" target="_blank" rel="noopener noreferrer sponsored" class="pill-link">Amazon &rarr;</a>
+              <a href="https://amzn.to/4ttCWun" target="_blank" rel="noopener noreferrer sponsored" class="pill-link">Amazon</a>
             </div>
             <div class="accessory-row">
               <div>
                 <div class="accessory-name">A2Z CCS1 Adapter</div>
                 <div class="accessory-desc">Essential for 2026 NACS owners at third-party DC chargers</div>
               </div>
-              <a href="https://amzn.to/4eBEaQw" target="_blank" rel="noopener noreferrer sponsored" class="pill-link">Amazon &rarr;</a>
+              <a href="https://amzn.to/4eBEaQw" target="_blank" rel="noopener noreferrer sponsored" class="pill-link">Amazon</a>
             </div>
             <div class="accessory-row">
               <div>
                 <div class="accessory-name">TWRAPS Wireless Charger</div>
                 <div class="accessory-desc">MagSafe dual charger for R1 — looks factory installed</div>
               </div>
-              <a href="https://amzn.to/3P3wwE5" target="_blank" rel="noopener noreferrer sponsored" class="pill-link">Amazon &rarr;</a>
+              <a href="https://amzn.to/3P3wwE5" target="_blank" rel="noopener noreferrer sponsored" class="pill-link">Amazon</a>
             </div>
-            <div style="margin-top:14px;"><a href="/accessories/" class="link-btn">See all accessories &rarr;</a></div>
+            <div style="margin-top:14px;"><a href="/accessories/" class="link-btn">See all accessories</a></div>
             <p class="affiliate-note">As an Amazon Associate I may earn from qualifying purchases.</p>
           </div>
 
@@ -410,9 +407,9 @@
               <span class="ref-code">SCOTT4395475</span>
               <button class="copy-btn" type="button" onclick="copyCode(this)">Copy</button>
             </div>
-            <a href="https://rivian.com/configurations/list?reprCode=SCOTT4395475" target="_blank" rel="noopener noreferrer" style="display:block; text-align:center; margin:10px 0 8px; padding:9px 12px; background:var(--green, #1D9E75); color:#fff; font-weight:700; font-size:13px; border-radius:7px; text-decoration:none;">Configure on Rivian &rarr;</a>
+            <a href="https://rivian.com/configurations/list?reprCode=SCOTT4395475" target="_blank" rel="noopener noreferrer" style="display:block; text-align:center; margin:10px 0 8px; padding:9px 12px; background:var(--green, #1D9E75); color:#fff; font-weight:700; font-size:13px; border-radius:7px; text-decoration:none;">Configure on Rivian</a>
             <div style="font-size:11px; color:var(--text-dim); line-height:1.5; margin-bottom:8px;">Code applies automatically. Some owners report a Guide adding one later, but Rivian's terms say it can't be added after ordering.</div>
-            <a href="/rivian-referral-code/" class="ref-more">How referral rewards work &rarr;</a>
+            <a href="/rivian-referral-code/" class="ref-more">How referral rewards work</a>
           </div>
 
         </aside>
@@ -424,7 +421,7 @@
   <footer>
     <div class="container">
       <img src="/images/logo.svg" alt="Rivian Resource">
-      Independent Rivian resource · Not affiliated with or endorsed by Rivian Automotive, Inc.
+      Independent Rivian resource. Not affiliated with or endorsed by Rivian Automotive, Inc.
       <div class="footer-guides">
         <a href="/which-rivian/">Which Rivian?</a><a href="/r2-buying-guide/">R2 Buying Guide</a><a href="/r1s-buying-guide/">R1S Buying Guide</a>
         <a href="/how-to-order-rivian/">How to Order</a>

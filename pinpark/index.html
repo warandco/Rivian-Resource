@@ -100,8 +100,7 @@
   <section class="ph-hero">
     <div class="container ph-hero-inner">
       <div>
-        <div class="ph-eyebrow">Free daily game</div>
-        <h1>Pin <b>Park</b></h1>
+<h1>Pin <b>Park</b></h1>
         <p>Five national parks, monuments, state parks, trails and landmarks a day. Tap where you think each one is on the map. The closer you land, the more you score.</p>
         <a class="ph-cta" id="phPlay" href="https://playpinpark.com/?utm_source=rivianresource&amp;utm_medium=referral&amp;utm_content=hub">Play today's Pin Park →</a>
         <span class="ph-cta-sub" id="phToday">New places every day at midnight. No sign-up.</span>
@@ -114,8 +113,7 @@
     <div class="container">
 
       <section class="ph-sec">
-        <div class="ph-eyebrow-dk">The basics</div>
-        <h2 class="ph-h2">How it works</h2>
+<h2 class="ph-h2">How it works</h2>
         <div class="ph-grid">
           <div class="ph-step"><span class="ph-num">1</span><b>Read the place</b><span>Five spots a day, easiest first: from Yellowstone to a national monument to a famous trailhead.</span></div>
           <div class="ph-step"><span class="ph-num">2</span><b>Drop your pin</b><span>Tap the map, then hit Submit answer. The closer you land, the more points, up to 100. Lesser-known places are more forgiving.</span></div>
@@ -124,8 +122,7 @@
       </section>
 
       <section class="ph-sec">
-        <div class="ph-eyebrow-dk">After today's puzzle</div>
-        <h2 class="ph-h2">More ways to play</h2>
+<h2 class="ph-h2">More ways to play</h2>
         <div class="ph-grid">
           <a class="ph-mode" href="https://playpinpark.com/?practice&amp;utm_source=rivianresource&amp;utm_medium=referral&amp;utm_content=hub_practice"><b>🎯 Practice</b><span>Five random places, any time. Doesn't touch your streak.</span></a>
           <a class="ph-mode" href="https://playpinpark.com/?practice&amp;clue&amp;utm_source=rivianresource&amp;utm_medium=referral&amp;utm_content=hub_clue"><b>🧩 Clue mode</b><span>You get the fact, not the name. Work out where it is.</span></a>
@@ -134,17 +131,15 @@
       </section>
 
       <section class="ph-sec" id="archive">
-        <div class="ph-eyebrow-dk">Answers</div>
-        <h2 class="ph-h2">Past puzzles, revealed</h2>
+<h2 class="ph-h2">Past puzzles, revealed</h2>
         <p class="ph-lede">Every past day's five places and facts. Spoilers ahead, so each day has a link to play it first. Today's answers stay hidden until tomorrow.</p>
         <div class="ph-arch" id="phArchive">
-          <div class="ph-empty">Answers start showing up tomorrow. Pin Park #1 launched December 7, 2026, so there's only today so far. <a href="https://playpinpark.com/?utm_source=rivianresource&amp;utm_medium=referral&amp;utm_content=hub_archive">Play it now →</a></div>
+          <div class="ph-empty">Answers start showing up tomorrow. Pin Park #1 launched December 7, 2026, so there's only today so far. <a href="https://playpinpark.com/?utm_source=rivianresource&amp;utm_medium=referral&amp;utm_content=hub_archive">Play it now</a></div>
         </div>
       </section>
 
       <section class="ph-sec ph-faq">
-        <div class="ph-eyebrow-dk">Good to know</div>
-        <h2 class="ph-h2">Questions</h2>
+<h2 class="ph-h2">Questions</h2>
         <h3>Where do I play?</h3>
         <p>At <a href="https://playpinpark.com/?utm_source=rivianresource&amp;utm_medium=referral&amp;utm_content=hub_faq">playpinpark.com</a>, on any phone or computer browser.</p>
         <h3>What kind of places are in it?</h3>
@@ -162,8 +157,7 @@
     <section class="ph-rivian">
       <div class="container ph-rivian-inner">
         <div>
-          <div class="ph-eyebrow-dk">From Rivian Resource</div>
-          <h2 class="ph-h2">Want to see these places for real?</h2>
+<h2 class="ph-h2">Want to see these places in person?</h2>
           <p>Pin Park is made by Rivian Resource, an independent guide built by an R1S owner in Las Vegas. If a puzzle gives you trip ideas, here's where to start.</p>
         </div>
         <div class="ph-rivian-links">
@@ -177,7 +171,7 @@
   <footer>
     <div class="container">
       <img src="/images/logo.svg" alt="Rivian Resource">
-      Independent Rivian owner resource · Not affiliated with or endorsed by Rivian Automotive, Inc.
+      Independent Rivian owner resource. Not affiliated with or endorsed by Rivian Automotive, Inc.
       <div class="footer-guides">
         <span class="footer-guides-label">Guides</span><a href="/which-rivian/">Which Rivian?</a><a href="/r2-buying-guide/">R2 Buying Guide</a><a href="/r1s-buying-guide/">R1S Buying Guide</a><a href="/how-to-order-rivian/">How to Order</a>
         <a href="/compare/">R1S vs R2 Comparison</a>
@@ -209,9 +203,9 @@
     var items = DATA.days[i % DATA.days.length].map(function (k) {
       var p = DATA.places[k];
       var st = p[2].split(',').map(function (s) { return NAMES[s] || s; }).join(' / ');
-      return '<li><b>' + esc(p[0]) + '</b><em>' + esc(p[1]) + '</em> <small>· ' + esc(st) + '</small><p>' + esc(p[5]) + '</p></li>';
+      return '<li><b>' + esc(p[0]) + '</b><em>' + esc(p[1]) + '</em> <small>' + esc(st) + '</small><p>' + esc(p[5]) + '</p></li>';
     }).join('');
-    html.push('<details class="ph-day"' + (i === todayIdx - 1 ? ' open' : '') + (shown >= PAGE ? ' hidden' : '') + '><summary>Pin Park #' + (i + 1) + ' <small>' + label + '</small></summary><a class="ph-replay" href="https://playpinpark.com/?p=' + (i + 1) + '&amp;utm_source=rivianresource&amp;utm_medium=referral&amp;utm_content=hub_replay">Play #' + (i + 1) + ' before you peek →</a><ol>' + items + '</ol></details>');
+    html.push('<details class="ph-day"' + (i === todayIdx - 1 ? ' open' : '') + (shown >= PAGE ? ' hidden' : '') + '><summary>Pin Park #' + (i + 1) + ' <small>' + label + '</small></summary><a class="ph-replay" href="https://playpinpark.com/?p=' + (i + 1) + '&amp;utm_source=rivianresource&amp;utm_medium=referral&amp;utm_content=hub_replay">Play #' + (i + 1) + ' before you peek</a><ol>' + items + '</ol></details>');
     shown++;
   }
   if (shown > PAGE) html.push('<button class="ph-more" id="phMore" type="button">Show older puzzles</button>');

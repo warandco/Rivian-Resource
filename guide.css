@@ -22,7 +22,7 @@ a { color: var(--green-dark); }
 /* Header */
 .g-header { background: var(--green-dark); padding: 32px 20px 28px; }
 .g-header-inner { max-width: 780px; margin: 0 auto; }
-.g-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--green-light); margin-bottom: 8px; opacity: .9; }
+.g-eyebrow { font-size: 14px; font-weight: 600; color: var(--green-light); margin-bottom: 8px; }
 .g-title { font-family: 'DM Sans', sans-serif; font-size: clamp(24px, 5vw, 34px); font-weight: 800; color: #fff; line-height: 1.15; margin-bottom: 10px; }
 .g-sub { font-size: 15px; color: rgba(255,255,255,.72); max-width: 620px; }
 .g-meta { margin-top: 14px; font-size: 12px; color: rgba(255,255,255,.55); }
@@ -48,7 +48,7 @@ a { color: var(--green-dark); }
 .g-answer p { font-size: 15px; color: var(--text); margin: 0; }
 
 /* Callouts */
-.g-note { background: var(--gold-pale); border-left: 3px solid var(--gold); border-radius: var(--radius-sm); padding: 10px 14px; font-size: 14px; color: var(--text-muted); margin: 10px 0; }
+.g-note { background: var(--gold-pale); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 14px; font-size: 14px; color: var(--text-muted); margin: 10px 0; }
 .g-note strong { color: var(--text); }
 .g-tip { background: var(--bg); border-radius: var(--radius-sm); padding: 10px 14px; font-size: 14px; color: var(--text-muted); margin: 10px 0; }
 

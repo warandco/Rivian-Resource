@@ -427,8 +427,7 @@
     .owner-note {
       background: var(--card);
       border: 1px solid var(--border);
-      border-left: 3px solid var(--green);
-      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      border-radius: var(--radius-sm);
       padding: 14px 16px;
     }
     .owner-note p {
@@ -688,7 +687,7 @@
     .issues-copy { padding: 9px 14px; border: none; border-radius: var(--radius-sm); background: var(--red-text); color: #fff; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
     @media print {
       .flag-btn, .flag-note, .issues-copy, .issues-hint { display: none !important; }
-      .checklist-item.flagged { box-shadow: none; border-left: 3px solid #000; }
+      .checklist-item.flagged { box-shadow: none; border: 2px solid #000; }
       .checklist-item.flagged .flag-note-print { display: block !important; margin-top: 4px; font-size: 11px; font-weight: 600; color: #000; }
       .issues-box.visible { display: block !important; background: #fff; border: 1px solid #999; break-inside: avoid; }
       .issues-box h3 { color: #000; }
@@ -707,8 +706,7 @@
 <!-- HEADER -->
 <div class="page-header">
   <div class="page-header-inner">
-    <div class="eyebrow">Delivery Day · R1T, R1S &amp; R2</div>
-    <h1 class="page-title">Rivian Delivery Checklist</h1>
+<h1 class="page-title">Rivian Delivery Checklist</h1>
     <p class="page-sub"><strong style="color:#fff;">Inspect before you sign</strong> — that's when you have the most leverage. Most items pass in seconds; the point is catching the rare problem while it's still easy to document. Tap each item, flag and photograph anything off, then paste the issue list into a service request in the app.</p>
     <div class="header-stats">
       <div class="stat-pill"><strong id="itemsStat">50</strong> items</div>
@@ -1296,7 +1294,7 @@
       <div class="done-banner-title">&#10003; Inspection Complete</div>
       <div class="done-banner-sub">All items checked. File any open service requests before you drive away — then go enjoy your Rivian.</div>
       <a href="/first-week/" class="done-banner-link">Next: your first-week setup checklist →</a><br>
-      <a href="#first-buys" class="done-banner-link" style="margin-top:6px; font-weight:600;">What I bought in my first week →</a>
+      <a href="#first-buys" class="done-banner-link" style="margin-top:6px; font-weight:600;">What I bought in my first week</a>
     </div>
     <!-- DEFECT LOG SUMMARY -->
     <div class="issues-box" id="issuesBox" aria-live="polite">
@@ -1369,7 +1367,7 @@
         </div>
         <div class="fb-links"><a href="https://link.amazon/B03dEUQbk" target="_blank" rel="noopener noreferrer sponsored" class="fb-btn">Amazon</a><a href="/accessories/#spare-review" class="fb-review">Review</a></div>
       </div>
-      <div class="fb-foot">As an Amazon Associate, I earn from qualifying purchases at no extra cost to you. <a href="/accessories/">All accessory reviews →</a></div>
+      <div class="fb-foot">As an Amazon Associate, I earn from qualifying purchases at no extra cost to you. <a href="/accessories/">All accessory reviews</a></div>
     </div>
     <div class="owner-note">
       <p>Have a suggestion to improve this checklist? If you've been through a Rivian delivery and noticed something missing, I'd love to hear it — <a href="mailto:rivianresource@gmail.com" style="color:var(--green); text-decoration:none;">rivianresource@gmail.com</a>.</p>
@@ -1444,7 +1442,7 @@
     </div>
     <div class="sidebar-card" style="text-align:center;">
       <div class="sidebar-label">Referral code</div>
-      <p style="font-size:12px; color:var(--text-muted); line-height:1.6; margin-bottom:10px;">Ordered an R1 without a code? Rivian's terms say codes can't be applied retroactively, but some owners report a Guide adding one before delivery, so it's worth asking early. Earns Rivian Rewards points + 3 months of free Adventure Network charging on R1S and R1T orders. <a href="/rivian-referral-code/" style="color:var(--green); text-decoration:none; font-weight:600;">How it works →</a></p>
+      <p style="font-size:12px; color:var(--text-muted); line-height:1.6; margin-bottom:10px;">Ordered an R1 without a code? Rivian's terms say codes can't be applied retroactively, but some owners report a Guide adding one before delivery, so it's worth asking early. Earns Rivian Rewards points + 3 months of free Adventure Network charging on R1S and R1T orders. <a href="/rivian-referral-code/" style="color:var(--green); text-decoration:none; font-weight:600;">How it works</a></p>
       <div style="font-family:'DM Sans',sans-serif; font-size:20px; font-weight:800; color:var(--green); letter-spacing:.04em; margin-bottom:4px;">SCOTT4395475</div>
     </div>
   </div>
@@ -1459,7 +1457,7 @@
   <a href="/rivian-referral-code/">Referral Code</a>
   <a href="/about/">About</a>
 </div>
- <p style="margin-top:8px;">Independent owner resource · Not affiliated with Rivian Automotive, Inc.</p>
+ <p style="margin-top:8px;">Independent owner resource. Not affiliated with Rivian Automotive, Inc.</p>
 </footer>
 <script>
   const SECTIONS = ['exterior', 'glass', 'interior', 'tech', 'roadtest', 'docs'];
@@ -1747,7 +1745,7 @@
         `).join('')}
       `).join('');
     } catch(e) {
-      container.innerHTML = `<p style="font-size:11px; color:var(--text-dim);">Unable to load. <a href="https://www.nhtsa.gov/vehicle-safety/recalls" target="_blank" rel="noopener noreferrer" style="color:var(--green);">Check NHTSA →</a></p>`;
+      container.innerHTML = `<p style="font-size:11px; color:var(--text-dim);">Unable to load. <a href="https://www.nhtsa.gov/vehicle-safety/recalls" target="_blank" rel="noopener noreferrer" style="color:var(--green);">Check NHTSA</a></p>`;
     }
   })();
 </script>
