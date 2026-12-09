@@ -1682,9 +1682,9 @@
     try {
       const results = await Promise.all(vehicles.map(v =>
         fetch(`https://api.nhtsa.gov/recalls/recallsByVehicle?make=${v.make}&model=${v.model}&modelYear=${v.year}`)
-          .then(r => r.json())
+          .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
           .then(d => ({ ...v, recalls: d.results || [] }))
-          .catch(() => ({ ...v, recalls: [] }))
+          .catch(() => ({ ...v, recalls: [], failed: true }))
       ));
       const seen = new Set();
       const grouped = results.map(v => ({
@@ -1695,11 +1695,17 @@
           return true;
         })
       })).filter(v => v.recalls.length > 0);
+      // Never show "no recalls" when NHTSA didn't answer: a failed lookup must not read as an all-clear.
+      if (results.some(v => v.failed)) {
+        container.innerHTML = `<p style="font-size:11px; color:var(--text-dim);">Couldn't reach NHTSA just now. <a href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener noreferrer" style="color:var(--green);">Check your VIN on NHTSA</a></p>`; 
+        if (!grouped.length) return;
+      }
       if (grouped.length === 0) {
-        container.innerHTML = `<p style="font-size:11px; color:var(--text-dim);">No open recalls found for 2025–2027 R1S, R1T, or R2.</p>`;
+        container.innerHTML = `<p style="font-size:11px; color:var(--text-dim);">NHTSA lists no recalls for 2025–2027 R1S, R1T, or R2. Still check your own VIN.</p>`;
         return;
       }
-      container.innerHTML = grouped.map(v => `
+      const partial = results.some(v => v.failed) ? `<p style="font-size:11px; color:var(--text-dim);">Some lookups failed, so this list may be incomplete. <a href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener noreferrer" style="color:var(--green);">Check your VIN on NHTSA</a></p>` : '';
+      container.innerHTML = partial + grouped.map(v => `
         <div class="recall-vehicle-sm">${v.label}</div>
         ${v.recalls.map(r => `
           <div class="recall-entry-sm">
