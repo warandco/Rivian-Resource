@@ -103,6 +103,14 @@
     .acc-verdict { font-size: 14.5px; color: var(--text); line-height: 1.55; margin: 0 0 16px; }
     .acc-verdict span { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--green); margin-bottom: 2px; }
 
+    .compare-box { margin-top: 16px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .compare-head { padding: 10px 14px; background: var(--bg-secondary, #f6f7f9); font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 700; color: var(--text); border-bottom: 1px solid var(--border); }
+    .compare-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: 14px; }
+    .compare-row:last-child { border-bottom: none; }
+    .compare-name { color: var(--text); font-weight: 600; }
+    .compare-links { display: flex; gap: 8px; flex-shrink: 0; }
+    .compare-links a { font-size: 13px; font-weight: 600; color: var(--green); text-decoration: none; border: 1px solid var(--green); border-radius: 6px; padding: 4px 10px; }
+    .compare-links a:hover { background: var(--green); color: #fff; }
     .acc-card-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
 
     /* ─── FULL REVIEW (collapsible row inside the card) ─── */
@@ -220,9 +228,21 @@
               <p class="acc-verdict"><span>Verdict</span>Buy it when it's priced below the Rivian Wall Charger. Otherwise, go with the Rivian Wall Charger, or the Emporia NACS charger at a lower price. I used Emporia's plug-in charger with my previous car, a Jeep 4xe, and it worked very well, so their hard-wired NACS model is the one I'd look at next.</p>
               <div class="acc-card-actions">
                 <a href="https://link.amazon/B05q8vHsa" target="_blank" rel="sponsored noopener noreferrer" class="cta-btn">View on Amazon</a>
-                <a href="https://shop.tesla.com/product/wall-connector?sku=1517085-02-E" target="_blank" rel="noopener noreferrer" class="link-btn">Tesla Shop</a>
-                <a href="https://link.amazon/B01eEhG4o" target="_blank" rel="noopener noreferrer sponsored" data-product="Rivian Wall Charger" class="link-btn">Compare: Rivian Wall Charger (NACS)</a>
-                <a href="https://link.amazon/B0iXMVEB8" target="_blank" rel="sponsored noopener noreferrer" data-product="Emporia Level 2 Charger" class="link-btn">Compare: Emporia (NACS)</a>
+              </div>
+              <div class="compare-box">
+                <div class="compare-head">Compare options and prices</div>
+                <div class="compare-row">
+                  <span class="compare-name">Tesla Wall Connector</span>
+                  <span class="compare-links"><a href="https://link.amazon/B05q8vHsa" target="_blank" rel="sponsored noopener noreferrer" data-product="Tesla Wall Connector">Amazon</a><a href="https://shop.tesla.com/product/wall-connector?sku=1517085-02-E" target="_blank" rel="noopener noreferrer">Tesla Shop</a></span>
+                </div>
+                <div class="compare-row">
+                  <span class="compare-name">Rivian Wall Charger (NACS)</span>
+                  <span class="compare-links"><a href="https://link.amazon/B01eEhG4o" target="_blank" rel="sponsored noopener noreferrer" data-product="Rivian Wall Charger">Amazon</a></span>
+                </div>
+                <div class="compare-row">
+                  <span class="compare-name">Emporia Level 2 (NACS)</span>
+                  <span class="compare-links"><a href="https://link.amazon/B0iXMVEB8" target="_blank" rel="sponsored noopener noreferrer" data-product="Emporia Level 2 Charger">Amazon</a></span>
+                </div>
               </div>
             </div>
           </div>
