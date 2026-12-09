@@ -170,7 +170,6 @@
     @media print {
       .print-ref-top { display: flex !important; justify-content: space-between; align-items: center; gap: 16px; margin: 12px 16px 12px; padding: 8px 12px; border: 1px solid #999; border-radius: 6px; font-size: 11px; color: #222; line-height: 1.5; break-inside: avoid; }
       .print-ref-code { font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 800; letter-spacing: .04em; white-space: nowrap; }
-      .print-ref-url { font-size: 10px; color: #555; white-space: nowrap; }
     }
     /* ── RESET IN PROGRESS BAR + UNDO TOAST ── */
     .progress-reset { display: inline-flex; align-items: center; gap: 5px; margin-left: 6px; padding: 5px 10px 5px 14px; border: none; border-left: 1px solid var(--border); background: none; font-family: 'Figtree', sans-serif; font-size: 12px; font-weight: 600; color: var(--text-dim); cursor: pointer; white-space: nowrap; }
@@ -555,7 +554,14 @@
       .page-header { padding: 16px !important; }
       .checklist-item { break-inside: avoid; }
       body { background: #fff; }
+      .page-header { background: #fff !important; border-bottom: 1px solid #ccc; }
+      .page-title { color: #000 !important; }
+      .page-sub, .page-sub strong, .stat-pill { color: #333 !important; }
+      .stat-pill strong { color: #000 !important; }
+      .crit-toggle, .model-hint[data-model="all"] { display: none !important; }
+      .print-source { display: block !important; margin: -4px 0 8px; font-size: 11px; color: #555; }
     }
+    .print-source { display: none; }
     /* ── SIDEBAR ── */
     .sidebar { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 52px; }
     .sidebar-card {
@@ -689,6 +695,7 @@
 <div class="page-header">
   <div class="page-header-inner">
 <h1 class="page-title">Rivian Delivery Checklist</h1>
+    <div class="print-source">rivianresource.com/delivery</div>
     <p class="page-sub"><strong style="color:#fff;">Inspect before you sign</strong>, while you have the most leverage. Tap each item, flag and photograph anything off, then paste the issue list into a service request in the app.</p>
     <div class="header-stats">
       <div class="stat-pill"><strong id="itemsStat">50</strong> items</div>
@@ -700,7 +707,6 @@
 </div>
 <div class="print-ref-top">
   <div><strong>Ordered an R1S or R1T without a referral code?</strong> Rivian's terms say a code can't be added after you order, but some owners say their Guide added one anyway. Ask your Guide about owner code <span class="print-ref-code">SCOTT4395475</span> before you sign. If accepted, it earns Rivian Rewards points + 3 months of free Adventure Network charging.</div>
-  <div class="print-ref-url">rivianresource.com/delivery</div>
 </div>
 <div class="page-body">
   <div class="main-col">
@@ -1491,6 +1497,7 @@
       b.classList.toggle('active', b.getAttribute('data-model') === model)
     );
     const hint = document.getElementById('modelHint');
+    if (hint) hint.dataset.model = model;
     if (hint) hint.textContent = MODEL_HINTS[model] || '';
     const pl = document.getElementById('printTopLabel');
     if (pl) pl.textContent = model === 'all' ? 'Print checklist' : 'Print ' + model.toUpperCase() + ' checklist';
