@@ -734,7 +734,7 @@
       <button type="button" class="print-top-btn" id="printTopBtn" onclick="printChecklist()"><svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span id="printTopLabel">Print checklist</span></button>
     </div>
     <div class="model-hint" id="modelHint"></div>
-    <label class="crit-toggle"><input type="checkbox" id="critOnly" onchange="toggleCriticalOnly(this.checked)"><span class="crit-toggle-text">Short on time? Show only <span class="badge badge-critical">Critical</span> items, the ones not to sign without.</span></label>
+    <label class="crit-toggle"><input type="checkbox" id="critOnly" onchange="toggleCriticalOnly(this.checked)"><span class="crit-toggle-text">Short on time? Show only <span class="badge badge-critical">Critical</span> items, the ones not to sign without<span id="critCount"></span>.</span></label>
     <div class="print-help" id="printHelpTop" role="status" style="display:none;"><strong>Print menu didn't open?</strong> In Safari, tap the Share button, then <strong>Print</strong>. If you opened this link inside an app (Reddit, Google, Gmail), first tap the compass or "Open in Safari," then print.</div>
     <!-- JUMP NAV -->
     <nav class="jump-nav">
@@ -1467,6 +1467,11 @@
     document.getElementById('progressFill').style.width = pct + '%';
     document.getElementById('progressLabel').textContent = totalChecked + ' / ' + totalVisible;
     document.getElementById('progressPct').textContent = pct + '%';
+    // Critical items for the chosen model, with a rough time (the full 50 take about 45 minutes)
+    const critN = [...document.querySelectorAll('.checklist-item')].filter(it => itemMatches(it, currentModel) && it.querySelector('.badge-critical')).length;
+    const cc = document.getElementById('critCount');
+    if (cc) cc.textContent = critN ? ' (' + critN + ' items, about ' + Math.max(5, Math.round(critN * 0.9 / 5) * 5) + ' minutes)' : '';
+    syncUrl();
     const itemsStat = document.getElementById('itemsStat');
     if (itemsStat) itemsStat.textContent = totalVisible;
     const pr = document.getElementById('progressReset');
@@ -1474,6 +1479,30 @@
     const banner = document.getElementById('doneBanner');
     if (totalVisible > 0 && totalChecked === totalVisible) banner.classList.add('visible');
     else banner.classList.remove('visible');
+  }
+
+  // Shareable filtered views: /delivery/?model=r2&critical opens the R2 critical-only list.
+  // The address bar follows the filters so a copied link shares the same view.
+  let urlReady = false;
+  function syncUrl() {
+    if (!urlReady || !window.history || !history.replaceState) return;
+    const q = [];
+    if (currentModel !== 'all') q.push('model=' + currentModel);
+    if (criticalOnly) q.push('critical');
+    history.replaceState(null, '', location.pathname + (q.length ? '?' + q.join('&') : '') + location.hash);
+  }
+  function applyUrlFilters() {
+    const p = new URLSearchParams(location.search);
+    const m = (p.get('model') || '').toLowerCase();
+    if (['r1t', 'r1s', 'r2'].includes(m)) applyModelFilter(m);
+    if (p.has('critical')) {
+      const box = document.getElementById('critOnly');
+      if (box) box.checked = true;
+      criticalOnly = true;
+      recompute();
+      if (typeof gtag === 'function') gtag('event', 'critical_only_view', { model: currentModel, source: 'link' });
+    }
+    urlReady = true;
   }
 
   function toggleCheck(item) {
@@ -1648,6 +1677,7 @@
   restoreState();
   applyIssues();
   applyModelFilter('all');
+  applyUrlFilters();
 
   (function initJumpNav() {
     const links = {};
