@@ -4,7 +4,7 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Rivian First Week Checklist for New R2, R1S &amp; R1T Owners</title>
-  <meta name="description" content="Just took delivery? A 26-item checklist for your first week with a Rivian R2, R1S, or R1T: phone key, door releases, home charging, Gear Guard storage, trial deadlines, and delivery-ticket follow-up."/>
+  <meta name="description" content="Just took delivery? A 27-item checklist for your first week with a Rivian R2, R1S, or R1T: phone key, door releases, home charging, Gear Guard storage, trial deadlines, and delivery-ticket follow-up."/>
   <link rel="canonical" href="https://www.rivianresource.com/first-week/"/>
   <meta property="og:title" content="Rivian First Week Checklist — R2, R1S &amp; R1T"/>
   <meta property="og:description" content="The setup steps new Rivian owners miss: Gear Guard storage, charge limits, trial deadlines, and closing out delivery tickets."/>
@@ -702,7 +702,7 @@
 <div id="site-nav"></div>
 <div class="progress-bar-wrap">
   <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-  <div class="progress-label" id="progressLabel">0 / 26</div>
+  <div class="progress-label" id="progressLabel">0 / 27</div>
   <div class="progress-pct" id="progressPct">0%</div>
   <button type="button" class="progress-reset" id="progressReset" onclick="resetChecklist()" aria-label="Reset checklist" hidden><svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-5"/></svg>Reset</button>
 </div>
@@ -711,7 +711,7 @@
 <h1 class="page-title">Your First Week With a Rivian</h1>
     <p class="page-sub"><strong style="color:#fff;">You inspected it, signed, and drove home.</strong> These are the setup steps new owners most often miss: Gear Guard that records nothing, trials that lapse, charging left on defaults, and delivery tickets that stall. Work through them day by day, and your progress saves on this device.</p>
     <div class="header-stats">
-      <div class="stat-pill"><strong id="itemsStat">26</strong> items</div>
+      <div class="stat-pill"><strong id="itemsStat">27</strong> items</div>
       <div class="stat-pill"><strong>7</strong> days</div>
       <div class="stat-pill"><strong>5</strong> sections</div>
       <div class="stat-pill">Reviewed <strong>Dec 2026</strong></div>
@@ -823,6 +823,14 @@
             <div class="check-note">Every R1 has air suspension. If your driveway is steep or your garage door is low, check the clearance at the height you'll actually park at.</div>
           </div>
           <span class="badge badge-note">Optional</span>
+        </div>
+        <div class="checklist-item" data-models="r1t r1s r2" onclick="toggleCheck(this)">
+          <div class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div class="check-content">
+            <div class="check-label">Phone paired; speakers, USB-C ports, and outlets all work</div>
+            <div class="check-note">Pair your phone and play music at moderate volume, checking each speaker zone, and turn it up if you have an upgraded audio package. Then test the front and rear USB-C ports, and plug a small device into every 120V outlet and the 12V socket, in the cabin and cargo area. 120V outlets may need to be turned on from the center display first. A dead port or a buzzing speaker is an easy service ticket in your first week.</div>
+          </div>
+          <span class="badge badge-important">Recommended</span>
         </div>
       </div>
     </div>
@@ -1152,7 +1160,7 @@
 </footer>
 <script>
   const SECTIONS = ['day1', 'charging', 'gearguard', 'software', 'followup'];
-  const STORE_KEY = 'rivian-firstweek-v3';
+  const STORE_KEY = 'rivian-firstweek-v4';
   let currentModel = 'all';
   const MODEL_HINTS = {
     all: 'Showing all items. Pick your model to hide steps that don’t apply to it.',
@@ -1220,15 +1228,29 @@
     document.getElementById('undoToast').classList.remove('visible');
     recompute(); saveState();
   }
+  // Checked state is stored by item label (v4), so adding items doesn't shift saved checks.
+  function normLabel(el) { const l = el.querySelector('.check-label'); return l ? l.textContent.replace(/\s+/g, ' ').trim() : ''; }
   function saveState() {
-    try { localStorage.setItem(STORE_KEY, JSON.stringify([...document.querySelectorAll('.checklist-item')].map(el => el.classList.contains('checked') ? 1 : 0))); } catch (e) {}
+    const state = {};
+    document.querySelectorAll('.checklist-item').forEach(el => { if (el.classList.contains('checked')) state[normLabel(el)] = 1; });
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
   }
-  function clearState() { try { localStorage.removeItem(STORE_KEY); } catch (e) {} }
+  function clearState() { try { localStorage.removeItem(STORE_KEY); localStorage.removeItem('rivian-firstweek-v3'); } catch (e) {} }
+  // One-time move from the old index-based save (26-item list, before Dec 11 2026).
+  const V3_LABELS = ["Phone key working on every driver's phone", "Other drivers added as Authorized Drivers", "Driver profiles saved", "Regen and drive mode set the way you like", "Insurance card and registration in the vehicle", "Everyone knows how to open the doors without power", "All-weather floor mats in before the first muddy day", "Ride height set for your garage and driveway", "Home charging working", "Daily charge limit set to 70–80%", "Charging scheduled for off-peak hours", "Payment method added in the Rivian app", "The right adapter in the vehicle", "Free charging used if you got it", "USB drive installed for Gear Guard", "Test recording saved and viewable", "Software up to date", "Autonomy+ trial end date on your calendar", "Connect+ trial end date on your calendar", "Hands-free driving tried on a familiar road", "Every delivery-day ticket has a next step", "Roadside assistance saved in your phone", "Tire pressures checked", "Paint protection decided", "Screen protectors installed", "Jack pucks in the vehicle"];
+  function migrateV3() {
+    let v3; try { v3 = JSON.parse(localStorage.getItem('rivian-firstweek-v3') || 'null'); } catch (e) { return null; }
+    if (!Array.isArray(v3)) return null;
+    const state = {}; V3_LABELS.forEach((l, i) => { if (v3[i] === 1) state[l] = 1; });
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); localStorage.removeItem('rivian-firstweek-v3'); } catch (e) {}
+    return state;
+  }
   function restoreState() {
     let state = null;
-    try { state = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch (e) { return; }
-    if (!Array.isArray(state)) return;
-    document.querySelectorAll('.checklist-item').forEach((el, i) => { if (state[i] === 1) el.classList.add('checked'); });
+    try { state = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch (e) {}
+    if (!state || Array.isArray(state)) state = migrateV3();
+    if (!state) return;
+    document.querySelectorAll('.checklist-item').forEach(el => { if (state[normLabel(el)] === 1) el.classList.add('checked'); });
   }
   document.querySelectorAll('.model-ct').forEach(el => {
     const model = el.getAttribute('data-ct'); let n = 0;
