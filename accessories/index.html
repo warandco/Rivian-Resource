@@ -57,7 +57,7 @@
     }
 
     .filter-btn:hover { border-color: var(--border-hover); color: var(--text); }
-    .acc-card[hidden], .acc-group[hidden], .resource-row[hidden], .ql-group[hidden] { display: none !important; }
+    .acc-card-actions [hidden], .acc-card[hidden], .acc-group[hidden], .resource-row[hidden], .ql-group[hidden] { display: none !important; }
     .filter-btn .model-ct { opacity: .7; font-weight: 500; }
     .filter-btn.active { background: var(--green); border-color: var(--green); color: #fff; }
 
@@ -275,11 +275,11 @@
               </div>
               <div class="acc-card-title">Rivian All-Weather Floor Mats</div>
               <p class="acc-card-excerpt">Two small kids, regular hikes, and a few camping trips a year make these a necessity for me. They fit perfectly, clean up easily, and have been in since delivery day.</p>
-              <p class="fit-note"><strong>R1S &amp; R2:</strong> Separate sets. The main button is the R1S set I use; check it matches your seating layout, since captain's chairs change the second-row floor. I haven't tested the R2 set.</p>
+              <p class="fit-note"><strong>R1S &amp; R2:</strong> Separate sets. I use the R1S set; check it matches your seating layout, since captain's chairs change the second-row floor. I haven't tested the R2 set.</p>
               <p class="acc-verdict"><span>Verdict</span>If your Rivian sees kids, trails, or weather, put these in on day one.</p>
               <div class="acc-card-actions">
-                <a href="https://link.amazon/B05BvXw4X" target="_blank" rel="sponsored noopener noreferrer" class="cta-btn" data-product="R1S All-Weather Floor Mats">View on Amazon (R1S)</a>
-                <a href="https://link.amazon/B03rzFT3T" target="_blank" rel="sponsored noopener noreferrer" class="link-btn" data-product="R2 All-Weather Floor Mats">R2 Version</a>
+                <a href="https://link.amazon/B05BvXw4X" target="_blank" rel="sponsored noopener noreferrer" class="cta-btn" data-for="r1" data-product="R1S All-Weather Floor Mats">View on Amazon (R1S)</a>
+                <a href="https://link.amazon/B03rzFT3T" target="_blank" rel="sponsored noopener noreferrer" class="link-btn" data-for="r2" data-primary="View on Amazon (R2)" data-product="R2 All-Weather Floor Mats">R2 Version</a>
               </div>
             </div>
           </div>
@@ -372,11 +372,11 @@
               </div>
               <div class="acc-card-title">TWRAPS Screen Protectors (Matte)</div>
               <p class="acc-card-excerpt">A cheap, smart way to protect the screens you use every drive. The matte finish hides fingerprints and smudges.</p>
-              <p class="fit-note"><strong>R1 &amp; R2:</strong> Separate kits. Use the main button for R1S/R1T and the R2 Version link for the R2.</p>
+              <p class="fit-note"><strong>R1 &amp; R2:</strong> TWRAPS makes separate kits for each.</p>
               <p class="acc-verdict"><span>Verdict</span>The films are perfectly cut and fit each screen like a glove. I highly recommend them, and I wouldn't hesitate to buy them again if I ever need to replace one.</p>
               <div class="acc-card-actions">
-                <a href="https://amzn.to/4d0EwyM" target="_blank" rel="sponsored noopener noreferrer" class="cta-btn">View on Amazon (R1S/R1T)</a>
-                <a href="https://link.amazon/B09qHexvt" target="_blank" rel="sponsored noopener noreferrer" class="link-btn">R2 Version</a>
+                <a href="https://amzn.to/4d0EwyM" target="_blank" rel="sponsored noopener noreferrer" class="cta-btn" data-for="r1">View on Amazon (R1S/R1T)</a>
+                <a href="https://link.amazon/B09qHexvt" target="_blank" rel="sponsored noopener noreferrer" class="link-btn" data-for="r2" data-primary="View on Amazon (R2)">R2 Version</a>
               </div>
             </div>
           </div>
@@ -609,6 +609,14 @@
   function apply(m, user){
     cards.forEach(function(c){ c.hidden=!fits(c,m); });
     rows.forEach(function(r){ r.hidden=!fits(r,m); });
+    document.querySelectorAll('.acc-card-actions [data-for]').forEach(function(btn){
+      if(!btn.dataset.label){ btn.dataset.label=btn.textContent; btn.dataset.cls=btn.className; }
+      var f=btn.getAttribute('data-for');
+      btn.hidden = m!=='all' && f!==m;
+      var promote = m===f && btn.dataset.primary;
+      btn.className = promote ? 'cta-btn' : btn.dataset.cls;
+      btn.textContent = promote ? btn.dataset.primary : btn.dataset.label;
+    });
     document.querySelectorAll('.acc-group').forEach(function(g){ g.hidden=!g.querySelector('.acc-card:not([hidden])'); });
     document.querySelectorAll('.ql-group').forEach(function(h){ var n=h.nextElementSibling, any=false; while(n && !n.classList.contains('ql-group')){ if(n.classList.contains('resource-row') && !n.hidden) any=true; n=n.nextElementSibling; } h.hidden=!any; });
     document.querySelectorAll('#modelFilter .filter-btn').forEach(function(b){ var on=b.getAttribute('data-model')===m; b.classList.toggle('active',on); b.setAttribute('aria-pressed',on?'true':'false'); });
