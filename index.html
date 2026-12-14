@@ -8,14 +8,14 @@
   <link rel="canonical" href="https://www.rivianresource.com/" />
   <meta property="og:title" content="Rivian Resource: The independent Rivian resource"/>
   <meta property="og:description" content="Buying guides, a delivery checklist, owner-tested gear and Rivian news. Built by a Rivian owner."/>
-  <meta property="og:image" content="https://www.rivianresource.com/images/r1s-bigbear-1100.jpg" />
+  <meta property="og:image" content="https://www.rivianresource.com/images/r1s-bigbear-wide-1100.jpg" />
   <meta property="og:url" content="https://www.rivianresource.com/" />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="/images/logo.svg?v=3">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=3">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=3">
-  <link rel="preload" href="/images/r1s-bigbear.jpg" as="image" media="(min-width: 761px)">
-  <link rel="preload" href="/images/r1s-bigbear-1100.jpg" as="image" media="(max-width: 760px)">
+  <link rel="preload" href="/images/r1s-bigbear-wide.jpg" as="image" media="(min-width: 761px)">
+  <link rel="preload" href="/images/r1s-bigbear-wide-1100.jpg" as="image" media="(max-width: 760px)">
   <link rel="preload" href="/fonts/national-park-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/shared.css?v=2">
 
@@ -52,13 +52,15 @@
 
     /* ── Hero: the trailhead sign and the route ── */
     .trailhead { background: var(--forest); color: var(--letter); }
-    .photo { background: #2a3b30 url(/images/r1s-bigbear.jpg) center 90% / cover no-repeat; min-height: min(78vh, 720px); padding: 56px 0; display: flex; align-items: flex-start; }
-    .photo .sign { max-width: 640px; }
+    .photo { position: relative; background: var(--forest); min-height: 460px; padding: 40px 0; display: flex; align-items: center; }
+    .photo::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 62%; background: #2a3b30 url(/images/r1s-bigbear-wide.jpg) center 78% / cover no-repeat; }
+    .photo .wrap { position: relative; z-index: 1; }
+    .photo .sign { max-width: 560px; }
     .sign {
       background: var(--sign); color: var(--letter); border-radius: 6px; padding: 30px 34px 28px; max-width: 780px;
       box-shadow: inset 0 0 0 3px var(--sign-edge), inset 0 0 0 7px var(--sign), inset 0 0 0 9px rgba(241,230,207,.35);
     }
-    .sign h1 { font: 800 clamp(38px, 5vw, 66px)/1.02 'National Park', sans-serif; margin-bottom: 14px; }
+    .sign h1 { font: 800 clamp(34px, 4vw, 52px)/1.04 'National Park', sans-serif; margin-bottom: 14px; text-wrap: balance; }
     .sign p { max-width: 50ch; color: #E8D9BB; }
     .route { padding: 48px 0 60px; }
     .route ol { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0 18px; position: relative; }
@@ -160,9 +162,10 @@
       .gear { grid-template-columns: 1fr 1fr; gap: 24px; }
     }
     @media (max-width: 760px) {
-      .photo { background: var(--forest) url(/images/r1s-bigbear-1100.jpg) top center / 100% auto no-repeat; min-height: 0; padding: 0; display: block; }
+      .photo { background: var(--forest) url(/images/r1s-bigbear-wide-1100.jpg) top center / 100% auto no-repeat; min-height: 0; padding: 0; display: block; }
       .photo .wrap { width: 100%; }
-      .photo::before { content: ""; display: block; aspect-ratio: 4 / 3; }
+      .photo::after { display: none; }
+      .photo::before { content: ""; display: block; aspect-ratio: 2576 / 1527; }
       .photo .sign { border-radius: 0; max-width: none; }
       .sign { padding: 22px 20px 20px; }
       .route { padding: 36px 0 44px; }

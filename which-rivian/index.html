@@ -77,6 +77,16 @@
     .m-band .m-card { border-color: transparent; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
     .m-band .m-card:hover { border-color: var(--green-light); box-shadow: 0 10px 24px rgba(0,0,0,.25); }
     .m-band .g-disclaimer { color: rgba(255,255,255,.65); margin-top: 14px; }
+    @media screen {
+      .g-section.m-band { padding: 30px 32px 28px; border-radius: 4px; border-top: 0; }
+      .m-band::before { display: none; }
+      .g-section.m-band h2 { color: var(--letter, #F1E6CF); }
+      .m-card, .m-band .m-card { border-radius: 4px; box-shadow: none; transform: none; }
+      .m-band .m-card:hover { box-shadow: none; border-color: var(--trail, #C98B2B); transform: none; }
+      .m-tag { text-transform: none; letter-spacing: 0; background: none; padding: 0; border-radius: 0; font-size: 13.5px; font-weight: 600; }
+      .m-band .g-disclaimer { color: #C9D4CC; }
+    }
+    @media screen and (max-width: 680px) { .g-section.m-band { padding: 24px 18px 22px; } }
   </style>
 </head>
 <body>
