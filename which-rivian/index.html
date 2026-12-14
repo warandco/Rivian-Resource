@@ -56,6 +56,36 @@
     .g-model-price { font-size: 13px; color: var(--green-dark); font-weight: 700; margin-bottom: 6px; }
     .g-model p { font-size: 14px; margin-bottom: 8px; }
     @media (max-width: 520px) { .g-opts { grid-template-columns: 1fr 1fr; } .g-q[data-q="tow"] .g-opts, .g-q[data-q="budget"] .g-opts { grid-template-columns: 1fr; } }
+    /* Trailhead skin for the picker */
+    @media screen {
+      .g-picker { border-radius: 4px; box-shadow: none; border-color: var(--rule, #D9DCD6); }
+      .g-picker h2 { font-size: 24px; color: var(--forest, #1E3B2F); }
+      .g-picker-progress { color: var(--ink-2, #4A5049); font-family: 'Schibsted Grotesk', sans-serif; font-weight: 600; }
+      .g-q-num { background: transparent; border: 1.5px solid var(--forest, #1E3B2F); color: var(--forest, #1E3B2F); }
+      .g-q.answered .g-q-num { background: var(--forest, #1E3B2F); color: var(--letter, #F1E6CF); }
+      .g-opt { border-radius: 4px; border-color: #B9BFB6; padding: 11px 14px; }
+      .g-opt::after { display: none; }
+      .g-opt:hover { border-color: var(--forest, #1E3B2F); box-shadow: none; }
+      .g-opt:focus-visible { outline: 3px solid rgba(201,139,43,.6); }
+      .g-opt[aria-pressed="true"] { background: var(--forest, #1E3B2F); border-color: var(--forest, #1E3B2F); box-shadow: none; color: var(--letter, #F1E6CF); }
+      .g-opt[aria-pressed="true"] .g-opt-sub { color: #C9D4CC; }
+      .g-result { background: var(--sign); color: var(--letter, #F1E6CF); border: 0; border-radius: 6px; padding: 24px 24px 22px;
+        box-shadow: inset 0 0 0 3px var(--sign-edge), inset 0 0 0 7px var(--sign), inset 0 0 0 9px rgba(241,230,207,.3); }
+      .g-result-label { text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 600; color: #E8D9BB; }
+      .g-result-model { font-size: 38px; color: var(--letter, #F1E6CF); margin: 0 0 10px; }
+      .g-result li { color: #E8D9BB; font-size: 15px; }
+      .g-result-actions .g-btn-primary { background: var(--letter, #F1E6CF); color: var(--sign); border-color: var(--letter, #F1E6CF); }
+      .g-result-actions .g-btn-ghost { background: transparent; color: var(--letter, #F1E6CF); border-color: rgba(241,230,207,.6); }
+      .g-btn { border-radius: 4px; }
+      .g-result-ref { margin: 18px 0 16px; padding-top: 16px; border-top: 1px solid rgba(241,230,207,.25); }
+      .g-result-ref p { color: #E8D9BB; font-size: 15px; margin: 0; }
+      .g-ref-code { display: block; font: 800 30px/1.1 'National Park', sans-serif; letter-spacing: .03em; margin: 12px 0 14px; color: #fff; }
+      .g-ref-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+      .g-ref-primary { background: var(--letter, #F1E6CF); color: var(--sign); border-color: var(--letter, #F1E6CF); }
+      .g-result .g-ref-ghost { background: transparent !important; color: var(--letter, #F1E6CF) !important; border: 1.5px solid rgba(241,230,207,.6) !important; }
+      .g-result.is-r1 .g-result-actions { gap: 18px; }
+      .g-result.is-r1 .g-result-actions .g-btn { background: none; border: 0; padding: 0; color: var(--letter, #F1E6CF); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+    }
     .m-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 4px; }
     .m-card { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 12px; padding: 16px; text-decoration: none; color: var(--text); background: #fff; transition: border-color .15s, box-shadow .15s, transform .15s; }
     .m-card:hover { border-color: var(--green); box-shadow: 0 4px 14px rgba(29,158,117,.10); transform: translateY(-2px); }
@@ -106,7 +136,7 @@
   <section class="g-picker" id="picker">
     <div class="g-picker-head">
       <h2>Find your Rivian</h2>
-      <span class="g-picker-progress" id="pickProgress">0 of 4</span>
+      <span class="g-picker-progress" id="pickProgress">0 of 5</span>
     </div>
     <p class="g-picker-intro">Tap one answer for each question. Your recommendation appears after the last one.</p>
 
@@ -143,8 +173,8 @@
     <div class="g-q" data-q="want">
       <div class="g-q-label"><span class="g-q-num">5</span>What matters more?</div>
       <div class="g-opts">
-        <button type="button" class="g-opt" data-v="value" aria-pressed="false"><span class="g-opt-main">Best value</span><span class="g-opt-sub">What I need, for less</span></button>
-        <button type="button" class="g-opt" data-v="top" aria-pressed="false"><span class="g-opt-main">The flagship</span><span class="g-opt-sub">Most range, power and ride comfort</span></button>
+        <button type="button" class="g-opt" data-v="value" aria-pressed="false"><span class="g-opt-main">Best value</span><span class="g-opt-sub">Just what I need</span></button>
+        <button type="button" class="g-opt" data-v="top" aria-pressed="false"><span class="g-opt-main">The flagship</span><span class="g-opt-sub">Most range and power</span></button>
       </div>
     </div>
 
@@ -152,11 +182,18 @@
       <div class="g-result-label">Our pick for you</div>
       <div class="g-result-model" id="pickModel"></div>
       <ul id="pickWhy"></ul>
+      <div class="g-result-ref" id="pickRef" hidden>
+        <p>Ordering an R1? An owner's referral code gets you Rivian Rewards points plus 3 months of Adventure Network charging, at no change to your price. If this helped, use mine.</p>
+        <span class="g-ref-code">SCOTT4395475</span>
+        <div class="g-ref-actions">
+          <a class="g-btn g-ref-primary" id="pickConfigure" href="https://rivian.com/configurations/list?reprCode=SCOTT4395475" rel="noopener" target="_blank">Configure an R1, code applied →</a>
+          <a href="#" class="g-btn g-ref-ghost" data-copy-code data-copied-text="Copied ✓">Copy code</a>
+        </div>
+      </div>
       <div class="g-result-actions">
         <a class="g-btn g-btn-primary" id="pickGuide" href="#">Read the guide →</a>
         <a class="g-btn g-btn-ghost" href="/compare/">Compare in the builder</a>
       </div>
-      <p class="g-result-ref" id="pickRef" hidden>Ordering an R1? Enter an owner's referral code at checkout for Rewards points plus 3 months of Adventure Network charging. Mine is <strong>SCOTT4395475</strong>, <a href="#" data-copy-code data-copied-text="Copied ✓">Copy</a>, <a href="https://rivian.com/configurations/list?reprCode=SCOTT4395475" rel="noopener" target="_blank">apply it automatically</a></p>
     </div>
   </section>
 
@@ -276,7 +313,7 @@
       answers[q.dataset.q] = b.dataset.v;
       q.classList.add('answered');
       var n = Object.keys(answers).length;
-      document.getElementById('pickProgress').textContent = n === qs.length ? 'Done' : n + ' of ' + qs.length;
+      document.getElementById('pickProgress').textContent = n + ' of ' + qs.length;
       if (n === qs.length) show(pick(answers));
     });
   });
@@ -290,7 +327,7 @@
       else why.push('Premium is the value trim. Long Range adds the most range (up to 420 miles).');
       if (a.seats === '7') why.push('Heads up: the R1T seats five. If you need six or seven seats, the R1S tows 7,700 lb.');
       if (a.budget === 'low') why.push('A new R1T starts at $79,990. Under $60k means a used R1T, so check Rivian’s pre-owned inventory.');
-      return { model: 'R1T', guide: '/r1s-buying-guide/#trims', label: 'Read the trim guide (R1T shares R1S trims) →', r1: true, why: why };
+      return { model: 'R1T', cfg: 'R1T', guide: '/r1s-buying-guide/#trims', label: 'Read the trim guide (R1T shares R1S trims) →', r1: true, why: why };
     }
     if (a.seats === '7' || a.tow === 'mid' || (a.want === 'top' && a.budget !== 'low')) {
       if (a.seats !== '7' && a.tow !== 'mid') why.push('You need five seats, but you want the flagship. The R1S is the bigger, more capable SUV: up to 410 miles of range versus 330, air suspension, and 7,700 lb towing.');
@@ -298,9 +335,9 @@
       if (a.tow === 'mid') why.push('It tows 7,700 lb. The R2 tops out at 4,400 lb.');
       if (a.budget === 'low') why.push('A new R1S starts at $83,990. Under $60k means a used R1S. Gen 2 (2025+) has the newest driver-assist hardware.');
       else if (a.budget === 'mid') why.push('Premium ($83,990) fits. Long Range ($90,990) is the range pick if you can stretch.');
-      else if (a.want === 'top') why.push('For the flagship R1S, pick the Long Range battery (up to 410 miles) on Performance or Quad.');
+      else if (a.want === 'top') why.push(a.seats !== '7' && a.tow !== 'mid' ? 'Pick the Long Range battery on Performance or Quad.' : 'For the flagship R1S, pick the Long Range battery (up to 410 miles) on Performance or Quad.');
       else why.push('Premium Long Range is the family pick. Performance and Quad are for people who want the speed.');
-      return { model: 'R1S', guide: '/r1s-buying-guide/', label: 'Which R1S to buy →', r1: true, why: why };
+      return { model: 'R1S', cfg: 'R1S', guide: '/r1s-buying-guide/', label: 'Which R1S to buy →', r1: true, why: why };
     }
     why.push('Five seats and under 4,400 lb of towing: the R2 does that for far less than an R1S.');
     if (a.want === 'top' && a.budget === 'low') why.push('The flagship R1S starts at $83,990 new, so under $60k the R2 Performance is the top pick.');
@@ -316,6 +353,8 @@
     r.why.forEach(function (w) { var li = document.createElement('li'); li.textContent = w; ul.appendChild(li); });
     var g = document.getElementById('pickGuide'); g.href = r.guide; g.textContent = r.label;
     document.getElementById('pickRef').hidden = !r.r1;
+    var box0 = document.getElementById('pickResult'); box0.classList.toggle('is-r1', !!r.r1);
+    if (r.cfg) { var c = document.getElementById('pickConfigure'); c.href = 'https://rivian.com/configurations/builder?MODEL=' + r.cfg + '&reprCode=SCOTT4395475'; c.textContent = 'Configure an ' + r.cfg + ', code applied →'; }
     var box = document.getElementById('pickResult'); box.classList.add('show');
     if (typeof gtag === 'function') gtag('event', 'picker_result', { model: r.model, body: answers.body, seats: answers.seats, tow: answers.tow, budget: answers.budget, want: answers.want });
     if (box.getBoundingClientRect().top > window.innerHeight - 120) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
