@@ -52,9 +52,10 @@
 
     /* ── Hero: the trailhead sign and the route ── */
     .trailhead { background: var(--forest); color: var(--letter); }
-    .photo { position: relative; background: var(--forest); min-height: 460px; padding: 40px 0; display: flex; align-items: center; }
+    .photo { position: relative; background: var(--forest); min-height: 400px; padding: 32px 0; display: flex; align-items: center; }
     .photo::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 62%; background: #2a3b30 url(/images/r1s-bigbear-wide.jpg) center bottom / cover no-repeat; }
     .photo .wrap { position: relative; z-index: 1; }
+    @media (min-width: 761px) and (max-width: 1050px) { .photo .sign { max-width: 44% !important; } .photo .sign p { font-size: 15px; } .photo .sign h1 { font-size: 34px; } }
     .photo .sign { max-width: 560px; }
     .sign {
       background: var(--sign); color: var(--letter); border-radius: 6px; padding: 30px 34px 28px; max-width: 780px;
@@ -165,10 +166,10 @@
       .gear { grid-template-columns: 1fr 1fr; gap: 24px; }
     }
     @media (max-width: 760px) {
-      .photo { background: var(--forest) url(/images/r1s-bigbear-wide-1100.jpg) top center / 100% auto no-repeat; min-height: 0; padding: 0; display: block; }
+      .photo { background: var(--forest) url(/images/r1s-bigbear-wide-1100.jpg) center -14.8vw / 100% auto no-repeat; min-height: 0; padding: 0; display: block; }
       .photo .wrap { width: 100%; }
       .photo::after { display: none; }
-      .photo::before { content: ""; display: block; aspect-ratio: 2576 / 1527; }
+      .photo::before { content: ""; display: block; aspect-ratio: 2576 / 1145; }
       .photo .sign { border-radius: 0; max-width: none; }
       .sign { padding: 22px 20px 20px; }
       .route { padding: 36px 0 44px; }
