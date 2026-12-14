@@ -53,7 +53,7 @@
     /* ── Hero: the trailhead sign and the route ── */
     .trailhead { background: var(--forest); color: var(--letter); }
     .photo { position: relative; background: var(--forest); min-height: 460px; padding: 40px 0; display: flex; align-items: center; }
-    .photo::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 62%; background: #2a3b30 url(/images/r1s-bigbear-wide.jpg) center 78% / cover no-repeat; }
+    .photo::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 62%; background: #2a3b30 url(/images/r1s-bigbear-wide.jpg) center bottom / cover no-repeat; }
     .photo .wrap { position: relative; z-index: 1; }
     .photo .sign { max-width: 560px; }
     .sign {
@@ -99,7 +99,7 @@
     .news-fallback { padding-top: 12px; color: var(--ink-2); }
     .news-fallback a { color: var(--forest); font-weight: 600; }
     @media (max-width: 760px) { .news-item:nth-child(n+6) { display: none; } }
-    .ticker { margin-top: 28px; }
+    .ticker { margin-top: 36px; }
     .ticker h3 { font: 700 17px 'National Park', sans-serif; color: var(--forest); margin-bottom: 4px; }
 
     /* referral: a small trail sign of its own */
@@ -158,7 +158,10 @@
 
     @media (max-width: 860px) {
       .split, .offtrail { grid-template-columns: 1fr; gap: 40px; }
-      .split aside { order: -1; }
+      .split aside { display: contents; }
+      .split .ref-sign { order: -2; }
+      .split .recall { order: -1; }
+      .split .ticker { order: 1; margin-top: 0; }
       .gear { grid-template-columns: 1fr 1fr; gap: 24px; }
     }
     @media (max-width: 760px) {
@@ -239,15 +242,6 @@
             <a href="https://insideevs.com/rivian/" target="_blank" rel="noopener noreferrer">InsideEVs</a> or
             <a href="https://electrek.co/guides/rivian/" target="_blank" rel="noopener noreferrer">Electrek</a>.
           </div>
-          <div class="ticker">
-            <h3>RIVN on Nasdaq</h3>
-            <div class="tradingview-widget-container">
-              <div class="tradingview-widget-container__widget"></div>
-              <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
-              { "symbol": "NASDAQ:RIVN", "width": "100%", "height": 200, "locale": "en", "dateRange": "1M", "colorTheme": "light", "isTransparent": true, "autosize": false, "chartOnly": false, "noTimeScale": false }
-              </script>
-            </div>
-          </div>
         </div>
 
         <aside>
@@ -268,6 +262,15 @@
             <div class="recall-row">
               <input id="vinInput" type="text" placeholder="17-digit VIN" maxlength="17" class="vin-input" aria-label="VIN" />
               <a id="vinBtn" href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener noreferrer" class="btn btn-forest">Check NHTSA</a>
+            </div>
+          </div>
+          <div class="ticker">
+            <h3>RIVN on Nasdaq</h3>
+            <div class="tradingview-widget-container">
+              <div class="tradingview-widget-container__widget"></div>
+              <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+              { "symbol": "NASDAQ:RIVN", "width": "100%", "height": 200, "locale": "en", "dateRange": "1M", "colorTheme": "light", "isTransparent": true, "autosize": false, "chartOnly": false, "noTimeScale": false }
+              </script>
             </div>
           </div>
         </aside>
