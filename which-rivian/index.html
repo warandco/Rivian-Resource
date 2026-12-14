@@ -4,10 +4,10 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Which Rivian Should You Buy? R2 vs R1S vs R1T (2027 Buying Guide)</title>
-  <meta name="description" content="Answer four questions (truck or SUV, seats, towing, budget) and see which Rivian fits: R2, R1S or R1T. Plus prices, range, towing, and availability for every model."/>
+  <meta name="description" content="Answer five questions (truck or SUV, seats, towing, budget, priorities) and see which Rivian fits: R2, R1S or R1T. Plus prices, range, towing, and availability for every model."/>
   <link rel="canonical" href="https://www.rivianresource.com/which-rivian/"/>
   <meta property="og:title" content="Which Rivian Should You Buy? R2 vs R1S vs R1T"/>
-  <meta property="og:description" content="Four questions, one recommendation. Prices, range, towing and availability for every Rivian."/>
+  <meta property="og:description" content="Five questions, one recommendation. Prices, range, towing and availability for every Rivian."/>
   <meta property="og:image" content="https://www.rivianresource.com/r1s.jpg"/>
   <meta property="og:url" content="https://www.rivianresource.com/which-rivian/"/>
   <meta property="og:type" content="article"/>
@@ -96,7 +96,7 @@
   <div class="g-header-inner">
     <div class="g-eyebrow">Buying guide, Every Rivian</div>
     <h1 class="g-title">Which Rivian should you buy?</h1>
-    <p class="g-sub">R2, R1S, or R1T. Answer four questions for a recommendation, or skip to the side-by-side.</p>
+    <p class="g-sub">R2, R1S, or R1T. Answer five questions for a recommendation, or skip to the side-by-side.</p>
     <p class="g-meta">Prices and specs checked <span data-r="meta.checked">Dec 6, 2026</span>. Confirm at <a href="https://rivian.com" rel="noopener" target="_blank">rivian.com</a> before ordering.<br>Written by a Rivian owner. <a href="/about/">About this site</a></p>
   </div>
 </header>
@@ -108,7 +108,7 @@
       <h2>Find your Rivian</h2>
       <span class="g-picker-progress" id="pickProgress">0 of 4</span>
     </div>
-    <p class="g-picker-intro">Tap one answer for each question. Your recommendation appears after the fourth.</p>
+    <p class="g-picker-intro">Tap one answer for each question. Your recommendation appears after the last one.</p>
 
     <div class="g-q" data-q="body">
       <div class="g-q-label"><span class="g-q-num">1</span>Truck or SUV?</div>
@@ -138,6 +138,13 @@
         <button type="button" class="g-opt" data-v="low" aria-pressed="false"><span class="g-opt-main">Under $60k</span></button>
         <button type="button" class="g-opt" data-v="mid" aria-pressed="false"><span class="g-opt-main">$60k–$90k</span></button>
         <button type="button" class="g-opt" data-v="high" aria-pressed="false"><span class="g-opt-main">Over $90k</span></button>
+      </div>
+    </div>
+    <div class="g-q" data-q="want">
+      <div class="g-q-label"><span class="g-q-num">5</span>What matters more?</div>
+      <div class="g-opts">
+        <button type="button" class="g-opt" data-v="value" aria-pressed="false"><span class="g-opt-main">Best value</span><span class="g-opt-sub">What I need, for less</span></button>
+        <button type="button" class="g-opt" data-v="top" aria-pressed="false"><span class="g-opt-main">The flagship</span><span class="g-opt-sub">Most range, power and ride comfort</span></button>
       </div>
     </div>
 
@@ -279,20 +286,24 @@
     if (a.body === 'truck' || a.tow === 'heavy') {
       if (a.body !== 'truck') why.push('Only the R1T tows more than 7,700 lb. Every SUV tops out there (R1S) or lower (R2).');
       if (a.tow === 'heavy') why.push('For 11,000 lb towing, choose Premium Long Range, Performance, or Quad. The standard battery tows 7,700 lb.');
+      else if (a.want === 'top') why.push('For the flagship R1T, pick the Long Range battery (up to 420 miles) on Performance or Quad.');
       else why.push('Premium is the value trim. Long Range adds the most range (up to 420 miles).');
       if (a.seats === '7') why.push('Heads up: the R1T seats five. If you need six or seven seats, the R1S tows 7,700 lb.');
       if (a.budget === 'low') why.push('A new R1T starts at $79,990. Under $60k means a used R1T, so check Rivian’s pre-owned inventory.');
       return { model: 'R1T', guide: '/r1s-buying-guide/#trims', label: 'Read the trim guide (R1T shares R1S trims) →', r1: true, why: why };
     }
-    if (a.seats === '7' || a.tow === 'mid') {
+    if (a.seats === '7' || a.tow === 'mid' || (a.want === 'top' && a.budget !== 'low')) {
+      if (a.seats !== '7' && a.tow !== 'mid') why.push('You need five seats, but you want the flagship. The R1S is the bigger, more capable SUV: up to 410 miles of range versus 330, air suspension, and 7,700 lb towing.');
       if (a.seats === '7') why.push('The R1S is the only Rivian with a third row (7 seats, or 6 with captain’s chairs).');
       if (a.tow === 'mid') why.push('It tows 7,700 lb. The R2 tops out at 4,400 lb.');
       if (a.budget === 'low') why.push('A new R1S starts at $83,990. Under $60k means a used R1S. Gen 2 (2025+) has the newest driver-assist hardware.');
       else if (a.budget === 'mid') why.push('Premium ($83,990) fits. Long Range ($90,990) is the range pick if you can stretch.');
+      else if (a.want === 'top') why.push('For the flagship R1S, pick the Long Range battery (up to 410 miles) on Performance or Quad.');
       else why.push('Premium Long Range is the family pick. Performance and Quad are for people who want the speed.');
       return { model: 'R1S', guide: '/r1s-buying-guide/', label: 'Which R1S to buy →', r1: true, why: why };
     }
     why.push('Five seats and under 4,400 lb of towing: the R2 does that for far less than an R1S.');
+    if (a.want === 'top' && a.budget === 'low') why.push('The flagship R1S starts at $83,990 new, so under $60k the R2 Performance is the top pick.');
     if (a.budget === 'low') why.push('Performance with Launch Package ($57,990) is delivering now. Standard Long Range ($48,490) arrives in 2027 with the most range.');
     else if (a.budget === 'mid') why.push('Performance with Launch Package fits with room for options, and it includes lifetime Autonomy+ and the Tow Package.');
     else why.push('Your budget also covers an R1S. Pick it if you want 400+ miles of range or air suspension. Otherwise the R2 saves you $30k+.');
@@ -306,7 +317,7 @@
     var g = document.getElementById('pickGuide'); g.href = r.guide; g.textContent = r.label;
     document.getElementById('pickRef').hidden = !r.r1;
     var box = document.getElementById('pickResult'); box.classList.add('show');
-    if (typeof gtag === 'function') gtag('event', 'picker_result', { model: r.model, body: answers.body, seats: answers.seats, tow: answers.tow, budget: answers.budget });
+    if (typeof gtag === 'function') gtag('event', 'picker_result', { model: r.model, body: answers.body, seats: answers.seats, tow: answers.tow, budget: answers.budget, want: answers.want });
     if (box.getBoundingClientRect().top > window.innerHeight - 120) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 })();
