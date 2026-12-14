@@ -6,8 +6,8 @@ An owner's field guide to buying and living with a Rivian. The look borrows from
 ## 2. Color Palette & Roles
 - **Forest** (`#1E3B2F`): nav bar, page-header bands, section rules, primary buttons
 - **Forest 2** (`#2A4B3D`): button hover
-- **Sign brown** (`#5E3F27`): trailhead sign panels and the referral sign only
-- **Sign edge** (`#48301E`): inset border of sign panels
+- **Sign brown** (`#4A3324`): trailhead sign panels and the referral sign only
+- **Sign edge** (`#35241A`): inset border of sign panels
 - **Sign lettering** (`#F1E6CF`): text on forest and on sign brown
 - **Stone** (`#F4F5F2`): page background
 - **Ink** (`#20231F`): body text and headings on light backgrounds
