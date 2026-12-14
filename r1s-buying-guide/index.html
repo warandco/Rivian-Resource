@@ -28,7 +28,7 @@
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"aabd2c264abb41589ccfd2223c79ae42"}'></script>
   <link rel="preload" href="/fonts/national-park-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/shared.css?v=5">
-  <link rel="stylesheet" href="/guide.css?v=8">
+  <link rel="stylesheet" href="/guide.css?v=10">
 </head>
 <body>
 <div id="site-nav"></div>
@@ -89,14 +89,14 @@
     <h2>1. Premium vs. Performance vs. Quad</h2>
     <p>For 2027, Rivian renamed the R1 lineup from Dual/Tri/Quad to <strong>Premium, Performance, and Quad</strong>. The motor counts didn't change: Premium is dual-motor, Performance is tri-motor, and Quad is quad-motor.</p>
     <div class="g-table-wrap">
-      <table class="g-table">
+      <table class="g-table g-stack">
         <thead><tr><th>Trim</th><th>Starts at</th><th>Power</th><th>0–60</th><th>EPA range*</th></tr></thead>
         <tbody>
-          <tr><td>Premium</td><td><span data-r="r1s.premium">$83,990</span></td><td>533 hp</td><td>4.5 s</td><td>329 mi</td></tr>
-          <tr class="g-hl"><td>Premium Long Range</td><td><span data-r="r1s.premium_lr">$90,990</span></td><td>533 hp</td><td>4.5 s</td><td>410 mi</td></tr>
-          <tr><td>+ Power Upgrade</td><td>+<span data-r="r1.power_upgrade">$5,000</span></td><td>665 hp</td><td>3.4 s</td><td>—</td></tr>
-          <tr><td>Performance</td><td><span data-r="r1s.performance">$106,990</span></td><td>850 hp</td><td>2.9 s</td><td>371 mi</td></tr>
-          <tr><td>Quad</td><td><span data-r="r1s.quad">$121,990</span></td><td>1,025 hp</td><td>2.6 s†</td><td>374 mi</td></tr>
+          <tr><td>Premium</td><td data-label="Starts at"><span data-r="r1s.premium">$83,990</span></td><td data-label="Power">533 hp</td><td data-label="0–60">4.5 s</td><td data-label="EPA range*">329 mi</td></tr>
+          <tr class="g-hl"><td>Premium Long Range</td><td data-label="Starts at"><span data-r="r1s.premium_lr">$90,990</span></td><td data-label="Power">533 hp</td><td data-label="0–60">4.5 s</td><td data-label="EPA range*">410 mi</td></tr>
+          <tr><td>+ Power Upgrade</td><td data-label="Starts at">+<span data-r="r1.power_upgrade">$5,000</span></td><td data-label="Power">665 hp</td><td data-label="0–60">3.4 s</td><td data-label="EPA range*">—</td></tr>
+          <tr><td>Performance</td><td data-label="Starts at"><span data-r="r1s.performance">$106,990</span></td><td data-label="Power">850 hp</td><td data-label="0–60">2.9 s</td><td data-label="EPA range*">371 mi</td></tr>
+          <tr><td>Quad</td><td data-label="Starts at"><span data-r="r1s.quad">$121,990</span></td><td data-label="Power">1,025 hp</td><td data-label="0–60">2.6 s†</td><td data-label="EPA range*">374 mi</td></tr>
         </tbody>
       </table>
     </div>
@@ -164,14 +164,14 @@
     <p>This is the question I'd answer honestly before anything else. The R2 is delivering now and costs much less:</p>
     <div class="g-table-wrap">
       <table class="g-table">
-        <thead><tr><th></th><th>R1S Premium Long Range</th><th>R2 Performance</th></tr></thead>
+        <thead><tr><th></th><th><span class="th-long">R1S Premium Long Range</span><span class="th-short">R1S</span></th><th><span class="th-long">R2 Performance</span><span class="th-short">R2</span></th></tr></thead>
         <tbody>
-          <tr><td>Starts at</td><td><span data-r="r1s.premium_lr">$90,990</span></td><td><span data-r="r2.performance">$57,990</span></td></tr>
-          <tr><td>Seats</td><td>7 (6 with captain's chairs)</td><td>5</td></tr>
-          <tr><td>EPA range</td><td>410 mi</td><td>330 mi</td></tr>
-          <tr><td>Towing</td><td>7,700 lb</td><td>4,400 lb (tow package)</td></tr>
-          <tr><td>Suspension</td><td>Air suspension</td><td>Semi-active</td></tr>
-          <tr><td>Battery &amp; drive warranty</td><td>8 yr / 150,000 mi</td><td>8 yr / 120,000 mi</td></tr>
+          <tr><td>Starts at</td><td data-label="R1S Premium Long Range"><span data-r="r1s.premium_lr">$90,990</span></td><td data-label="R2 Performance"><span data-r="r2.performance">$57,990</span></td></tr>
+          <tr><td>Seats</td><td data-label="R1S Premium Long Range">7 (6 with captain's chairs)</td><td data-label="R2 Performance">5</td></tr>
+          <tr><td>EPA range</td><td data-label="R1S Premium Long Range">410 mi</td><td data-label="R2 Performance">330 mi</td></tr>
+          <tr><td>Towing</td><td data-label="R1S Premium Long Range">7,700 lb</td><td data-label="R2 Performance">4,400 lb (tow package)</td></tr>
+          <tr><td>Suspension</td><td data-label="R1S Premium Long Range">Air suspension</td><td data-label="R2 Performance">Semi-active</td></tr>
+          <tr><td>Battery &amp; drive warranty</td><td data-label="R1S Premium Long Range">8 yr / 150,000 mi</td><td data-label="R2 Performance">8 yr / 120,000 mi</td></tr>
         </tbody>
       </table>
     </div>
@@ -186,11 +186,11 @@
       <table class="g-table">
         <thead><tr><th>Vehicle</th><th>Comprehensive</th><th>Battery &amp; drive</th></tr></thead>
         <tbody>
-          <tr><td>R1, 2025+ (Dual Large/Max, Tri, Quad; 2027 Premium, Performance, Quad)</td><td>4 yr / 50,000 mi</td><td>8 yr / 150,000 mi</td></tr>
-          <tr><td>R1, 2025 Dual Standard</td><td>4 yr / 50,000 mi</td><td>8 yr / 120,000 mi</td></tr>
-          <tr><td>R1 Gen 1 Quad (2022–2024)</td><td>5 yr / 60,000 mi</td><td>8 yr / 175,000 mi</td></tr>
-          <tr><td>R1 Gen 1 Dual Large / Max</td><td>4 yr / 50,000 mi</td><td>8 yr / 150,000 mi</td></tr>
-          <tr><td>R2 (2027+)</td><td>4 yr / 50,000 mi</td><td>8 yr / 120,000 mi</td></tr>
+          <tr><td>R1, 2025+ (Dual Large/Max, Tri, Quad; 2027 Premium, Performance, Quad)</td><td data-label="Comprehensive">4 yr / 50,000 mi</td><td data-label="Battery &amp;amp; drive">8 yr / 150,000 mi</td></tr>
+          <tr><td>R1, 2025 Dual Standard</td><td data-label="Comprehensive">4 yr / 50,000 mi</td><td data-label="Battery &amp;amp; drive">8 yr / 120,000 mi</td></tr>
+          <tr><td>R1 Gen 1 Quad (2022–2024)</td><td data-label="Comprehensive">5 yr / 60,000 mi</td><td data-label="Battery &amp;amp; drive">8 yr / 175,000 mi</td></tr>
+          <tr><td>R1 Gen 1 Dual Large / Max</td><td data-label="Comprehensive">4 yr / 50,000 mi</td><td data-label="Battery &amp;amp; drive">8 yr / 150,000 mi</td></tr>
+          <tr><td>R2 (2027+)</td><td data-label="Comprehensive">4 yr / 50,000 mi</td><td data-label="Battery &amp;amp; drive">8 yr / 120,000 mi</td></tr>
         </tbody>
       </table>
     </div>

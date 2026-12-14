@@ -190,3 +190,21 @@ footer { max-width: 780px; margin: 0 auto; padding: 20px 16px 40px; font-size: 1
   .g-check .g-check-text { font-size: 15.5px; }
   .g-check .g-check-text strong { font-size: 16.5px; }
 }
+
+/* Phones: stack tables so every value keeps its label */
+@media screen and (max-width: 600px) {
+  .g-table-wrap:has(.g-stack) { overflow: visible; }
+  .g-table.g-stack, .g-table.g-stack tbody, .g-table.g-stack tr, .g-table.g-stack td { display: block; width: 100%; min-width: 0 !important; }
+  .g-table.g-stack thead { display: none; }
+  .g-table.g-stack tr { padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .g-table.g-stack td { border: 0; padding: 3px 0; }
+  .g-table.g-stack td:first-child { font-family: 'National Park', sans-serif; font-size: 16px; padding-bottom: 6px; }
+  .g-table.g-stack td[data-label] { text-align: right; overflow: hidden; }
+  .g-table.g-stack td[data-label]::before { content: attr(data-label); float: left; text-align: left; color: var(--text-dim); font-weight: 600; max-width: 55%; margin-right: 16px; }
+  .g-table:not(.g-stack) { min-width: 0 !important; font-size: 13.5px; }
+  .g-table:not(.g-stack) th, .g-table:not(.g-stack) td { padding: 8px 6px; }
+  .g-table:not(.g-stack) td:first-child { width: 34%; }
+  .g-table .th-long { display: none; }
+  .g-table .th-short { display: inline; }
+}
+.th-short { display: none; }

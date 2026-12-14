@@ -28,7 +28,7 @@
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"aabd2c264abb41589ccfd2223c79ae42"}'></script>
   <link rel="preload" href="/fonts/national-park-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/shared.css?v=5">
-  <link rel="stylesheet" href="/guide.css?v=8">
+  <link rel="stylesheet" href="/guide.css?v=10">
 </head>
 <body>
 <div id="site-nav"></div>
@@ -76,13 +76,13 @@
   <section class="g-section" id="trims">
     <h2>1. The R2 trims</h2>
     <div class="g-table-wrap">
-      <table class="g-table">
+      <table class="g-table g-stack">
         <thead><tr><th>Trim</th><th>Starts at</th><th>Drive</th><th>Power</th><th>0–60</th><th>Range</th><th>Available</th></tr></thead>
         <tbody>
-          <tr class="g-hl"><td>Performance (Launch Package)</td><td><span data-r="r2.performance">$57,990</span></td><td>Dual-motor AWD</td><td>656 hp</td><td>3.6 s</td><td>330 mi EPA</td><td><span data-r="avail.r2.performance">Delivering now</span></td></tr>
-          <tr><td>Premium</td><td><span data-r="r2.premium">$53,990</span></td><td>Dual-motor AWD</td><td>450 hp</td><td>4.6 s</td><td>330 mi EPA</td><td><span data-r="avail.r2.premium">Late 2026</span></td></tr>
-          <tr><td>Standard Long Range</td><td><span data-r="r2.standard_lr">$48,490</span></td><td>Single-motor RWD</td><td>350 hp</td><td>5.9 s</td><td>345 mi (Rivian est.)</td><td><span data-r="avail.r2.standard_lr">First half 2027</span></td></tr>
-          <tr><td>Standard</td><td><span data-r="r2.standard">$44,990</span></td><td>Single-motor RWD</td><td>—</td><td>—</td><td>~275 mi (Rivian est.)</td><td><span data-r="avail.r2.standard">Later 2027</span></td></tr>
+          <tr class="g-hl"><td>Performance (Launch Package)</td><td data-label="Starts at"><span data-r="r2.performance">$57,990</span></td><td data-label="Drive">Dual-motor AWD</td><td data-label="Power">656 hp</td><td data-label="0–60">3.6 s</td><td data-label="Range">330 mi EPA</td><td data-label="Available"><span data-r="avail.r2.performance">Delivering now</span></td></tr>
+          <tr><td>Premium</td><td data-label="Starts at"><span data-r="r2.premium">$53,990</span></td><td data-label="Drive">Dual-motor AWD</td><td data-label="Power">450 hp</td><td data-label="0–60">4.6 s</td><td data-label="Range">330 mi EPA</td><td data-label="Available"><span data-r="avail.r2.premium">Late 2026</span></td></tr>
+          <tr><td>Standard Long Range</td><td data-label="Starts at"><span data-r="r2.standard_lr">$48,490</span></td><td data-label="Drive">Single-motor RWD</td><td data-label="Power">350 hp</td><td data-label="0–60">5.9 s</td><td data-label="Range">345 mi (Rivian est.)</td><td data-label="Available"><span data-r="avail.r2.standard_lr">First half 2027</span></td></tr>
+          <tr><td>Standard</td><td data-label="Starts at"><span data-r="r2.standard">$44,990</span></td><td data-label="Drive">Single-motor RWD</td><td data-label="Power">—</td><td data-label="0–60">—</td><td data-label="Range">~275 mi (Rivian est.)</td><td data-label="Available"><span data-r="avail.r2.standard">Later 2027</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -127,14 +127,14 @@
     <h2>5. R2 or R1S?</h2>
     <div class="g-table-wrap">
       <table class="g-table">
-        <thead><tr><th></th><th>R2 Performance</th><th>R1S Premium Long Range</th></tr></thead>
+        <thead><tr><th></th><th><span class="th-long">R2 Performance</span><span class="th-short">R2</span></th><th><span class="th-long">R1S Premium Long Range</span><span class="th-short">R1S</span></th></tr></thead>
         <tbody>
-          <tr><td>Starts at</td><td><span data-r="r2.performance">$57,990</span></td><td><span data-r="r1s.premium_lr">$90,990</span></td></tr>
-          <tr><td>Seats</td><td>5</td><td>7 (6 with captain's chairs)</td></tr>
-          <tr><td>EPA range</td><td>330 mi</td><td>410 mi</td></tr>
-          <tr><td>Towing</td><td>4,400 lb</td><td>7,700 lb</td></tr>
-          <tr><td>Suspension</td><td>Semi-active, coil springs</td><td>Air, adjustable ride height</td></tr>
-          <tr><td>Battery &amp; drive warranty</td><td>8 yr / 120,000 mi</td><td>8 yr / 150,000 mi</td></tr>
+          <tr><td>Starts at</td><td data-label="R2 Performance"><span data-r="r2.performance">$57,990</span></td><td data-label="R1S Premium Long Range"><span data-r="r1s.premium_lr">$90,990</span></td></tr>
+          <tr><td>Seats</td><td data-label="R2 Performance">5</td><td data-label="R1S Premium Long Range">7 (6 with captain's chairs)</td></tr>
+          <tr><td>EPA range</td><td data-label="R2 Performance">330 mi</td><td data-label="R1S Premium Long Range">410 mi</td></tr>
+          <tr><td>Towing</td><td data-label="R2 Performance">4,400 lb</td><td data-label="R1S Premium Long Range">7,700 lb</td></tr>
+          <tr><td>Suspension</td><td data-label="R2 Performance">Semi-active, coil springs</td><td data-label="R1S Premium Long Range">Air, adjustable ride height</td></tr>
+          <tr><td>Battery &amp; drive warranty</td><td data-label="R2 Performance">8 yr / 120,000 mi</td><td data-label="R1S Premium Long Range">8 yr / 150,000 mi</td></tr>
         </tbody>
       </table>
     </div>
