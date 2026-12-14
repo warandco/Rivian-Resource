@@ -186,7 +186,7 @@
         <p>Ordering an R1? An owner's referral code gets you Rivian Rewards points plus 3 months of Adventure Network charging, at no change to your price. If this helped, use mine.</p>
         <span class="g-ref-code">SCOTT4395475</span>
         <div class="g-ref-actions">
-          <a class="g-btn g-ref-primary" id="pickConfigure" href="https://rivian.com/configurations/list?reprCode=SCOTT4395475" rel="noopener" target="_blank">Configure an R1, code applied →</a>
+          <a class="g-btn g-ref-primary" id="pickConfigure" href="https://rivian.com/configurations/list?reprCode=SCOTT4395475" rel="noopener" target="_blank">Configure an R1, code applied</a>
           <a href="#" class="g-btn g-ref-ghost" data-copy-code data-copied-text="Copied ✓">Copy code</a>
         </div>
       </div>
@@ -268,7 +268,7 @@
           <div class="g-code-value">SCOTT4395475</div>
         </div>
         <div class="g-code-actions">
-          <a class="g-btn g-btn-primary" href="https://rivian.com/configurations/list?reprCode=SCOTT4395475" rel="noopener" target="_blank">Configure an R1, code applied →</a>
+          <a class="g-btn g-btn-primary" href="https://rivian.com/configurations/list?reprCode=SCOTT4395475" rel="noopener" target="_blank">Configure an R1, code applied</a>
           <button type="button" class="g-btn g-btn-ghost" data-copy-code>Copy code</button>
         </div>
       </div>
@@ -354,7 +354,7 @@
     var g = document.getElementById('pickGuide'); g.href = r.guide; g.textContent = r.label;
     document.getElementById('pickRef').hidden = !r.r1;
     var box0 = document.getElementById('pickResult'); box0.classList.toggle('is-r1', !!r.r1);
-    if (r.cfg) { var c = document.getElementById('pickConfigure'); c.href = 'https://rivian.com/configurations/builder?MODEL=' + r.cfg + '&reprCode=SCOTT4395475'; c.textContent = 'Configure an ' + r.cfg + ', code applied →'; }
+    if (r.cfg) { var c = document.getElementById('pickConfigure'); c.href = 'https://rivian.com/configurations/builder?MODEL=' + r.cfg + '&reprCode=SCOTT4395475'; c.textContent = 'Configure an ' + r.cfg + ', code applied'; }
     var box = document.getElementById('pickResult'); box.classList.add('show');
     if (typeof gtag === 'function') gtag('event', 'picker_result', { model: r.model, body: answers.body, seats: answers.seats, tow: answers.tow, budget: answers.budget, want: answers.want });
     if (box.getBoundingClientRect().top > window.innerHeight - 120) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
