@@ -1,0 +1,62 @@
+/* Trailhead "inspection sheet" skin for the checklist pages (delivery, first week).
+   Visual only: no markup or behavior depends on this file. Screen only, so the
+   print layout in each page's own @media print rules is untouched. */
+@media screen {
+
+  /* Header facts: plain text, not pills */
+  .page-header .stat-pill { background: none; border: 0; padding: 0; margin: 0 18px 0 0; border-radius: 0; color: #C9D4CC; font-size: 15px; box-shadow: none; }
+  .page-header .stat-pill strong { color: var(--letter, #F1E6CF); font-weight: 700; }
+
+  /* Section jump links and filters: text toggles */
+  .jump-nav a { background: none !important; border: 0 !important; border-radius: 0 !important; padding: 4px 0 !important; margin-right: 18px; color: var(--text) !important; font-weight: 600; text-decoration: underline; text-decoration-color: var(--rule, #D9DCD6); text-decoration-thickness: 2px; text-underline-offset: 5px; box-shadow: none !important; }
+  .jump-nav a:hover, .jump-nav a.active { text-decoration-color: var(--trail, #C98B2B); color: var(--text) !important; }
+
+  .model-filter { background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; padding: 0 !important; gap: 4px 20px !important; }
+  .model-btn { background: none !important; border: 0 !important; border-radius: 0 !important; padding: 6px 0 !important; color: var(--text-muted) !important; font-weight: 600; box-shadow: none !important; }
+  .model-btn:hover { color: var(--text) !important; }
+  .model-btn.active { color: var(--text) !important; text-decoration: underline; text-decoration-color: var(--trail, #C98B2B); text-decoration-thickness: 3px; text-underline-offset: 7px; }
+  .model-btn.active .model-ct, .model-ct { color: var(--text-dim) !important; }
+  .print-btn, .reset-btn, .print-top-btn { border-radius: 4px !important; box-shadow: none !important; }
+
+  /* Sections: a ruled sheet instead of cards in cards */
+  .checklist-section { background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; border-top: 3px solid var(--forest, #1E3B2F) !important; margin-bottom: 36px !important; overflow: visible !important; }
+  .checklist-section:focus-within { box-shadow: none !important; }
+  .section-header { background: transparent !important; padding: 14px 2px 12px !important; border: 0 !important; }
+  .section-header:active { background: transparent !important; }
+  .section-icon { display: none !important; }
+  .section-title { font-family: 'National Park', sans-serif !important; font-size: 24px !important; font-weight: 800 !important; color: var(--forest, #1E3B2F) !important; letter-spacing: 0 !important; }
+  .section-sub { font-size: 14px !important; color: var(--text-muted) !important; }
+  .section-progress { background: none !important; border: 0 !important; padding: 0 !important; font: 700 15px 'National Park', sans-serif !important; color: var(--text) !important; }
+
+  .items-wrap { background: #fff; border-top: 1px solid var(--rule, #D9DCD6); }
+  .checklist-item { border-bottom: 1px solid var(--rule, #D9DCD6) !important; padding: 16px 16px !important; border-radius: 0 !important; }
+  .checklist-item:last-child { border-bottom: 1px solid var(--rule, #D9DCD6) !important; }
+  .checklist-item:hover { background: #FBFBF9 !important; }
+  .checklist-item.checked { background: #F1F4F0 !important; }
+
+  /* Tick box: a square you'd mark with a pen */
+  .check-box { border-radius: 2px !important; border: 2px solid var(--text) !important; background: #fff !important; width: 22px !important; height: 22px !important; }
+  .checklist-item.checked .check-box { background: var(--forest, #1E3B2F) !important; border-color: var(--forest, #1E3B2F) !important; }
+  .check-label { font-size: 16.5px !important; font-weight: 600 !important; color: var(--text) !important; }
+  .check-note { font-size: 15px !important; line-height: 1.55 !important; color: var(--text-muted) !important; }
+
+  /* Severity: words and weight, not colored pills */
+  .badge { background: none !important; border: 0 !important; padding: 0 !important; border-radius: 0 !important; text-transform: none !important; letter-spacing: 0 !important; font-size: 13.5px !important; font-weight: 600 !important; white-space: nowrap; }
+  .badge-critical { color: #9A5B10 !important; font-weight: 800 !important; }
+  .badge-critical::before { content: ""; display: inline-block; width: 8px; height: 8px; background: var(--trail, #C98B2B); margin-right: 6px; vertical-align: 1px; transform: rotate(45deg); }
+  .badge-important { color: var(--text-muted) !important; }
+  .badge-note { color: var(--text-dim) !important; font-weight: 400 !important; }
+  .crit-toggle-text .badge { margin: 0 3px !important; }
+
+  /* Sidebar and boxes: flat, ruled */
+  .sidebar-card, .prep, .first-buys, .owner-note { background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; border-top: 3px solid var(--forest, #1E3B2F) !important; }
+  .prep { background: #fff !important; border: 1px solid var(--rule, #D9DCD6) !important; border-top: 3px solid var(--forest, #1E3B2F) !important; }
+  .sidebar-label { text-transform: none !important; letter-spacing: 0 !important; font: 800 18px 'National Park', sans-serif !important; color: var(--forest, #1E3B2F) !important; }
+  .resource-link { background: none !important; border: 0 !important; padding: 0 !important; border-radius: 0 !important; color: var(--forest, #1E3B2F) !important; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .first-buys .fb-item { background: #fff; }
+  .fb-btn { border-radius: 4px !important; font-size: 13px !important; padding: 7px 12px !important; background: var(--forest, #1E3B2F) !important; }
+  .model-tag { background: none !important; border: 0 !important; padding: 0 !important; color: var(--text-dim) !important; font-weight: 600; text-transform: none !important; letter-spacing: 0 !important; }
+
+  .progress-fill { background: var(--trail, #C98B2B) !important; }
+}
+@media screen { .model-filter-label { text-transform: none !important; letter-spacing: 0 !important; font-size: 14px !important; } }

@@ -1,0 +1,59 @@
+/* Trailhead skin for Accessories, Compare, Calculator, About, Referral and the Pin Park hub.
+   Visual only. Screen only, so each page's print rules are untouched. */
+@media screen {
+
+  /* Shared pieces */
+  .card { border-radius: 4px !important; box-shadow: none !important; border: 1px solid var(--rule, #D9DCD6) !important; }
+  .section-label { font-family: 'National Park', sans-serif !important; font-size: 19px !important; font-weight: 800 !important; color: var(--forest, #1E3B2F) !important; text-transform: none !important; letter-spacing: 0 !important; }
+  .resource-link { background: none !important; border: 0 !important; padding: 0 !important; border-radius: 0 !important; color: var(--forest, #1E3B2F) !important; font-weight: 600 !important; text-decoration: underline; text-underline-offset: 3px; }
+  .tag { background: none !important; border: 0 !important; padding: 0 !important; border-radius: 0 !important; color: var(--text-dim) !important; font-size: 13.5px !important; font-weight: 600 !important; text-transform: none !important; letter-spacing: 0 !important; margin-right: 14px; }
+  .tag.fit { color: var(--forest, #1E3B2F) !important; }
+  .cta-btn, .link-btn, .vehicle-configure-btn { border-radius: 4px !important; box-shadow: none !important; }
+  .cta-btn { background: var(--forest, #1E3B2F) !important; border-color: var(--forest, #1E3B2F) !important; color: var(--letter, #F1E6CF) !important; }
+
+  /* Accessories: product sheets, not floating cards */
+  .acc-group-head h2 { font-size: 28px !important; color: var(--forest, #1E3B2F) !important; }
+  .acc-group { border-top: 3px solid var(--forest, #1E3B2F); padding-top: 18px; }
+  .acc-card { border-radius: 4px !important; box-shadow: none !important; border: 1px solid var(--rule, #D9DCD6) !important; }
+  .acc-card-title { font-family: 'National Park', sans-serif !important; font-size: 24px !important; color: var(--forest, #1E3B2F) !important; }
+  .acc-verdict span, .pro-tip-label { font: 800 15px 'National Park', sans-serif !important; text-transform: none !important; letter-spacing: 0 !important; color: var(--forest, #1E3B2F) !important; }
+  .acc-card-img { border-radius: 0 !important; }
+  .ql-group { text-transform: none !important; letter-spacing: 0 !important; font: 800 15px 'National Park', sans-serif !important; color: var(--forest, #1E3B2F) !important; }
+  .filter-btn { border-radius: 0 !important; border: 0 !important; background: none !important; padding: 6px 0 !important; margin-right: 18px; color: var(--text-muted) !important; font-weight: 600 !important; box-shadow: none !important; }
+  .filter-btn.active { color: var(--text) !important; text-decoration: underline; text-decoration-color: var(--trail, #C98B2B); text-decoration-thickness: 3px; text-underline-offset: 7px; }
+  .compare-box { border-radius: 4px !important; }
+
+  /* Compare builder */
+  .builder-card { border-radius: 4px !important; box-shadow: none !important; }
+  .builder-header { background: var(--forest, #1E3B2F) !important; border-bottom: 0 !important; }
+  .builder-title { color: var(--letter, #F1E6CF) !important; font-size: 24px !important; }
+  .builder-sub { color: #C9D4CC !important; }
+  .builder-label { text-transform: none !important; letter-spacing: 0 !important; font-size: 14px !important; font-weight: 600 !important; color: var(--text) !important; }
+  .builder-select { border-radius: 4px !important; }
+  .compare-section-header { text-transform: none !important; letter-spacing: 0 !important; font: 800 19px 'National Park', sans-serif !important; color: var(--forest, #1E3B2F) !important; background: transparent !important; border-top: 3px solid var(--forest, #1E3B2F) !important; }
+
+  /* Calculator */
+  .calc-label, .calc-result-label, .result-tile-label { text-transform: none !important; letter-spacing: 0 !important; font-size: 14px !important; font-weight: 600 !important; color: var(--text) !important; }
+  .result-tile, .charger-btn, .calc-input-wrap, .calc-field select, .calc-field input { border-radius: 4px !important; box-shadow: none !important; }
+  .result-tile-value, .cost-summary-value { font-family: 'National Park', sans-serif !important; }
+  .tab-btn, .calc-tab { border-radius: 4px !important; }
+
+  /* About */
+  .owner-stat-label { text-transform: none !important; letter-spacing: 0 !important; font-size: 13.5px !important; }
+  .about-section h2, .about-section .section-label { color: var(--forest, #1E3B2F) !important; }
+  .owner-card, .contact-card, .content-item { border-radius: 4px !important; box-shadow: none !important; }
+
+  /* Referral page: same layout, trail details */
+  .code-label { text-transform: none !important; letter-spacing: 0 !important; font-size: 13px !important; }
+  .code-block { border-radius: 4px !important; box-shadow: none !important; }
+  .points-table, .faq-item, .timing-callout { border-radius: 4px !important; }
+  .howto-num { background: var(--forest, #1E3B2F) !important; color: var(--letter, #F1E6CF) !important; }
+  .updated-badge { background: none !important; border: 0 !important; padding: 0 !important; }
+
+  /* Pin Park hub */
+  .ph-hero { background: var(--forest, #1E3B2F) !important; }
+  .ph-step, .ph-mode { border-radius: 4px !important; box-shadow: none !important; border: 1px solid var(--rule, #D9DCD6) !important; }
+  .ph-step .ph-num { background: var(--forest, #1E3B2F) !important; color: var(--letter, #F1E6CF) !important; }
+  .ph-cta { border-radius: 4px !important; }
+  .ph-h2 { font-family: 'National Park', sans-serif !important; color: var(--forest, #1E3B2F) !important; }
+}

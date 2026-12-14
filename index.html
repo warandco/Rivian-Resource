@@ -8,411 +8,335 @@
   <link rel="canonical" href="https://www.rivianresource.com/" />
   <meta property="og:title" content="Rivian Resource: The independent Rivian resource"/>
   <meta property="og:description" content="Buying guides, a delivery checklist, owner-tested gear and Rivian news. Built by a Rivian owner."/>
-  <meta property="og:image" content="https://www.rivianresource.com/r1s.jpg" />
+  <meta property="og:image" content="https://www.rivianresource.com/images/r1s-bigbear-1100.jpg" />
   <meta property="og:url" content="https://www.rivianresource.com/" />
   <meta property="og:type" content="website" />
-  <link rel="icon" type="image/svg+xml" href="/images/logo.svg?v=2">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
-  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=2">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/shared.css">
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg?v=3">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=3">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=3">
+  <link rel="preload" href="/images/r1s-bigbear.jpg" as="image" media="(min-width: 761px)">
+  <link rel="preload" href="/images/r1s-bigbear-1100.jpg" as="image" media="(max-width: 760px)">
+  <link rel="preload" href="/fonts/national-park-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/shared.css?v=2">
 
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    @font-face { font-family: 'National Park'; src: url(/fonts/national-park-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'National Park'; src: url(/fonts/national-park-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+    @font-face { font-family: 'National Park'; src: url(/fonts/national-park-latin-800-normal.woff2) format('woff2'); font-weight: 800; font-display: swap; }
+    @font-face { font-family: 'Schibsted Grotesk'; src: url(/fonts/schibsted-grotesk-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'Schibsted Grotesk'; src: url(/fonts/schibsted-grotesk-latin-600-normal.woff2) format('woff2'); font-weight: 600; font-display: swap; }
+    @font-face { font-family: 'Schibsted Grotesk'; src: url(/fonts/schibsted-grotesk-latin-800-normal.woff2) format('woff2'); font-weight: 800; font-display: swap; }
 
+    /* Trailhead: forest, routed-sign brown, sign lettering, stone, trail amber */
     :root {
-      --green: #1D9E75;
-      --green-dark: #155e4a;
-      --green-light: #6ee7b7;
-      --green-pale: #eaf6f0;
-      --bg: #f5f6f8;
-      --bg-card: #ffffff;
-      --bg-secondary: #f9fafb;
-      --border: #e4e6ea;
-      --border-hover: #c8ccd4;
-      --text: #111827;
-      --text-muted: #374151;
-      --text-dim: #6b7280;
-      --radius: 12px;
-      --radius-sm: 7px;
+      --forest: #1E3B2F;
+      --forest-2: #2A4B3D;
+      --sign: #5E3F27;
+      --sign-edge: #48301E;
+      --letter: #F1E6CF;
+      --stone: #F4F5F2;
+      --ink: #20231F;
+      --ink-2: #4A5049;
+      --rule: #D9DCD6;
+      --trail: #C98B2B;
+      /* kept for the shared nav and footer */
+      --green: #2E6B4F; --green-dark: #1E3B2F; --text: #20231F; --text-dim: #6b7069; --border: #D9DCD6;
     }
-
-    body { font-family: 'Figtree', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
-    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
-    /* Keep the shared nav identical to other pages (the rule above would shrink its padding and width) */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font: 17px/1.6 'Schibsted Grotesk', system-ui, sans-serif; background: var(--stone); color: var(--ink); }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--trail); outline-offset: 2px; }
+    .wrap { width: 90%; max-width: 1160px; margin: 0 auto; }
     .top-nav .container.nav-inner { max-width: 1160px; padding: 14px 0; }
+    .np { font-family: 'National Park', 'Schibsted Grotesk', sans-serif; }
 
-    /* ── HERO ── */
-    .hero { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 44px 0 40px; }
-    .hero-inner { display: grid; grid-template-columns: 1fr 300px; gap: 40px; align-items: center; }
-    @media (max-width: 760px) { .hero-inner { grid-template-columns: 1fr; gap: 24px; } }
-    .hero-eyebrow { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--green); margin-bottom: 12px; }
-    .hero-title { font-family: 'DM Sans', sans-serif; font-size: clamp(24px, 3.5vw, 38px); font-weight: 800; line-height: 1.18; letter-spacing: -.025em; margin-bottom: 14px; max-width: 580px; }
-    .hero-sub { font-size: 15px; color: var(--text-muted); line-height: 1.7; max-width: 500px; margin-bottom: 24px; }
-    .hero-cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
-    .btn-primary, .btn-secondary {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 700;
-      padding: 10px 20px; border-radius: var(--radius-sm); text-decoration: none;
-      transition: background .15s, border-color .15s, color .15s;
+    /* ── Hero: the trailhead sign and the route ── */
+    .trailhead { background: var(--forest); color: var(--letter); }
+    .photo { background: #2a3b30 url(/images/r1s-bigbear.jpg) center 90% / cover no-repeat; min-height: min(78vh, 720px); padding: 56px 0; display: flex; align-items: flex-start; }
+    .photo .sign { max-width: 640px; }
+    .sign {
+      background: var(--sign); color: var(--letter); border-radius: 6px; padding: 30px 34px 28px; max-width: 780px;
+      box-shadow: inset 0 0 0 3px var(--sign-edge), inset 0 0 0 7px var(--sign), inset 0 0 0 9px rgba(241,230,207,.35);
     }
-    .btn-primary { background: var(--green); color: #fff; }
-    .btn-primary:hover { background: var(--green-dark); }
-    .btn-secondary { border: 1px solid var(--border-hover); color: var(--text-muted); }
-    .btn-secondary:hover { border-color: var(--green); color: var(--green); }
-
-    /* Stock card */
-    .stock-card { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; }
-    .stock-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
-    .stock-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--text-dim); }
-    .stock-note { font-size: 10px; color: var(--text-dim); }
-    .tradingview-widget-container { min-height: 220px; }
-
-    /* ── LAYOUT ── */
-    .page-body { padding: 28px 0 60px; }
-    .page-grid { display: grid; grid-template-columns: 1fr 300px; gap: 20px; align-items: start; }
-    @media (max-width: 860px) {
-      .page-grid { grid-template-columns: 1fr; }
-      .sidebar-col { position: static !important; }
+    .sign h1 { font: 800 clamp(38px, 5vw, 66px)/1.02 'National Park', sans-serif; margin-bottom: 14px; }
+    .sign p { max-width: 50ch; color: #E8D9BB; }
+    .route { padding: 48px 0 60px; }
+    .route ol { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0 18px; position: relative; }
+    .route ol::before { content: ""; position: absolute; left: 16px; right: 4%; top: 15px; border-top: 3px dashed var(--trail); }
+    .route li { position: relative; padding-top: 46px; }
+    .route li::before {
+      content: attr(data-n); position: absolute; top: 0; left: 0; width: 33px; height: 33px; border-radius: 50%;
+      background: var(--letter); color: var(--forest); font: 800 16px/33px 'National Park', sans-serif; text-align: center;
     }
-    .main-col, .sidebar-col { display: flex; flex-direction: column; gap: 16px; }
-    .sidebar-col { position: sticky; top: 20px; }
+    .route li.popular::before { background: var(--trail); color: #fff; }
+    .route .stop { font: 700 22px/1.15 'National Park', sans-serif; color: var(--letter); text-decoration: none; display: inline-block; margin-bottom: 6px; }
+    .route .stop:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    .route p { font-size: 15px; line-height: 1.5; color: #C9D4CC; max-width: 24ch; }
+    .route .also { margin-top: 8px; font-size: 14px; }
+    .route .also a { color: var(--letter); text-underline-offset: 3px; margin-right: 10px; }
+    .route .flag { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--forest); background: var(--letter); border-radius: 3px; padding: 2px 7px; }
 
-    .section-label { font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 12px; }
-    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+    /* ── Below the route ── */
+    section.band { padding: 56px 0; border-bottom: 1px solid var(--rule); }
+    section.band:last-of-type { border-bottom: 0; }
+    .band h2 { font: 800 clamp(26px, 3vw, 34px)/1.1 'National Park', sans-serif; color: var(--forest); margin-bottom: 10px; }
+    .band .lede { color: var(--ink-2); max-width: 60ch; margin-bottom: 22px; }
 
-    /* ── DIGEST ── */
-    .digest-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
-    .digest-title { font-family: 'DM Sans', sans-serif; font-size: clamp(17px, 2vw, 21px); font-weight: 800; letter-spacing: -.02em; }
-    .digest-date { font-size: 12px; font-weight: 600; color: var(--text-dim); }
-    .digest-intro { font-size: 13px; color: var(--text-dim); margin-bottom: 8px; }
+    .split { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; }
 
-    .news-list { list-style: none; }
-    .news-item { padding: 13px 0; border-bottom: 1px solid var(--border); }
-    .news-item:last-child { border-bottom: none; padding-bottom: 2px; }
-    @media (max-width: 760px) {
-      .news-item:nth-child(n+6) { display: none; }
-      .news-item:nth-child(5) { border-bottom: none; padding-bottom: 2px; }
-    }
-    .news-item a { font-family: 'DM Sans', sans-serif; font-size: 14.5px; font-weight: 700; line-height: 1.4; color: var(--text); text-decoration: none; }
-    .news-item a:hover { color: var(--green); }
-    .news-meta { margin-top: 4px; font-size: 11px; font-weight: 600; color: var(--text-dim); }
-    .news-meta .src { color: var(--green); text-transform: uppercase; letter-spacing: .06em; font-size: 10px; font-weight: 700; margin-right: 6px; }
-    .news-loading { padding: 14px 0; font-size: 13px; color: var(--text-dim); }
-    .news-fallback { padding-top: 8px; font-size: 13px; color: var(--text-muted); line-height: 1.6; }
-    .news-fallback a { color: var(--green); font-weight: 600; }
+    /* news */
+    .news-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .digest-date { font-size: 14px; color: var(--ink-2); }
+    .news-list { list-style: none; border-top: 2px solid var(--forest); }
+    .news-item { padding: 14px 0; border-bottom: 1px solid var(--rule); }
+    .news-item a { font-weight: 600; font-size: 17px; line-height: 1.35; text-decoration: none; }
+    .news-item a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .news-meta { margin-top: 3px; font-size: 14px; color: var(--ink-2); }
+    .news-meta .src { font-weight: 600; color: var(--forest); margin-right: 8px; }
+    .news-loading { padding: 14px 0; color: var(--ink-2); }
+    .news-fallback { padding-top: 12px; color: var(--ink-2); }
+    .news-fallback a { color: var(--forest); font-weight: 600; }
+    @media (max-width: 760px) { .news-item:nth-child(n+6) { display: none; } }
+    .ticker { margin-top: 28px; }
+    .ticker h3 { font: 700 17px 'National Park', sans-serif; color: var(--forest); margin-bottom: 4px; }
 
-    /* ── TOOLS ── */
-    .tools-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 520px) { .tools-grid { grid-template-columns: 1fr; } }
-    .tool-card {
-      display: flex; align-items: flex-start; gap: 14px;
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm);
-      padding: 16px; text-decoration: none; transition: border-color .15s, transform .15s;
-    }
-    .tool-card:hover { border-color: var(--green); transform: translateY(-2px); }
-    .tool-icon { width: 36px; height: 36px; border-radius: 8px; background: var(--green-pale); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .tool-icon svg { width: 16px; height: 16px; stroke: var(--green); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .tool-name { font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
-    .tool-desc { font-size: 11.5px; color: var(--text-dim); line-height: 1.45; }
+    /* referral: a small trail sign of its own */
+    .ref-sign { background: var(--sign); color: var(--letter); border-radius: 6px; padding: 24px 24px 22px;
+      box-shadow: inset 0 0 0 3px var(--sign-edge), inset 0 0 0 7px var(--sign), inset 0 0 0 9px rgba(241,230,207,.3); }
+    .ref-sign h2 { color: var(--letter); font-size: 26px; }
+    .ref-sign p { color: #E8D9BB; font-size: 16px; }
+    .ref-code { display: block; font: 800 30px/1.1 'National Park', sans-serif; letter-spacing: .03em; margin: 14px 0 16px; color: #fff; }
+    .ref-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; font: 600 15px 'Schibsted Grotesk', sans-serif; padding: 12px 18px; border-radius: 4px; text-decoration: none; cursor: pointer; border: 2px solid transparent; }
+    .btn-letter { background: var(--letter); color: var(--sign); }
+    .btn-letter:hover { background: #fff; }
+    .btn-ghost-letter { background: transparent; color: var(--letter); border-color: rgba(241,230,207,.6); }
+    .btn-ghost-letter:hover { border-color: var(--letter); }
+    .btn-forest { background: var(--forest); color: var(--letter); }
+    .btn-forest:hover { background: var(--forest-2); }
+    .ref-fine { margin-top: 14px; font-size: 14px !important; }
+    .ref-fine a { color: var(--letter); }
 
-    /* One tinted band for the buyer path; Owner tools sits on the page background */
-    .band-shop { background: #15392f; border-color: #15392f; }
-    .band-shop .section-label { color: #fff; }
-    .band-shop .tool-card { border-color: transparent; }
-    .band-shop .tool-card:hover { border-color: var(--green-light); }
-    .open-section { background: transparent; border: none; padding: 8px 0 0; }
+    .recall { margin-top: 32px; }
+    .recall h2 { font-size: 24px; }
+    .recall p { color: var(--ink-2); font-size: 16px; margin-bottom: 12px; }
+    .recall-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .vin-input { flex: 1 1 200px; font: 400 16px 'Schibsted Grotesk', sans-serif; padding: 11px 12px; border: 2px solid var(--rule); border-radius: 4px; background: #fff; color: var(--ink); text-transform: uppercase; }
+    .vin-input::placeholder { text-transform: none; color: #8a8f88; }
+    .vin-input:focus { border-color: var(--forest); outline: none; }
 
-    /* ── RECALL ── */
-    .recall-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .recall-desc { font-size: 12px; color: var(--text-dim); line-height: 1.5; flex: 1 1 100%; }
-    .vin-input {
-      flex: 1; min-width: 180px; padding: 9px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm);
-      font-family: 'Figtree', sans-serif; font-size: 13px; color: var(--text); background: var(--bg-secondary); outline: none;
-    }
-    .vin-input:focus { border-color: var(--green); }
-    .btn-check {
-      display: inline-flex; align-items: center; background: var(--green); color: #fff;
-      font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 700; padding: 9px 18px;
-      border-radius: var(--radius-sm); text-decoration: none; white-space: nowrap;
-    }
-    .btn-check:hover { background: var(--green-dark); }
+    /* gear with photos */
+    .gear { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .gear a.item { text-decoration: none; display: block; }
+    .gear img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 4px; background: #fff; display: block; margin-bottom: 12px; }
+    .gear .name { font-weight: 600; font-size: 18px; line-height: 1.3; }
+    .gear .why { color: var(--ink-2); font-size: 15px; margin-top: 2px; }
+    .gear .buy { display: inline-block; margin-top: 8px; font-weight: 600; color: var(--forest); text-decoration: underline; text-underline-offset: 3px; }
+    .band-foot { margin-top: 26px; display: flex; gap: 18px; align-items: center; flex-wrap: wrap; font-size: 14px; color: var(--ink-2); }
 
-    /* ── ACCESSORIES ── */
-    .accessory-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border); gap: 12px; }
-    .accessory-row:last-of-type { border-bottom: none; }
-    .accessory-name { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
-    .accessory-desc { font-size: 11.5px; color: var(--text-dim); }
-    .pill-link {
-      font-size: 11px; font-weight: 700; color: var(--green); text-decoration: none;
-      padding: 4px 10px; border: 1px solid var(--green); border-radius: 5px; flex-shrink: 0; white-space: nowrap;
-      transition: background .15s, color .15s;
-    }
-    .pill-link:hover { background: var(--green); color: #fff; }
-    .affiliate-note { font-size: 10px; color: var(--text-dim); margin-top: 10px; line-height: 1.5; }
-    .link-btn {
-      display: inline-flex; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 700; color: var(--green);
-      text-decoration: none; border: 1px solid var(--green); padding: 7px 14px; border-radius: var(--radius-sm);
-    }
-    .link-btn:hover { background: var(--green); color: #fff; }
+    /* off-trail: tools and other sites */
+    .offtrail { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; }
+    .links-list { list-style: none; border-top: 2px solid var(--forest); }
+    .links-list li { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+    .links-list a { font-weight: 600; text-decoration: none; }
+    .links-list a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .links-list span { display: block; font-size: 15px; color: var(--ink-2); }
+    .sites { columns: 2; column-gap: 32px; }
+    .sites h3 { font: 700 18px 'National Park', sans-serif; color: var(--forest); margin: 0 0 6px; break-after: avoid; }
+    .sites ul { list-style: none; margin-bottom: 18px; break-inside: avoid; }
+    .sites li { padding: 4px 0; font-size: 15.5px; }
+    .sites li a { font-weight: 600; }
+    .sites li span { color: var(--ink-2); }
 
-    /* ── RESOURCE DIRECTORY ── */
-    .dir-group { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--text-dim); margin: 14px 0 2px; }
-    .dir-group:first-of-type { margin-top: 0; }
-    .resource-row { display: flex; align-items: center; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--border); gap: 10px; }
-    .resource-row:last-child { border-bottom: none; }
-    .resource-name { font-size: 12.5px; font-weight: 600; }
-    .resource-desc { font-size: 11px; color: var(--text-dim); }
-
-    /* ── REFERRAL (one quiet placement) ── */
-    .referral-quiet { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; }
-    .referral-quiet p { font-size: 12.5px; color: var(--text-muted); line-height: 1.6; margin-bottom: 10px; }
-    .ref-code-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .ref-code { font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 800; color: var(--green-dark); letter-spacing: .04em; }
-    .copy-btn {
-      font-family: 'Figtree', sans-serif; font-size: 11px; font-weight: 600; color: var(--text-muted);
-      background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 5px; padding: 3px 9px; cursor: pointer;
-    }
-    .copy-btn:hover { border-color: var(--green); color: var(--green); }
-    .ref-more { display: inline-block; margin-top: 10px; font-size: 12px; font-weight: 600; color: var(--green); text-decoration: none; }
-    .ref-more:hover { text-decoration: underline; }
-
-    /* ── FOOTER ── */
-    footer { border-top: 1px solid var(--border); padding: 28px 0 40px; text-align: center; font-size: 11px; color: var(--text-dim); line-height: 1.7; }
+    footer { border-top: 1px solid var(--rule); padding: 28px 0 40px; text-align: center; font-size: 13px; color: var(--ink-2); line-height: 1.6; }
     footer img { display: block; margin: 0 auto 10px; height: 24px; }
     .footer-guides { margin-top: 12px; display: flex; justify-content: center; gap: 4px; flex-wrap: wrap; }
-    .footer-guides a { color: var(--text-dim); text-decoration: none; padding: 2px 8px; font-size: 11px; }
-    .footer-guides a:hover { color: var(--green); }
-</style>
+    .footer-guides a { color: var(--ink-2); text-decoration: none; padding: 2px 8px; font-size: 13px; }
+    .footer-guides a:hover { color: var(--forest); text-decoration: underline; }
+
+    @media (max-width: 860px) {
+      .split, .offtrail { grid-template-columns: 1fr; gap: 40px; }
+      .split aside { order: -1; }
+      .gear { grid-template-columns: 1fr 1fr; gap: 24px; }
+    }
+    @media (max-width: 760px) {
+      .photo { background: var(--forest) url(/images/r1s-bigbear-1100.jpg) top center / 100% auto no-repeat; min-height: 0; padding: 0; display: block; }
+      .photo .wrap { width: 100%; }
+      .photo::before { content: ""; display: block; aspect-ratio: 4 / 3; }
+      .photo .sign { border-radius: 0; max-width: none; }
+      .sign { padding: 22px 20px 20px; }
+      .route { padding: 36px 0 44px; }
+      .route ol { grid-template-columns: 1fr; gap: 26px; }
+      .route ol::before { left: 15px; right: auto; top: 10px; bottom: 10px; border-top: 0; border-left: 3px dashed var(--trail); }
+      .route li { padding: 2px 0 0 54px; }
+      .route p { max-width: none; }
+      .gear { grid-template-columns: 1fr; }
+      .sites { columns: 1; }
+      section.band { padding: 44px 0; }
+    }
+  </style>
 </head>
 <body>
 
   <div id="site-nav"></div>
 
-  <!-- HERO -->
-  <div class="hero">
-    <div class="container">
-      <div class="hero-inner">
-        <div>
-<h1 class="hero-title">Rivian guides from an R1S owner.</h1>
-          <p class="hero-sub">Honest buying guides for every model, a delivery checklist that catches problems before you sign, owner-tested gear, and the latest headlines.</p>
-          <div class="hero-cta-row">
-            <a href="/which-rivian/" class="btn-primary">Which Rivian should you buy?</a>
-            <a href="/delivery/" class="btn-secondary">Delivery checklist</a>
-          </div>
-        </div>
-        <div class="stock-card">
-          <div class="stock-head">
-            <span class="stock-label">RIVN, Nasdaq</span>
-            <span class="stock-note">Delayed quote</span>
-          </div>
-          <!-- TradingView mini symbol overview: price, change, 1-month chart (free, no API key) -->
-          <div class="tradingview-widget-container">
-            <div class="tradingview-widget-container__widget"></div>
-            <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
-            {
-              "symbol": "NASDAQ:RIVN",
-              "width": "100%",
-              "height": 220,
-              "locale": "en",
-              "dateRange": "1M",
-              "colorTheme": "light",
-              "isTransparent": true,
-              "autosize": false,
-              "chartOnly": false,
-              "noTimeScale": false
-            }
-            </script>
-          </div>
-        </div>
+  <header class="trailhead">
+    <div class="photo" role="img" aria-label="Scott's R1S parked at a trailhead in the pines">
+      <div class="wrap">
+      <div class="sign">
+        <h1>The road to owning a Rivian</h1>
+        <p>Every stop from picking a model to your first week, mapped by an R1S owner who just drove it. Buying guides, checklists, and the gear that earned its spot.</p>
+      </div>
       </div>
     </div>
-  </div>
+    <div class="wrap">
+      <nav class="route" aria-label="Rivian ownership, step by step">
+        <ol>
+          <li data-n="1">
+            <a class="stop" href="/which-rivian/">Choose a model</a>
+            <p>Four questions to the right Rivian.</p>
+            <div class="also"><a href="/r1s-buying-guide/">R1S guide</a><a href="/r2-buying-guide/">R2 guide</a></div>
+          </li>
+          <li data-n="2">
+            <a class="stop" href="/demo-drive/">Demo drive</a>
+            <p>What to test in 30 minutes before you order.</p>
+          </li>
+          <li data-n="3">
+            <a class="stop" href="/how-to-order-rivian/">Order</a>
+            <p>Deposit, financing, trade-in and the referral code.</p>
+          </li>
+          <li data-n="4" class="popular">
+            <a class="stop" href="/delivery/">Delivery day</a>
+            <p>43 checks before you sign for it.</p>
+            <span class="flag">Most shared</span>
+          </li>
+          <li data-n="5">
+            <a class="stop" href="/first-week/">First week</a>
+            <p>Setup steps and what to buy first.</p>
+          </li>
+        </ol>
+      </nav>
+    </div>
+  </header>
 
-  <!-- PAGE BODY -->
-  <div class="page-body">
-    <div class="container">
-      <div class="page-grid">
-
-        <!-- MAIN COLUMN -->
-        <div class="main-col">
-
-          <!-- LIVE NEWS FEED — headlines come from the rivian-news-feed Cloudflare Worker.
-               Nothing to update by hand. If the Worker is down, the fallback links show instead. -->
-          <section class="card digest-card" id="digest">
-            <div class="digest-head">
-              <h2 class="digest-title">Latest Rivian News</h2>
-              <span class="digest-date" id="newsUpdated"></span>
-            </div>
-            <p class="digest-intro">The latest Rivian headlines from established auto and EV outlets. Links open the original story.</p>
-            <ul class="news-list" id="newsList" aria-live="polite">
-              <li class="news-loading">Loading headlines…</li>
-            </ul>
-            <div class="news-fallback" id="newsFallback" hidden>
-              Headlines are unavailable right now. For the latest, visit
-              <a href="https://insideevs.com/rivian/" target="_blank" rel="noopener noreferrer">InsideEVs</a> or
-              <a href="https://electrek.co/guides/rivian/" target="_blank" rel="noopener noreferrer">Electrek</a>.
-            </div>
-          </section>
-
-          <!-- BEFORE YOU BUY -->
-          <div class="card band-shop">
-            <div class="section-label">Shopping for a Rivian?</div>
-            <div class="tools-grid">
-              <a href="/which-rivian/" class="tool-card">
-                <div class="tool-icon"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-                <div>
-                  <div class="tool-name">Which Rivian to Buy</div>
-                  <div class="tool-desc">4-question picker, plus R2 and R1S trim guides</div>
-                </div>
-              </a>
-              <a href="/demo-drive/" class="tool-card">
-                <div class="tool-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><line x1="12" y1="3" x2="12" y2="9.5"/><line x1="3.5" y1="14" x2="9.7" y2="12.8"/><line x1="20.5" y1="14" x2="14.3" y2="12.8"/></svg></div>
-                <div>
-                  <div class="tool-name">Demo Drive Checklist</div>
-                  <div class="tool-desc">What to test in 30 minutes before you order</div>
-                </div>
-              </a>
-              <a href="/how-to-order-rivian/" class="tool-card">
-                <div class="tool-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg></div>
-                <div>
-                  <div class="tool-name">How to Order</div>
-                  <div class="tool-desc">Deposit, referral code, financing, delivery</div>
-                </div>
-              </a>
-              <a href="/compare/" class="tool-card">
-                <div class="tool-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="18" rx="1"/><rect x="14" y="3" width="7" height="18" rx="1"/></svg></div>
-                <div>
-                  <div class="tool-name">R1S vs. R2 Builder</div>
-                  <div class="tool-desc">Configure both and compare side by side</div>
-                </div>
-              </a>
+  <main>
+    <section class="band">
+      <div class="wrap split">
+        <div id="digest">
+          <div class="news-head">
+            <h2>Rivian news</h2>
+            <span class="digest-date" id="newsUpdated"></span>
+          </div>
+          <p class="lede">Headlines from established auto and EV outlets. Links open the original story.</p>
+          <ul class="news-list" id="newsList" aria-live="polite">
+            <li class="news-loading">Loading headlines…</li>
+          </ul>
+          <div class="news-fallback" id="newsFallback" hidden>
+            Headlines are unavailable right now. For the latest, visit
+            <a href="https://insideevs.com/rivian/" target="_blank" rel="noopener noreferrer">InsideEVs</a> or
+            <a href="https://electrek.co/guides/rivian/" target="_blank" rel="noopener noreferrer">Electrek</a>.
+          </div>
+          <div class="ticker">
+            <h3>RIVN on Nasdaq</h3>
+            <div class="tradingview-widget-container">
+              <div class="tradingview-widget-container__widget"></div>
+              <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+              { "symbol": "NASDAQ:RIVN", "width": "100%", "height": 200, "locale": "en", "dateRange": "1M", "colorTheme": "light", "isTransparent": true, "autosize": false, "chartOnly": false, "noTimeScale": false }
+              </script>
             </div>
           </div>
+        </div>
 
-          <!-- TOOLS -->
-          <div class="card open-section">
-            <div class="section-label">Owner tools</div>
-            <div class="tools-grid">
-              <a href="/delivery/" class="tool-card">
-                <div class="tool-icon"><svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
-                <div>
-                  <div class="tool-name">Delivery Checklist</div>
-                  <div class="tool-desc">43 items to inspect before you drive off the lot</div>
-                </div>
-              </a>
-              <a href="/first-week/" class="tool-card">
-                <div class="tool-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
-                <div>
-                  <div class="tool-name">First Week Checklist</div>
-                  <div class="tool-desc">Setup steps new owners miss after delivery</div>
-                </div>
-              </a>
-              <a href="/accessories/" class="tool-card">
-                <div class="tool-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg></div>
-                <div>
-                  <div class="tool-name">Accessories</div>
-                  <div class="tool-desc">Owner-tested gear that's actually worth buying</div>
-                </div>
-              </a>
-              <a href="/calculator/" class="tool-card">
-                <div class="tool-icon"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg></div>
-                <div>
-                  <div class="tool-name">Charging Calculator</div>
-                  <div class="tool-desc">Estimate cost per charge at home or on the road</div>
-                </div>
-              </a>
+        <aside>
+          <div class="ref-sign" id="referral">
+            <h2 class="np">Ordering an R1S or R1T?</h2>
+            <p>Configure with an owner's referral code and you get Rivian Rewards points plus 3 months of Adventure Network charging, at no change to your price. If this site helped, use mine.</p>
+            <span class="ref-code">SCOTT4395475</span>
+            <div class="ref-actions">
+              <a class="btn btn-letter" href="https://rivian.com/configurations/list?reprCode=SCOTT4395475" target="_blank" rel="noopener noreferrer">Configure an R1 →</a>
+              <button class="btn btn-ghost-letter" type="button" onclick="copyCode(this)">Copy code</button>
             </div>
+            <p class="ref-fine">New R1 orders only. Rivian's terms say a code can't be added after ordering. <a href="/rivian-referral-code/">How referral rewards work</a></p>
           </div>
 
-
-          <!-- RECALL CHECKER -->
-          <div class="card" id="recall">
-            <div class="section-label">Recall check</div>
+          <div class="recall" id="recall">
+            <h2>Check a VIN for recalls</h2>
+            <p>Recent R1S, R1T and R2 builds have open recalls. Check before delivery or a used purchase.</p>
             <div class="recall-row">
-              <div class="recall-desc">Active recalls affect recent R1S, R1T and R2 builds. Check a VIN before delivery or a used purchase.</div>
-              <input id="vinInput" type="text" placeholder="Enter 17-digit VIN" maxlength="17" class="vin-input" aria-label="VIN" />
-              <a id="vinBtn" href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener noreferrer" class="btn-check">Check NHTSA</a>
+              <input id="vinInput" type="text" placeholder="17-digit VIN" maxlength="17" class="vin-input" aria-label="VIN" />
+              <a id="vinBtn" href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener noreferrer" class="btn btn-forest">Check NHTSA</a>
             </div>
           </div>
-
-          <!-- ACCESSORIES -->
-          <div class="card">
-            <div class="section-label">Owner-tested accessories</div>
-            <div class="accessory-row">
-              <div>
-                <div class="accessory-name">Samsung T7 Shield 1TB</div>
-                <div class="accessory-desc">Heat-resistant Gear Guard SSD — R1 &amp; R2, formats in-vehicle</div>
-              </div>
-              <a href="https://amzn.to/4ttCWun" target="_blank" rel="noopener noreferrer sponsored" class="pill-link">Amazon</a>
-            </div>
-            <div class="accessory-row">
-              <div>
-                <div class="accessory-name">A2Z CCS1 Adapter</div>
-                <div class="accessory-desc">Essential for 2026 NACS owners at third-party DC chargers</div>
-              </div>
-              <a href="https://amzn.to/4eBEaQw" target="_blank" rel="noopener noreferrer sponsored" class="pill-link">Amazon</a>
-            </div>
-            <div class="accessory-row">
-              <div>
-                <div class="accessory-name">TWRAPS Wireless Charger</div>
-                <div class="accessory-desc">MagSafe dual charger for R1 — looks factory installed</div>
-              </div>
-              <a href="https://amzn.to/3P3wwE5" target="_blank" rel="noopener noreferrer sponsored" class="pill-link">Amazon</a>
-            </div>
-            <div style="margin-top:14px;"><a href="/accessories/" class="link-btn">See all accessories</a></div>
-            <p class="affiliate-note">As an Amazon Associate I may earn from qualifying purchases.</p>
-          </div>
-
-        </div><!-- /main-col -->
-
-        <!-- SIDEBAR (stacks below main column on mobile — no duplicate cards) -->
-        <aside class="sidebar-col">
-
-          <div class="card" style="padding:20px;">
-            <div class="section-label">Best Rivian resources</div>
-
-            <div class="dir-group">News &amp; software</div>
-            <div class="resource-row"><div><div class="resource-name">RivianTrackr</div><div class="resource-desc">Owner blog &amp; OTA update notes</div></div><a href="https://riviantrackr.com" target="_blank" rel="noopener noreferrer" class="pill-link">Visit</a></div>
-            <div class="resource-row"><div><div class="resource-name">Rivian Roamer</div><div class="resource-desc">Live software rollouts, VIN lookup, inventory</div></div><a href="https://rivianroamer.com" target="_blank" rel="noopener noreferrer" class="pill-link">Visit</a></div>
-            <div class="resource-row"><div><div class="resource-name">Rivian Newsroom</div><div class="resource-desc">Official announcements &amp; results</div></div><a href="https://rivian.com/investors/news" target="_blank" rel="noopener noreferrer" class="pill-link">Visit</a></div>
-
-            <div class="dir-group">Charging &amp; trips</div>
-            <div class="resource-row"><div><div class="resource-name">Rivian Charging Map</div><div class="resource-desc">Adventure Network stations</div></div><a href="https://rivian.com/experience/charging#map" target="_blank" rel="noopener noreferrer" class="pill-link">Visit</a></div>
-            <div class="resource-row"><div><div class="resource-name">A Better Route Planner</div><div class="resource-desc">EV trip planning with charging stops</div></div><a href="https://abetterrouteplanner.com" target="_blank" rel="noopener noreferrer" class="pill-link">Visit</a></div>
-
-            <div class="dir-group">Safety &amp; gear</div>
-            <div class="resource-row"><div><div class="resource-name">NHTSA Recalls</div><div class="resource-desc">Official recall campaigns by VIN</div></div><a href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener noreferrer" class="pill-link">Visit</a></div>
-            <div class="resource-row"><div><div class="resource-name">Rivian Gear Shop</div><div class="resource-desc">Accessories, key fobs, owner gear</div></div><a href="https://rivian.com/gear-shop" target="_blank" rel="noopener noreferrer" class="pill-link">Visit</a></div>
-
-            <div class="dir-group">Community</div>
-            <div class="resource-row"><div><div class="resource-name">Rivian Forums</div><div class="resource-desc">R1S, R1T, R2 discussion</div></div><a href="https://www.rivianforums.com/forum/" target="_blank" rel="noopener noreferrer" class="pill-link">Visit</a></div>
-            <div class="resource-row"><div><div class="resource-name">r/Rivian</div><div class="resource-desc">Reddit owner community</div></div><a href="https://www.reddit.com/r/Rivian/" target="_blank" rel="noopener noreferrer" class="pill-link">Visit</a></div>
-          </div>
-
-          <!-- The ONLY referral placement on the homepage -->
-          <div class="referral-quiet">
-            <div class="section-label" style="margin-bottom:8px;">Ordering an R1S or R1T?</div>
-            <p>Using an owner referral code earns you Rivian Rewards points and 3 months of free Adventure Network charging. If this site helped, mine's here.</p>
-            <div class="ref-code-row">
-              <span class="ref-code">SCOTT4395475</span>
-              <button class="copy-btn" type="button" onclick="copyCode(this)">Copy</button>
-            </div>
-            <a href="https://rivian.com/configurations/list?reprCode=SCOTT4395475" target="_blank" rel="noopener noreferrer" style="display:block; text-align:center; margin:10px 0 8px; padding:9px 12px; background:var(--green, #1D9E75); color:#fff; font-weight:700; font-size:13px; border-radius:7px; text-decoration:none;">Configure on Rivian</a>
-            <div style="font-size:11px; color:var(--text-dim); line-height:1.5; margin-bottom:8px;">Code applies automatically. Some owners report a Guide adding one later, but Rivian's terms say it can't be added after ordering.</div>
-            <a href="/rivian-referral-code/" class="ref-more">How referral rewards work</a>
-          </div>
-
         </aside>
-
       </div>
-    </div>
-  </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <h2>Gear that earned its spot</h2>
+        <p class="lede">Bought for my R1S. Full reviews are on the Accessories page.</p>
+        <div class="gear">
+          <a class="item" href="https://amzn.to/4ttCWun" target="_blank" rel="noopener noreferrer sponsored">
+            <img src="/images/shield.jpg" alt="Samsung T7 Shield SSD" loading="lazy">
+            <div class="name">Samsung T7 Shield 1TB</div>
+            <div class="why">The Gear Guard drive. Handles a hot parked cabin, works in the R1 and R2.</div>
+            <span class="buy">See it on Amazon</span>
+          </a>
+          <a class="item" href="https://amzn.to/4eBEaQw" target="_blank" rel="noopener noreferrer sponsored">
+            <img src="/images/a2z.jpg" alt="A2Z CCS1 to NACS adapter" loading="lazy">
+            <div class="name">A2Z CCS1 adapter</div>
+            <div class="why">For 2026+ NACS Rivians at CCS1-only fast chargers. Lives in the frunk.</div>
+            <span class="buy">See it on Amazon</span>
+          </a>
+          <a class="item" href="https://amzn.to/3P3wwE5" target="_blank" rel="noopener noreferrer sponsored">
+            <img src="/images/twcharger.jpg" alt="TWRAPS dual wireless charger in an R1 console" loading="lazy">
+            <div class="name">TWRAPS wireless charger</div>
+            <div class="why">MagSafe for the R1 console, so your phone stops sliding. Looks factory.</div>
+            <span class="buy">See it on Amazon</span>
+          </a>
+        </div>
+        <div class="band-foot"><a class="btn btn-forest" href="/accessories/">All accessory reviews</a><span>As an Amazon Associate I earn from qualifying purchases.</span></div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap offtrail">
+        <div>
+          <h2>Off the main trail</h2>
+          <ul class="links-list">
+            <li><a href="/compare/">R1S vs. R2 builder</a><span>Configure both and compare side by side.</span></li>
+            <li><a href="/calculator/">Charging calculator</a><span>Cost and time per charge, home or road trip.</span></li>
+            <li><a href="/accessories/">Accessories</a><span>Owner-tested reviews, filtered by model.</span></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Other good Rivian sites</h2>
+          <div class="sites">
+            <ul><li><h3>News and software</h3></li>
+              <li><a href="https://riviantrackr.com" target="_blank" rel="noopener noreferrer">RivianTrackr</a> <span>owner blog and OTA notes</span></li>
+              <li><a href="https://rivianroamer.com" target="_blank" rel="noopener noreferrer">Rivian Roamer</a> <span>software rollouts, VIN lookup</span></li>
+              <li><a href="https://rivian.com/investors/news" target="_blank" rel="noopener noreferrer">Rivian Newsroom</a> <span>official announcements</span></li>
+            </ul>
+            <ul><li><h3>Charging and trips</h3></li>
+              <li><a href="https://rivian.com/experience/charging#map" target="_blank" rel="noopener noreferrer">Rivian Charging Map</a> <span>Adventure Network</span></li>
+              <li><a href="https://abetterrouteplanner.com" target="_blank" rel="noopener noreferrer">A Better Route Planner</a> <span>trips with charging stops</span></li>
+            </ul>
+            <ul><li><h3>Safety and gear</h3></li>
+              <li><a href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener noreferrer">NHTSA Recalls</a> <span>campaigns by VIN</span></li>
+              <li><a href="https://rivian.com/gear-shop" target="_blank" rel="noopener noreferrer">Rivian Gear Shop</a> <span>accessories and key fobs</span></li>
+            </ul>
+            <ul><li><h3>Community</h3></li>
+              <li><a href="https://www.rivianforums.com/forum/" target="_blank" rel="noopener noreferrer">Rivian Forums</a> <span>R1S, R1T, R2</span></li>
+              <li><a href="https://www.reddit.com/r/Rivian/" target="_blank" rel="noopener noreferrer">r/Rivian</a> <span>Reddit owners</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer>
-    <div class="container">
+    <div class="wrap">
       <img src="/images/logo.svg" alt="Rivian Resource">
       Independent Rivian resource. Not affiliated with or endorsed by Rivian Automotive, Inc.
       <div class="footer-guides">

@@ -14,36 +14,34 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebPage","name":"Rivian First Week Checklist","url":"https://www.rivianresource.com/first-week/","description":"A first-week setup checklist for new Rivian R2, R1S, and R1T owners.","dateModified":"2026-12-01","publisher":{"@type":"Organization","name":"Rivian Resource","url":"https://www.rivianresource.com/"}}
   </script>
-  <link rel="icon" type="image/svg+xml" href="/images/logo.svg?v=2">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
-  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=2">
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg?v=3">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=3">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=3">
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"aabd2c264abb41589ccfd2223c79ae42"}'></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@600;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/shared.css">
+  <link rel="preload" href="/fonts/national-park-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/shared.css?v=2">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --green: #1D9E75;
-      --green-dark: #155e4a;
-      --green-light: #6ee7b7;
-      --green-pale: #eaf6f0;
-      --gold: #B97316;
+      --green: #2E6B4F;
+      --green-dark: #1E3B2F;
+      --green-light: #C9D4CC;
+      --green-pale: #E7EEE8;
+      --gold: #C98B2B;
       --red-bg: #fef2f2;
       --red-text: #991b1b;
-      --bg: #f5f6f8;
+      --bg: #F4F5F2;
       --card: #ffffff;
-      --border: #e4e6ea;
-      --border-hover: #c8ccd4;
-      --text: #111827;
-      --text-muted: #374151;
-      --text-dim: #6b7280;
-      --radius: 12px;
-      --radius-sm: 7px;
+      --border: #D9DCD6;
+      --border-hover: #B9BEB6;
+      --text: #20231F;
+      --text-muted: #4A5049;
+      --text-dim: #6B7069;
+      --radius: 8px;
+      --radius-sm: 5px;
     }
     body {
-      font-family: 'Figtree', sans-serif;
+      font-family: 'Schibsted Grotesk', sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -76,14 +74,14 @@
       transition: width .35s cubic-bezier(.4,0,.2,1);
     }
     .progress-label {
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'National Park', sans-serif;
       font-size: 12px;
       font-weight: 700;
       color: var(--text-dim);
       white-space: nowrap;
     }
     .progress-pct {
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'National Park', sans-serif;
       font-size: 14px;
       font-weight: 800;
       color: var(--green);
@@ -109,7 +107,7 @@
       opacity: .85;
     }
     .page-title {
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'National Park', sans-serif;
       font-size: clamp(22px, 5vw, 32px);
       font-weight: 800;
       color: #fff;
@@ -160,7 +158,7 @@
     }
     .main-col { display: flex; flex-direction: column; gap: 12px; }
     /* ── MODEL FILTER ── */
-    .print-top-btn { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-family: 'Figtree', sans-serif; font-size: 12px; font-weight: 600; color: var(--text-muted); background: none; border: 1px solid var(--border); border-radius: 99px; padding: 6px 13px; cursor: pointer; transition: all .15s; }
+    .print-top-btn { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-family: 'Schibsted Grotesk', sans-serif; font-size: 12px; font-weight: 600; color: var(--text-muted); background: none; border: 1px solid var(--border); border-radius: 99px; padding: 6px 13px; cursor: pointer; transition: all .15s; }
     .print-top-btn:hover { border-color: var(--green); color: var(--green); background: var(--green-pale); }
     .print-top-btn svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .print-help { font-size: 12px; color: var(--text-muted); background: #fef9ec; border: 1px solid rgba(186,117,23,0.25); border-radius: 8px; padding: 10px 12px; line-height: 1.55; }
@@ -168,17 +166,17 @@
     .print-ref-top { display: none; }
     @media print {
       .print-ref-top { display: flex !important; justify-content: space-between; align-items: center; gap: 16px; margin: 12px 16px 12px; padding: 8px 12px; border: 1px solid #999; border-radius: 6px; font-size: 11px; color: #222; line-height: 1.5; break-inside: avoid; }
-      .print-ref-code { font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 800; letter-spacing: .04em; white-space: nowrap; }
+      .print-ref-code { font-family: 'National Park', sans-serif; font-size: 13px; font-weight: 800; letter-spacing: .04em; white-space: nowrap; }
       .print-ref-url { font-size: 10px; color: #555; white-space: nowrap; }
     }
     /* ── RESET IN PROGRESS BAR + UNDO TOAST ── */
-    .progress-reset { display: inline-flex; align-items: center; gap: 5px; margin-left: 6px; padding: 5px 10px 5px 14px; border: none; border-left: 1px solid var(--border); background: none; font-family: 'Figtree', sans-serif; font-size: 12px; font-weight: 600; color: var(--text-dim); cursor: pointer; white-space: nowrap; }
+    .progress-reset { display: inline-flex; align-items: center; gap: 5px; margin-left: 6px; padding: 5px 10px 5px 14px; border: none; border-left: 1px solid var(--border); background: none; font-family: 'Schibsted Grotesk', sans-serif; font-size: 12px; font-weight: 600; color: var(--text-dim); cursor: pointer; white-space: nowrap; }
     .progress-reset[hidden] { display: none; }
     .progress-reset:hover { color: var(--red-text); }
     .progress-reset svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .undo-toast { position: fixed; left: 50%; bottom: 20px; transform: translate(-50%, 140%); opacity: 0; z-index: 300; display: flex; align-items: center; gap: 16px; background: #111827; color: #fff; font-size: 13px; padding: 11px 12px 11px 18px; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.25); transition: transform .25s ease, opacity .25s ease; pointer-events: none; max-width: calc(100% - 32px); }
     .undo-toast.visible { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
-    .undo-toast button { background: none; border: 1px solid rgba(255,255,255,.35); color: var(--green-light); font-family: 'DM Sans', sans-serif; font-weight: 800; font-size: 13px; padding: 6px 14px; border-radius: 7px; cursor: pointer; }
+    .undo-toast button { background: none; border: 1px solid rgba(255,255,255,.35); color: var(--green-light); font-family: 'National Park', sans-serif; font-weight: 800; font-size: 13px; padding: 6px 14px; border-radius: 7px; cursor: pointer; }
     @media print { .progress-reset, .undo-toast { display: none !important; } }
     .checklist-actions { display: flex; flex-direction: column; }
     @media print { .checklist-actions { display: none !important; } }
@@ -207,7 +205,7 @@
       margin-right: 2px;
     }
     .model-btn {
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'National Park', sans-serif;
       font-size: 13px;
       font-weight: 700;
       padding: 6px 15px;
@@ -273,7 +271,7 @@
     }
     .section-icon svg { width: 15px; height: 15px; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .section-title {
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'National Park', sans-serif;
       font-size: 14px;
       font-weight: 700;
       color: var(--text);
@@ -281,7 +279,7 @@
     .section-sub { font-size: 11px; color: var(--text-dim); margin-top: 1px; }
     .section-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .section-progress {
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'National Park', sans-serif;
       font-size: 13px;
       font-weight: 700;
       color: var(--green);
@@ -413,7 +411,7 @@
     }
     .done-banner.visible { display: block; }
     .done-banner-title {
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'National Park', sans-serif;
       font-size: 17px;
       font-weight: 800;
       margin-bottom: 4px;
@@ -440,7 +438,7 @@
     /* ── FIRST BUYS ── */
     .first-buys { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
     .fb-head { padding: 14px 16px; background: #fafbfc; border-bottom: 1px solid var(--border); }
-    .fb-title { font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 700; color: var(--text); }
+    .fb-title { font-family: 'National Park', sans-serif; font-size: 14px; font-weight: 700; color: var(--text); }
     .fb-sub { font-size: 11.5px; color: var(--text-dim); margin-top: 2px; }
     .fb-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
     .fb-body { flex: 1; min-width: 0; }
@@ -471,7 +469,7 @@
       color: var(--text-dim);
       cursor: pointer;
       transition: all .15s;
-      font-family: 'Figtree', sans-serif;
+      font-family: 'Schibsted Grotesk', sans-serif;
     }
     .reset-btn:hover { border-color: var(--red-text); color: var(--red-text); background: var(--red-bg); }
     .reset-btn svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -494,7 +492,7 @@
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      font-family: 'Figtree', sans-serif;
+      font-family: 'Schibsted Grotesk', sans-serif;
     }
     .reset-confirm-no {
       padding: 4px 12px;
@@ -505,7 +503,7 @@
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      font-family: 'Figtree', sans-serif;
+      font-family: 'Schibsted Grotesk', sans-serif;
     }
     .print-btn {
       display: flex;
@@ -522,7 +520,7 @@
       color: var(--text-dim);
       cursor: pointer;
       transition: all .15s;
-      font-family: 'Figtree', sans-serif;
+      font-family: 'Schibsted Grotesk', sans-serif;
       margin-top: 8px;
     }
     .print-btn:hover {
@@ -585,7 +583,7 @@
       font-size: 10px; font-weight: 700;
       display: flex; align-items: center; justify-content: center;
       flex-shrink: 0;
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'National Park', sans-serif;
     }
     .tip-text { font-size: 11.5px; color: var(--text-muted); line-height: 1.6; }
     .tip-text strong { color: var(--text); display: block; margin-bottom: 1px; font-size: 11.5px; }
@@ -613,7 +611,7 @@
       color: #fff;
     }
     .referral-label { font-size: 10px; color: #ffffff; text-transform: uppercase; letter-spacing: .07em; font-weight: 600; margin-bottom: 3px; }
-    .referral-code { font-family: 'DM Sans', sans-serif; font-size: 20px; font-weight: 800; color: var(--green-light); letter-spacing: .04em; margin-bottom: 6px; }
+    .referral-code { font-family: 'National Park', sans-serif; font-size: 20px; font-weight: 800; color: var(--green-light); letter-spacing: .04em; margin-bottom: 6px; }
     .referral-perks { font-size: 11.5px; color: rgba(255,255,255,.7); line-height: 1.55; margin-bottom: 12px; }
     .referral-perks strong { color: #fff; }
     .referral-btn {
@@ -653,9 +651,9 @@
 
     /* ── BEFORE DELIVERY DAY (collapsible) ── */
     .prep { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 12px; }
-    .prep summary { list-style: none; cursor: pointer; padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 700; color: var(--text); -webkit-tap-highlight-color: transparent; }
+    .prep summary { list-style: none; cursor: pointer; padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-family: 'National Park', sans-serif; font-size: 14px; font-weight: 700; color: var(--text); -webkit-tap-highlight-color: transparent; }
     .prep summary::-webkit-details-marker { display: none; }
-    .prep summary .prep-sub { display: block; font-family: 'Figtree', sans-serif; font-size: 11px; font-weight: 400; color: var(--text-dim); margin-top: 1px; }
+    .prep summary .prep-sub { display: block; font-family: 'Schibsted Grotesk', sans-serif; font-size: 11px; font-weight: 400; color: var(--text-dim); margin-top: 1px; }
     .prep[open] summary .chevron { transform: none; }
     .prep:not([open]) summary .chevron { transform: rotate(-90deg); }
     .prep ol { margin: 0; padding: 4px 16px 14px 34px; border-top: 1px solid var(--border); }
@@ -678,7 +676,7 @@
     .flag-note-print { display: none; }
     .issues-box { display: none; margin: 14px 0 12px; padding: 14px 16px; background: var(--red-bg); border: 1px solid #fecaca; border-radius: var(--radius); }
     .issues-box.visible { display: block; }
-    .issues-box h3 { font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 700; color: var(--red-text); margin-bottom: 4px; }
+    .issues-box h3 { font-family: 'National Park', sans-serif; font-size: 14px; font-weight: 700; color: var(--red-text); margin-bottom: 4px; }
     .issues-box p { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
     .issues-box ol { margin: 8px 0 10px 18px; font-size: 13px; color: var(--text); line-height: 1.5; }
     .issues-box ol li { padding: 2px 0; }
@@ -697,6 +695,7 @@
     .check-pick a:hover { text-decoration: underline; }
     .checklist-item.checked .check-pick { opacity: .6; }
   </style>
+  <link rel="stylesheet" href="/sheet.css?v=2">
 </head>
 <body>
 <div id="site-nav"></div>
@@ -743,7 +742,7 @@
       <div class="section-header" onclick="toggleSection('day1')">
         <div class="section-header-left">
           <div class="section-icon" style="background:#eaf6f0">
-            <svg viewBox="0 0 24 24" stroke="#1D9E75"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <svg viewBox="0 0 24 24" stroke="#2E6B4F"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
           </div>
           <div>
             <div class="section-title">Day 1: Before your first long drive</div>
@@ -804,7 +803,7 @@
           <div class="check-content">
             <div class="check-label">All-weather floor mats in before the first muddy day</div>
             <div class="check-note">If kids, pets, trails, or bad weather are part of your life, swap in all-weather mats right away. They're far easier to clean than carpet mats, and the carpet underneath stays like new.</div>
-            <div class="check-pick"><span>My pick:</span> Rivian All-Weather Floor Mats — <a href="https://link.amazon/B05BvXw4X" target="_blank" rel="noopener noreferrer sponsored" data-product="R1S All-Weather Floor Mats">R1S</a>, <a href="https://link.amazon/B03rzFT3T" target="_blank" rel="noopener noreferrer sponsored" data-product="R2 All-Weather Floor Mats">R2</a>, <a href="/accessories/#floor-mats-review">Review</a></div>
+            <div class="check-pick"><span>My pick:</span> Rivian All-Weather Floor Mats (<a href="https://link.amazon/B05BvXw4X" target="_blank" rel="noopener noreferrer sponsored" data-product="R1S All-Weather Floor Mats">R1S</a>, <a href="https://link.amazon/B03rzFT3T" target="_blank" rel="noopener noreferrer sponsored" data-product="R2 All-Weather Floor Mats">R2</a>, <a href="/accessories/#floor-mats-review">Review</a>)</div>
           </div>
           <span class="badge badge-note">Optional</span>
         </div>
@@ -883,7 +882,7 @@
           <div class="check-content">
             <div class="check-label">The right adapter in the vehicle</div>
             <div class="check-note"><strong>R2 and 2026+ R1 (NACS port):</strong> carry a CCS1 adapter for CCS-only stations like Electrify America. Quad configurations include Rivian's own. <strong>2022–2025 R1 (CCS port):</strong> carry a NACS adapter for Tesla Superchargers.</div>
-            <div class="check-pick"><span>My pick:</span> A2Z CCS1 to NACS adapter — <a href="https://link.amazon/B07cGWtrj" target="_blank" rel="noopener noreferrer sponsored">Amazon</a>, <a href="/accessories/#a2z-adapter">Review</a></div>
+            <div class="check-pick"><span>My pick:</span> A2Z CCS1 to NACS adapter (<a href="https://link.amazon/B07cGWtrj" target="_blank" rel="noopener noreferrer sponsored">Amazon</a>, <a href="/accessories/#a2z-adapter">Review</a>)</div>
           </div>
           <span class="badge badge-important">Recommended</span>
         </div>
@@ -919,7 +918,7 @@
           <div class="check-content">
             <div class="check-label">USB drive installed for Gear Guard</div>
             <div class="check-note">Gear Guard saves video only when a drive is installed. Plug it into the center console USB port directly, not through a hub. Owners report a 128 GB minimum, up to 2 TB, and at least 20 MB/s write speed. Format it from the Gear Guard settings screen, which also runs a speed check.</div>
-            <div class="check-pick"><span>My pick:</span> Samsung T7 Shield 1TB — <a href="https://link.amazon/B02RpBHF1" target="_blank" rel="noopener noreferrer sponsored">Amazon</a>, <a href="/accessories/#t7shield-review">Review</a></div>
+            <div class="check-pick"><span>My pick:</span> Samsung T7 Shield 1TB (<a href="https://link.amazon/B02RpBHF1" target="_blank" rel="noopener noreferrer sponsored">Amazon</a>, <a href="/accessories/#t7shield-review">Review</a>)</div>
           </div>
           <span class="badge badge-critical">Priority</span>
         </div>
@@ -1040,7 +1039,7 @@
           <div class="check-content">
             <div class="check-label">Screen protectors installed</div>
             <div class="check-note">Install before the screens collect scratches and fingerprints.</div>
-            <div class="check-pick"><span>My pick:</span> TWRAPS matte screen protectors — <a href="https://amzn.to/4d0EwyM" target="_blank" rel="noopener noreferrer sponsored">R1</a>, <a href="https://link.amazon/B09qHexvt" target="_blank" rel="noopener noreferrer sponsored">R2</a>, <a href="/accessories/#twscreen-review">Review</a></div>
+            <div class="check-pick"><span>My pick:</span> TWRAPS matte screen protectors (<a href="https://amzn.to/4d0EwyM" target="_blank" rel="noopener noreferrer sponsored">R1</a>, <a href="https://link.amazon/B09qHexvt" target="_blank" rel="noopener noreferrer sponsored">R2</a>, <a href="/accessories/#twscreen-review">Review</a>)</div>
           </div>
           <span class="badge badge-note">Optional</span>
         </div>

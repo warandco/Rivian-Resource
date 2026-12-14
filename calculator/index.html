@@ -19,13 +19,11 @@
   <meta property="og:url" content="https://www.rivianresource.com/calculator/"/>
   <meta property="og:type" content="website"/>
 
-  <link rel="icon" type="image/svg+xml" href="/images/logo.svg?v=2">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
-  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=2">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@600;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/shared.css">
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg?v=3">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=3">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=3">
+<link rel="preload" href="/fonts/national-park-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/shared.css?v=2">
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aabd2c264abb41589ccfd2223c79ae42"}'></script>
 
   <style>
@@ -56,7 +54,7 @@
     .calc-section-heading:first-child { padding-top: 0; }
 
     .calc-section-heading h2 {
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'National Park', sans-serif;
       font-size: 20px;
       font-weight: 800;
       color: var(--text);
@@ -90,7 +88,7 @@
       cursor: pointer;
       text-align: center;
       transition: all 0.15s ease;
-      font-family: 'Figtree', sans-serif;
+      font-family: 'Schibsted Grotesk', sans-serif;
     }
 
     .model-btn:hover { border-color: var(--border-hover); }
@@ -102,7 +100,7 @@
     }
 
     .model-btn-name {
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'National Park', sans-serif;
       font-size: 22px;
       font-weight: 800;
       color: var(--text);
@@ -117,8 +115,8 @@
       font-size: 12px;
       font-weight: 700;
       color: var(--text-dim);
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
+      text-transform: none;
+      letter-spacing: 0;
       margin: 14px 0 8px;
     }
 
@@ -141,7 +139,7 @@
       cursor: pointer;
       text-align: left;
       transition: background 0.15s ease, border-color 0.15s ease;
-      font-family: 'Figtree', sans-serif;
+      font-family: 'Schibsted Grotesk', sans-serif;
       width: 100%;
     }
 
@@ -161,8 +159,8 @@
       font-weight: 600;
       color: var(--text-muted);
       margin-top: 4px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      text-transform: none;
+      letter-spacing: 0;
     }
 
     .vehicle-btn.selected .vehicle-btn-pack {
@@ -188,7 +186,7 @@
       cursor: pointer;
       text-align: left;
       transition: all 0.15s ease;
-      font-family: 'Figtree', sans-serif;
+      font-family: 'Schibsted Grotesk', sans-serif;
     }
 
     .charger-btn:hover { border-color: var(--border-hover); }
@@ -220,7 +218,7 @@
     .charger-btn.selected .charger-icon svg { stroke: var(--green); }
 
     .charger-btn-name {
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'National Park', sans-serif;
       font-size: 13px;
       font-weight: 700;
       color: var(--text);
@@ -248,7 +246,7 @@
       cursor: pointer;
       text-align: center;
       transition: all 0.15s ease;
-      font-family: 'Figtree', sans-serif;
+      font-family: 'Schibsted Grotesk', sans-serif;
     }
 
     .wheel-btn:hover { border-color: var(--border-hover); }
@@ -260,7 +258,7 @@
     }
 
     .wheel-btn-size {
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'National Park', sans-serif;
       font-size: 18px;
       font-weight: 800;
       color: var(--text);
@@ -301,7 +299,7 @@
     .slider-label { font-size: 14px; font-weight: 600; color: var(--text); }
 
     .slider-value {
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'National Park', sans-serif;
       font-size: 20px;
       font-weight: 800;
       color: var(--green);
@@ -398,15 +396,15 @@
       font-size: 11px;
       font-weight: 600;
       color: var(--text-dim);
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
+      text-transform: none;
+      letter-spacing: 0;
       margin-bottom: 6px;
     }
 
     .result-tile.primary .result-tile-label { color: #9FE1CB; }
 
     .result-tile-value {
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'National Park', sans-serif;
       font-size: 32px;
       font-weight: 800;
       color: var(--text);
@@ -453,8 +451,8 @@
       font-size: 11px;
       font-weight: 600;
       color: var(--text-dim);
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
+      text-transform: none;
+      letter-spacing: 0;
       padding: 8px 12px;
       border-bottom: 1px solid var(--border);
     }
@@ -469,7 +467,7 @@
     .comparison-table tr:last-child td { border-bottom: none; }
     .comparison-table tr:hover td { background: var(--bg-secondary); }
     .comparison-table td:first-child { font-weight: 600; color: var(--text); }
-    .comparison-table td.highlight { color: var(--green); font-weight: 700; font-family: 'DM Sans', sans-serif; }
+    .comparison-table td.highlight { color: var(--green); font-weight: 700; font-family: 'National Park', sans-serif; }
     .comparison-table .active-row td { background: var(--green-pale); }
     .comparison-table .active-row td:first-child { color: var(--green); }
     .comparison-table .active-row td.highlight { color: var(--green); }
@@ -525,14 +523,14 @@
     }
 
     .sidebar-stat-label { font-size: 13px; color: var(--text-muted); }
-    .sidebar-stat-value { font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 700; color: var(--text); }
+    .sidebar-stat-value { font-family: 'National Park', sans-serif; font-size: 14px; font-weight: 700; color: var(--text); }
     .sidebar-stat-value.green { color: var(--green); }
 
     .cost-summary-card { padding: 20px; }
     .cost-summary-stat { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--border); }
     .cost-summary-stat:last-child { border-bottom: none; }
     .cost-summary-label { font-size: 13px; color: var(--text-muted); }
-    .cost-summary-value { font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 700; color: var(--green); }
+    .cost-summary-value { font-family: 'National Park', sans-serif; font-size: 14px; font-weight: 700; color: var(--green); }
     .cost-summary-value.neutral { color: var(--text); }
 
     .disclaimer { font-size: 11px; color: var(--text-dim); line-height: 1.6; margin-top: 12px; }
@@ -568,8 +566,8 @@
       gap: 12px;
     }
     .mobile-config-item { display: flex; flex-direction: column; align-items: center; flex: 1; }
-    .mobile-config-label { font-size: 10px; font-weight: 600; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px; }
-    .mobile-config-value { font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 700; color: var(--text); }
+    .mobile-config-label { font-size: 10px; font-weight: 600; color: var(--text-dim); text-transform: none; letter-spacing: 0; margin-bottom: 2px; }
+    .mobile-config-value { font-family: 'National Park', sans-serif; font-size: 13px; font-weight: 700; color: var(--text); }
     .mobile-config-value.green { color: var(--green); }
     .mobile-config-divider { width: 1px; height: 32px; background: var(--border); flex-shrink: 0; }
 
@@ -596,8 +594,8 @@
       font-size: 12px;
       font-weight: 600;
       color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+      text-transform: none;
+      letter-spacing: 0;
     }
 
     .calc-input-wrap {
@@ -621,7 +619,7 @@
       border: none;
       background: transparent;
       padding: 10px 12px;
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'National Park', sans-serif;
       font-size: 15px;
       font-weight: 700;
       color: var(--text);
@@ -637,7 +635,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 10px 12px;
-      font-family: 'Figtree', sans-serif;
+      font-family: 'Schibsted Grotesk', sans-serif;
       font-size: 13px;
       font-weight: 500;
       color: var(--text);
@@ -679,8 +677,8 @@
       margin: 2px 0;
     }
 
-    .calc-result-label { font-size: 11px; font-weight: 600; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 3px; }
-    .calc-result-val { font-family: 'DM Sans', sans-serif; font-size: 24px; font-weight: 800; color: var(--text); line-height: 1.1; }
+    .calc-result-label { font-size: 11px; font-weight: 600; color: var(--text-dim); text-transform: none; letter-spacing: 0; margin-bottom: 3px; }
+    .calc-result-val { font-family: 'National Park', sans-serif; font-size: 24px; font-weight: 800; color: var(--text); line-height: 1.1; }
     .calc-result-big { font-size: 32px; }
     .calc-result-green { color: var(--green); }
     .calc-result-red { color: #991b1b; }
@@ -690,6 +688,7 @@
 
   </style>
 
+  <link rel="stylesheet" href="/pages.css?v=1">
 </head>
 <body>
 
@@ -839,7 +838,7 @@
 
         <!-- STEP 1: MODEL -->
         <div class="card" style="padding:24px;">
-          <div class="section-label">Step 1 — Model</div>
+          <div class="section-label">1. Model</div>
           <div class="model-grid" id="modelGrid">
             <button class="model-btn selected" data-model="r1s" onclick="selectModel(this)">
               <div class="model-btn-name">R1S</div>
@@ -858,20 +857,20 @@
 
         <!-- STEP 2: TRIM / GEN -->
         <div class="card" style="padding:24px;" id="trimCard">
-          <div class="section-label">Step 2 — Year &amp; trim</div>
+          <div class="section-label">2. Year &amp; trim</div>
           <div id="trimGroups"></div>
         </div>
 
         <!-- STEP 3: WHEELS -->
         <div class="card" style="padding:24px;" id="wheelCard">
-          <div class="section-label">Step 3 — Wheels &amp; tires</div>
+          <div class="section-label">3. Wheels &amp; tires</div>
           <p style="font-size:13px; color:var(--text-muted); margin-top:6px;" id="wheelNote">EPA range is tested on 22" wheels for Gen 2 R1S/R1T, 21" for Gen 1, and 21" all-season for R2 Performance/Premium. Selecting a different wheel shows the estimated range impact.</p>
           <div class="wheel-grid" id="wheelGrid"></div>
         </div>
 
         <!-- STEP 4: PLUG TYPE -->
         <div class="card" style="padding:24px;" id="plugCard">
-          <div class="section-label">Step 4 — Plug type</div>
+          <div class="section-label">4. Plug type</div>
           <p style="font-size:13px; color:var(--text-muted); margin-top:6px;">Determines which DC fast chargers you can access natively.</p>
           <div class="charger-grid" id="plugGrid">
             <button class="charger-btn selected" data-plug="nacs" onclick="selectPlug(this)">
@@ -894,7 +893,7 @@
 
         <!-- STEP 5: CHARGER TYPE -->
         <div class="card" style="padding:24px;">
-          <div class="section-label">Step 5 — Charger type</div>
+          <div class="section-label">5. Charger type</div>
           <div class="charger-grid" id="chargerGrid">
             <button class="charger-btn selected" data-charger="ran" onclick="selectCharger(this)">
               <div class="charger-icon"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
@@ -1014,7 +1013,7 @@
           <div class="section-label">Plan a specific trip</div>
           <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-top:8px;">
             <div style="flex:1; min-width:200px;">
-              <div style="font-family:'DM Sans',sans-serif; font-size:16px; font-weight:700; color:var(--text); margin-bottom:6px;">A Better Route Planner (ABRP)</div>
+              <div style="font-family:'National Park',sans-serif; font-size:16px; font-weight:700; color:var(--text); margin-bottom:6px;">A Better Route Planner (ABRP)</div>
               <p style="font-size:14px; color:var(--text-muted); line-height:1.7; margin-bottom:0;">The calculator above estimates a single charging session. For full route planning with stop-by-stop charging guidance, real-time charger availability, elevation data, weather, and Rivian-specific consumption profiles, ABRP is the tool owners actually use on road trips.</p>
             </div>
             <a href="https://abetterrouteplanner.com/?plan_uuid=&vehicle=rivian_r1s_2026" target="_blank" rel="noopener noreferrer" class="cta-btn" id="abrpLink" style="white-space:nowrap; margin-top:0; width:auto; flex-shrink:0;">
@@ -1302,7 +1301,7 @@
           const rangeLabel = trim.rangeNote ? `${trim.range} mi (${trim.rangeNote})` : `${trim.range} mi est.`;
           html += `
             <button class="vehicle-btn${sel}" data-vehicle="${trim.id}">
-              <div style="font-family:'DM Sans',sans-serif;font-size:13px;font-weight:700;color:var(--text);margin-bottom:2px;">${trim.label}</div>
+              <div style="font-family:'National Park',sans-serif;font-size:13px;font-weight:700;color:var(--text);margin-bottom:2px;">${trim.label}</div>
               <div style="font-size:11px;color:var(--text-dim);margin-bottom:4px;">${trim.motor}</div>
               <span class="vehicle-btn-pack">${trim.capacity} kWh, ${rangeLabel}</span>
             </button>`;
