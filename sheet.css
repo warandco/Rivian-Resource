@@ -5,7 +5,7 @@
 
   /* Header facts: plain text, not pills */
   .page-header .stat-pill { background: none; border: 0; padding: 0; margin: 0 18px 0 0; border-radius: 0; color: #C9D4CC; font-size: 15px; box-shadow: none; }
-  .page-header .stat-pill strong { color: var(--letter, #F1E6CF); font-weight: 700; }
+  .page-header .stat-pill strong { color: var(--letter, #F1EEE6); font-weight: 700; }
 
   /* Section jump links and filters: text toggles */
   .jump-nav a { background: none !important; border: 0 !important; border-radius: 0 !important; padding: 4px 0 !important; margin-right: 18px; color: var(--text) !important; font-weight: 600; text-decoration: underline; text-decoration-color: var(--rule, #D9DCD6); text-decoration-thickness: 2px; text-underline-offset: 5px; box-shadow: none !important; }
@@ -24,9 +24,9 @@
   .section-header { background: transparent !important; padding: 14px 2px 12px !important; border: 0 !important; }
   .section-header:active { background: transparent !important; }
   .section-icon { display: none !important; }
-  .section-title { font-family: 'National Park', sans-serif !important; font-size: 24px !important; font-weight: 800 !important; color: var(--forest, #1E3B2F) !important; letter-spacing: 0 !important; }
+  .section-title { font-family: 'Overpass', sans-serif !important; font-size: 24px !important; font-weight: 800 !important; color: var(--forest, #1E3B2F) !important; letter-spacing: 0 !important; }
   .section-sub { font-size: 14px !important; color: var(--text-muted) !important; }
-  .section-progress { background: none !important; border: 0 !important; padding: 0 !important; font: 700 15px 'National Park', sans-serif !important; color: var(--text) !important; }
+  .section-progress { background: none !important; border: 0 !important; padding: 0 !important; font: 700 15px 'Overpass', sans-serif !important; color: var(--text) !important; }
 
   .items-wrap { background: #fff; border-top: 1px solid var(--rule, #D9DCD6); }
   .checklist-item { border-bottom: 1px solid var(--rule, #D9DCD6) !important; padding: 16px 16px !important; border-radius: 0 !important; }
@@ -51,7 +51,7 @@
   /* Sidebar and boxes: flat, ruled */
   .sidebar-card, .prep, .first-buys, .owner-note { background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; border-top: 3px solid var(--forest, #1E3B2F) !important; }
   .prep { background: #fff !important; border: 1px solid var(--rule, #D9DCD6) !important; border-top: 3px solid var(--forest, #1E3B2F) !important; }
-  .sidebar-label { text-transform: none !important; letter-spacing: 0 !important; font: 800 18px 'National Park', sans-serif !important; color: var(--forest, #1E3B2F) !important; }
+  .sidebar-label { text-transform: none !important; letter-spacing: 0 !important; font: 800 18px 'Overpass', sans-serif !important; color: var(--forest, #1E3B2F) !important; }
   .resource-link { background: none !important; border: 0 !important; padding: 0 !important; border-radius: 0 !important; color: var(--forest, #1E3B2F) !important; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   .first-buys .fb-item { background: #fff; }
   .fb-btn { border-radius: 4px !important; font-size: 13px !important; padding: 7px 12px !important; background: var(--forest, #1E3B2F) !important; }

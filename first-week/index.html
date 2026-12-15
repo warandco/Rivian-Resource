@@ -14,23 +14,23 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebPage","name":"Rivian First Week Checklist","url":"https://www.rivianresource.com/first-week/","description":"A first-week setup checklist for new Rivian R2, R1S, and R1T owners.","dateModified":"2026-12-01","publisher":{"@type":"Organization","name":"Rivian Resource","url":"https://www.rivianresource.com/"}}
   </script>
-  <link rel="icon" type="image/svg+xml" href="/images/logo.svg?v=3">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=3">
-  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=3">
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg?v=4">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=4">
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"aabd2c264abb41589ccfd2223c79ae42"}'></script>
-  <link rel="preload" href="/fonts/national-park-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/shared.css?v=5">
+  <link rel="preload" href="/fonts/overpass-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/shared.css?v=6">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
       --green: #2E6B4F;
       --green-dark: #1E3B2F;
       --green-light: #C9D4CC;
-      --green-pale: #E7EEE8;
+      --green-pale: #EEF0EC;
       --gold: #C98B2B;
       --red-bg: #fef2f2;
       --red-text: #991b1b;
-      --bg: #F4F5F2;
+      --bg: #F3F3F0;
       --card: #ffffff;
       --border: #D9DCD6;
       --border-hover: #B9BEB6;
@@ -68,20 +68,20 @@
     }
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--green), #34d399);
+      background: #C98B2B;
       border-radius: 999px;
       width: 0%;
       transition: width .35s cubic-bezier(.4,0,.2,1);
     }
     .progress-label {
-      font-family: 'National Park', sans-serif;
+      font-family: 'Overpass', sans-serif;
       font-size: 12px;
       font-weight: 700;
       color: var(--text-dim);
       white-space: nowrap;
     }
     .progress-pct {
-      font-family: 'National Park', sans-serif;
+      font-family: 'Overpass', sans-serif;
       font-size: 14px;
       font-weight: 800;
       color: var(--green);
@@ -107,7 +107,7 @@
       opacity: .85;
     }
     .page-title {
-      font-family: 'National Park', sans-serif;
+      font-family: 'Overpass', sans-serif;
       font-size: clamp(22px, 5vw, 32px);
       font-weight: 800;
       color: #fff;
@@ -166,7 +166,7 @@
     .print-ref-top { display: none; }
     @media print {
       .print-ref-top { display: flex !important; justify-content: space-between; align-items: center; gap: 16px; margin: 12px 16px 12px; padding: 8px 12px; border: 1px solid #999; border-radius: 6px; font-size: 11px; color: #222; line-height: 1.5; break-inside: avoid; }
-      .print-ref-code { font-family: 'National Park', sans-serif; font-size: 13px; font-weight: 800; letter-spacing: .04em; white-space: nowrap; }
+      .print-ref-code { font-family: 'Overpass', sans-serif; font-size: 13px; font-weight: 800; letter-spacing: .04em; white-space: nowrap; }
       .print-ref-url { font-size: 10px; color: #555; white-space: nowrap; }
     }
     /* ── RESET IN PROGRESS BAR + UNDO TOAST ── */
@@ -174,9 +174,9 @@
     .progress-reset[hidden] { display: none; }
     .progress-reset:hover { color: var(--red-text); }
     .progress-reset svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .undo-toast { position: fixed; left: 50%; bottom: 20px; transform: translate(-50%, 140%); opacity: 0; z-index: 300; display: flex; align-items: center; gap: 16px; background: #111827; color: #fff; font-size: 13px; padding: 11px 12px 11px 18px; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.25); transition: transform .25s ease, opacity .25s ease; pointer-events: none; max-width: calc(100% - 32px); }
+    .undo-toast { position: fixed; left: 50%; bottom: 20px; transform: translate(-50%, 140%); opacity: 0; z-index: 300; display: flex; align-items: center; gap: 16px; background: #20231F; color: #fff; font-size: 13px; padding: 11px 12px 11px 18px; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.25); transition: transform .25s ease, opacity .25s ease; pointer-events: none; max-width: calc(100% - 32px); }
     .undo-toast.visible { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
-    .undo-toast button { background: none; border: 1px solid rgba(255,255,255,.35); color: var(--green-light); font-family: 'National Park', sans-serif; font-weight: 800; font-size: 13px; padding: 6px 14px; border-radius: 7px; cursor: pointer; }
+    .undo-toast button { background: none; border: 1px solid rgba(255,255,255,.35); color: var(--green-light); font-family: 'Overpass', sans-serif; font-weight: 800; font-size: 13px; padding: 6px 14px; border-radius: 7px; cursor: pointer; }
     @media print { .progress-reset, .undo-toast { display: none !important; } }
     .checklist-actions { display: flex; flex-direction: column; }
     @media print { .checklist-actions { display: none !important; } }
@@ -205,7 +205,7 @@
       margin-right: 2px;
     }
     .model-btn {
-      font-family: 'National Park', sans-serif;
+      font-family: 'Overpass', sans-serif;
       font-size: 13px;
       font-weight: 700;
       padding: 6px 15px;
@@ -255,13 +255,13 @@
       justify-content: space-between;
       padding: 13px 16px;
       cursor: pointer;
-      background: #fafbfc;
+      background: #FBFBF9;
       border-bottom: 1px solid var(--border);
       user-select: none;
       -webkit-tap-highlight-color: transparent;
       gap: 10px;
     }
-    .section-header:active { background: #f0f2f4; }
+    .section-header:active { background: #EEF0EC; }
     .section-header-left { display: flex; align-items: center; gap: 10px; }
     .section-icon {
       width: 32px; height: 32px;
@@ -271,7 +271,7 @@
     }
     .section-icon svg { width: 15px; height: 15px; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .section-title {
-      font-family: 'National Park', sans-serif;
+      font-family: 'Overpass', sans-serif;
       font-size: 14px;
       font-weight: 700;
       color: var(--text);
@@ -279,7 +279,7 @@
     .section-sub { font-size: 11px; color: var(--text-dim); margin-top: 1px; }
     .section-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .section-progress {
-      font-family: 'National Park', sans-serif;
+      font-family: 'Overpass', sans-serif;
       font-size: 13px;
       font-weight: 700;
       color: var(--green);
@@ -307,7 +307,7 @@
       -webkit-tap-highlight-color: transparent;
     }
     .checklist-item:last-child { border-bottom: none; }
-    .checklist-item:hover { background: #fafbfc; }
+    .checklist-item:hover { background: #FBFBF9; }
     .checklist-item:active { background: var(--bg); }
     .checklist-item.checked { background: var(--green-pale); }
     .check-box {
@@ -411,7 +411,7 @@
     }
     .done-banner.visible { display: block; }
     .done-banner-title {
-      font-family: 'National Park', sans-serif;
+      font-family: 'Overpass', sans-serif;
       font-size: 17px;
       font-weight: 800;
       margin-bottom: 4px;
@@ -437,8 +437,8 @@
     /* Referral line shown in main column only on mobile, where the sidebar stacks below the checklist */
     /* ── FIRST BUYS ── */
     .first-buys { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
-    .fb-head { padding: 14px 16px; background: #fafbfc; border-bottom: 1px solid var(--border); }
-    .fb-title { font-family: 'National Park', sans-serif; font-size: 14px; font-weight: 700; color: var(--text); }
+    .fb-head { padding: 14px 16px; background: #FBFBF9; border-bottom: 1px solid var(--border); }
+    .fb-title { font-family: 'Overpass', sans-serif; font-size: 14px; font-weight: 700; color: var(--text); }
     .fb-sub { font-size: 11.5px; color: var(--text-dim); margin-top: 2px; }
     .fb-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
     .fb-body { flex: 1; min-width: 0; }
@@ -583,7 +583,7 @@
       font-size: 10px; font-weight: 700;
       display: flex; align-items: center; justify-content: center;
       flex-shrink: 0;
-      font-family: 'National Park', sans-serif;
+      font-family: 'Overpass', sans-serif;
     }
     .tip-text { font-size: 11.5px; color: var(--text-muted); line-height: 1.6; }
     .tip-text strong { color: var(--text); display: block; margin-bottom: 1px; font-size: 11.5px; }
@@ -611,7 +611,7 @@
       color: #fff;
     }
     .referral-label { font-size: 10px; color: #ffffff; text-transform: uppercase; letter-spacing: .07em; font-weight: 600; margin-bottom: 3px; }
-    .referral-code { font-family: 'National Park', sans-serif; font-size: 20px; font-weight: 800; color: var(--green-light); letter-spacing: .04em; margin-bottom: 6px; }
+    .referral-code { font-family: 'Overpass', sans-serif; font-size: 20px; font-weight: 800; color: var(--green-light); letter-spacing: .04em; margin-bottom: 6px; }
     .referral-perks { font-size: 11.5px; color: rgba(255,255,255,.7); line-height: 1.55; margin-bottom: 12px; }
     .referral-perks strong { color: #fff; }
     .referral-btn {
@@ -651,7 +651,7 @@
 
     /* ── BEFORE DELIVERY DAY (collapsible) ── */
     .prep { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 12px; }
-    .prep summary { list-style: none; cursor: pointer; padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-family: 'National Park', sans-serif; font-size: 14px; font-weight: 700; color: var(--text); -webkit-tap-highlight-color: transparent; }
+    .prep summary { list-style: none; cursor: pointer; padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-family: 'Overpass', sans-serif; font-size: 14px; font-weight: 700; color: var(--text); -webkit-tap-highlight-color: transparent; }
     .prep summary::-webkit-details-marker { display: none; }
     .prep summary .prep-sub { display: block; font-family: 'Schibsted Grotesk', sans-serif; font-size: 11px; font-weight: 400; color: var(--text-dim); margin-top: 1px; }
     .prep[open] summary .chevron { transform: none; }
@@ -676,7 +676,7 @@
     .flag-note-print { display: none; }
     .issues-box { display: none; margin: 14px 0 12px; padding: 14px 16px; background: var(--red-bg); border: 1px solid #fecaca; border-radius: var(--radius); }
     .issues-box.visible { display: block; }
-    .issues-box h3 { font-family: 'National Park', sans-serif; font-size: 14px; font-weight: 700; color: var(--red-text); margin-bottom: 4px; }
+    .issues-box h3 { font-family: 'Overpass', sans-serif; font-size: 14px; font-weight: 700; color: var(--red-text); margin-bottom: 4px; }
     .issues-box p { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
     .issues-box ol { margin: 8px 0 10px 18px; font-size: 13px; color: var(--text); line-height: 1.5; }
     .issues-box ol li { padding: 2px 0; }
@@ -695,7 +695,7 @@
     .check-pick a:hover { text-decoration: underline; }
     .checklist-item.checked .check-pick { opacity: .6; }
   </style>
-  <link rel="stylesheet" href="/sheet.css?v=2">
+  <link rel="stylesheet" href="/sheet.css?v=3">
 </head>
 <body>
 <div id="site-nav"></div>
@@ -828,8 +828,8 @@
     <div class="checklist-section" id="sec-charging">
       <div class="section-header" onclick="toggleSection('charging')">
         <div class="section-header-left">
-          <div class="section-icon" style="background:#eef4ff">
-            <svg viewBox="0 0 24 24" stroke="#2563eb"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          <div class="section-icon" style="background:#EEF0EC">
+            <svg viewBox="0 0 24 24" stroke="#1E3B2F"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
           </div>
           <div>
             <div class="section-title">Days 1–2: Charging</div>
@@ -935,8 +935,8 @@
     <div class="checklist-section" id="sec-software">
       <div class="section-header" onclick="toggleSection('software')">
         <div class="section-header-left">
-          <div class="section-icon" style="background:#f3eefe">
-            <svg viewBox="0 0 24 24" stroke="#7c3aed"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <div class="section-icon" style="background:#EEF0EC">
+            <svg viewBox="0 0 24 24" stroke="#1E3B2F"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
           </div>
           <div>
             <div class="section-title">Days 3–5: Software & trials</div>

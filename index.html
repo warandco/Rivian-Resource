@@ -11,18 +11,18 @@
   <meta property="og:image" content="https://www.rivianresource.com/images/r1s-bigbear-wide-1100.jpg" />
   <meta property="og:url" content="https://www.rivianresource.com/" />
   <meta property="og:type" content="website" />
-  <link rel="icon" type="image/svg+xml" href="/images/logo.svg?v=3">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=3">
-  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=3">
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg?v=4">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=4">
   <link rel="preload" href="/images/r1s-bigbear-wide.jpg" as="image" media="(min-width: 761px)">
   <link rel="preload" href="/images/r1s-bigbear-wide-1100.jpg" as="image" media="(max-width: 760px)">
-  <link rel="preload" href="/fonts/national-park-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/shared.css?v=5">
+  <link rel="preload" href="/fonts/overpass-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/shared.css?v=6">
 
   <style>
-    @font-face { font-family: 'National Park'; src: url(/fonts/national-park-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; }
-    @font-face { font-family: 'National Park'; src: url(/fonts/national-park-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
-    @font-face { font-family: 'National Park'; src: url(/fonts/national-park-latin-800-normal.woff2) format('woff2'); font-weight: 800; font-display: swap; }
+    @font-face { font-family: 'Overpass'; src: url(/fonts/overpass-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'Overpass'; src: url(/fonts/overpass-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+    @font-face { font-family: 'Overpass'; src: url(/fonts/overpass-latin-800-normal.woff2) format('woff2'); font-weight: 800; font-display: swap; }
     @font-face { font-family: 'Schibsted Grotesk'; src: url(/fonts/schibsted-grotesk-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; }
     @font-face { font-family: 'Schibsted Grotesk'; src: url(/fonts/schibsted-grotesk-latin-600-normal.woff2) format('woff2'); font-weight: 600; font-display: swap; }
     @font-face { font-family: 'Schibsted Grotesk'; src: url(/fonts/schibsted-grotesk-latin-800-normal.woff2) format('woff2'); font-weight: 800; font-display: swap; }
@@ -31,10 +31,10 @@
     :root {
       --forest: #1E3B2F;
       --forest-2: #2A4B3D;
-      --sign: #463A30;
-      --sign-edge: #322920;
-      --letter: #F1E6CF;
-      --stone: #F4F5F2;
+      --sign: #3B3D39;
+      --sign-edge: #2A2C29;
+      --letter: #F1EEE6;
+      --stone: #F3F3F0;
       --ink: #20231F;
       --ink-2: #4A5049;
       --rule: #D9DCD6;
@@ -48,7 +48,7 @@
     :focus-visible { outline: 3px solid var(--trail); outline-offset: 2px; }
     .wrap { width: 90%; max-width: 1160px; margin: 0 auto; }
     .top-nav .container.nav-inner { max-width: 1160px; padding: 14px 0; }
-    .np { font-family: 'National Park', 'Schibsted Grotesk', sans-serif; }
+    .np { font-family: 'Overpass', 'Schibsted Grotesk', sans-serif; }
 
     /* ── Hero: the trailhead sign and the route ── */
     .trailhead { background: var(--forest); color: var(--letter); }
@@ -61,7 +61,7 @@
       background: var(--sign); color: var(--letter); border-radius: 6px; padding: 30px 34px 28px; max-width: 780px;
       box-shadow: inset 0 0 0 3px var(--sign-edge), inset 0 0 0 7px var(--sign), inset 0 0 0 9px rgba(241,230,207,.35);
     }
-    .sign h1 { font: 800 clamp(34px, 4vw, 52px)/1.04 'National Park', sans-serif; margin-bottom: 14px; text-wrap: balance; }
+    .sign h1 { font: 800 clamp(34px, 4vw, 52px)/1.04 'Overpass', sans-serif; margin-bottom: 14px; text-wrap: balance; }
     .sign p { max-width: 50ch; color: #E8D9BB; }
     .route { padding: 48px 0 60px; }
     .route ol { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0 18px; position: relative; }
@@ -69,10 +69,10 @@
     .route li { position: relative; padding-top: 46px; }
     .route li::before {
       content: attr(data-n); position: absolute; top: 0; left: 0; width: 33px; height: 33px; border-radius: 50%;
-      background: var(--letter); color: var(--forest); font: 800 16px/33px 'National Park', sans-serif; text-align: center;
+      background: var(--letter); color: var(--forest); font: 800 16px/33px 'Overpass', sans-serif; text-align: center;
     }
     .route li.popular::before { background: var(--trail); color: #fff; }
-    .route .stop { font: 700 22px/1.15 'National Park', sans-serif; color: var(--letter); text-decoration: none; display: inline-block; margin-bottom: 6px; }
+    .route .stop { font: 700 22px/1.15 'Overpass', sans-serif; color: var(--letter); text-decoration: none; display: inline-block; margin-bottom: 6px; }
     .route .stop:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
     .route p { font-size: 15px; line-height: 1.5; color: #C9D4CC; max-width: 24ch; }
     .route .also { margin-top: 8px; font-size: 14px; }
@@ -82,7 +82,7 @@
     /* ── Below the route ── */
     section.band { padding: 56px 0; border-bottom: 1px solid var(--rule); }
     section.band:last-of-type { border-bottom: 0; }
-    .band h2 { font: 800 clamp(26px, 3vw, 34px)/1.1 'National Park', sans-serif; color: var(--forest); margin-bottom: 10px; }
+    .band h2 { font: 800 clamp(26px, 3vw, 34px)/1.1 'Overpass', sans-serif; color: var(--forest); margin-bottom: 10px; }
     .band .lede { color: var(--ink-2); max-width: 60ch; margin-bottom: 22px; }
 
     .split { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; }
@@ -101,14 +101,14 @@
     .news-fallback a { color: var(--forest); font-weight: 600; }
     @media (max-width: 760px) { .news-item:nth-child(n+6) { display: none; } }
     .ticker { margin-top: 36px; }
-    .ticker h3 { font: 700 17px 'National Park', sans-serif; color: var(--forest); margin-bottom: 4px; }
+    .ticker h3 { font: 700 17px 'Overpass', sans-serif; color: var(--forest); margin-bottom: 4px; }
 
     /* referral: a small trail sign of its own */
     .ref-sign { background: var(--sign); color: var(--letter); border-radius: 6px; padding: 24px 24px 22px;
       box-shadow: inset 0 0 0 3px var(--sign-edge), inset 0 0 0 7px var(--sign), inset 0 0 0 9px rgba(241,230,207,.3); }
     .ref-sign h2 { color: var(--letter); font-size: 26px; }
     .ref-sign p { color: #E8D9BB; font-size: 16px; }
-    .ref-code { display: block; font: 800 30px/1.1 'National Park', sans-serif; letter-spacing: .03em; margin: 14px 0 16px; color: #fff; }
+    .ref-code { display: block; font: 800 30px/1.1 'Overpass', sans-serif; letter-spacing: .03em; margin: 14px 0 16px; color: #fff; }
     .ref-actions { display: flex; gap: 10px; flex-wrap: wrap; }
     .btn { display: inline-flex; align-items: center; justify-content: center; font: 600 15px 'Schibsted Grotesk', sans-serif; padding: 12px 18px; border-radius: 4px; text-decoration: none; cursor: pointer; border: 2px solid transparent; }
     .btn-letter { background: var(--letter); color: var(--sign); }
@@ -145,7 +145,7 @@
     .links-list a:hover { text-decoration: underline; text-underline-offset: 3px; }
     .links-list span { display: block; font-size: 15px; color: var(--ink-2); }
     .sites { columns: 2; column-gap: 32px; }
-    .sites h3 { font: 700 18px 'National Park', sans-serif; color: var(--forest); margin: 0 0 6px; break-after: avoid; }
+    .sites h3 { font: 700 18px 'Overpass', sans-serif; color: var(--forest); margin: 0 0 6px; break-after: avoid; }
     .sites ul { list-style: none; margin-bottom: 18px; break-inside: avoid; }
     .sites li { padding: 4px 0; font-size: 15.5px; }
     .sites li a { font-weight: 600; }

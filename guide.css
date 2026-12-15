@@ -4,10 +4,10 @@
   --green: #2E6B4F;
   --green-dark: #1E3B2F;
   --green-light: #C9D4CC;
-  --green-pale: #E7EEE8;
+  --green-pale: #EEF0EC;
   --gold: #C98B2B;
   --gold-pale: #fdf6ec;
-  --bg: #F4F5F2;
+  --bg: #F3F3F0;
   --card: #ffffff;
   --border: #D9DCD6;
   --text: #20231F;
@@ -23,7 +23,7 @@ a { color: var(--green-dark); }
 .g-header { background: var(--green-dark); padding: 32px 20px 28px; }
 .g-header-inner { max-width: 780px; margin: 0 auto; }
 .g-eyebrow { font-size: 14px; font-weight: 600; color: var(--green-light); margin-bottom: 8px; }
-.g-title { font-family: 'National Park', sans-serif; font-size: clamp(24px, 5vw, 34px); font-weight: 800; color: #fff; line-height: 1.15; margin-bottom: 10px; }
+.g-title { font-family: 'Overpass', sans-serif; font-size: clamp(24px, 5vw, 34px); font-weight: 800; color: #fff; line-height: 1.15; margin-bottom: 10px; }
 .g-sub { font-size: 15px; color: rgba(255,255,255,.72); max-width: 620px; }
 .g-meta { margin-top: 14px; font-size: 12px; color: rgba(255,255,255,.55); }
 .g-meta a { color: rgba(255,255,255,.8); }
@@ -34,16 +34,16 @@ a { color: var(--green-dark); }
 .g-toc-label { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 6px; }
 .g-toc ol { padding-left: 20px; display: grid; gap: 3px; }
 .g-section { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 22px 20px; margin-bottom: 16px; scroll-margin-top: 70px; }
-.g-section h2 { font-family: 'National Park', sans-serif; font-size: 21px; font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
-.g-section h3 { font-family: 'National Park', sans-serif; font-size: 16px; font-weight: 700; margin: 16px 0 6px; }
+.g-section h2 { font-family: 'Overpass', sans-serif; font-size: 21px; font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
+.g-section h3 { font-family: 'Overpass', sans-serif; font-size: 16px; font-weight: 700; margin: 16px 0 6px; }
 .g-section p { font-size: 15px; color: var(--text-muted); margin-bottom: 10px; }
 .g-section ul, .g-section ol { padding-left: 20px; margin-bottom: 10px; }
 .g-section li { font-size: 15px; color: var(--text-muted); margin-bottom: 5px; }
 .g-section strong { color: var(--text); }
-.g-step-num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--green); color: #fff; font-family: 'National Park', sans-serif; font-size: 14px; font-weight: 800; margin-right: 8px; vertical-align: 2px; }
+.g-step-num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--green); color: #fff; font-family: 'Overpass', sans-serif; font-size: 14px; font-weight: 800; margin-right: 8px; vertical-align: 2px; }
 
 /* Quick answer */
-.g-answer { background: var(--green-pale); border: 1px solid #bfe5d4; border-radius: var(--radius); padding: 16px 18px; margin-bottom: 16px; }
+.g-answer { background: var(--green-pale); border: 1px solid #D9DCD6; border-radius: var(--radius); padding: 16px 18px; margin-bottom: 16px; }
 .g-answer-label { font-size: 11px; font-weight: 800;  color: var(--green-dark); margin-bottom: 4px; }
 .g-answer p { font-size: 15px; color: var(--text); margin: 0; }
 
@@ -64,9 +64,9 @@ a { color: var(--green-dark); }
 .g-code { border: 1.5px solid var(--green); border-radius: var(--radius); padding: 16px 18px; margin: 12px 0 4px; background: #fff; }
 .g-code-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .g-code-label { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-dim); }
-.g-code-value { font-family: 'National Park', sans-serif; font-size: 22px; font-weight: 800; letter-spacing: .04em; color: var(--text); }
+.g-code-value { font-family: 'Overpass', sans-serif; font-size: 22px; font-weight: 800; letter-spacing: .04em; color: var(--text); }
 .g-code-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-.g-btn { display: inline-flex; align-items: center; gap: 6px; font-family: 'National Park', sans-serif; font-weight: 700; font-size: 14px; border-radius: 8px; padding: 9px 14px; text-decoration: none; cursor: pointer; border: 1.5px solid var(--green); }
+.g-btn { display: inline-flex; align-items: center; gap: 6px; font-family: 'Overpass', sans-serif; font-weight: 700; font-size: 14px; border-radius: 8px; padding: 9px 14px; text-decoration: none; cursor: pointer; border: 1.5px solid var(--green); }
 .g-btn-primary { background: var(--green); color: #fff; }
 .g-btn-primary:hover { background: var(--green-dark); border-color: var(--green-dark); }
 .g-btn-ghost { background: #fff; color: var(--green-dark); }
@@ -83,7 +83,7 @@ a { color: var(--green-dark); }
 .g-next { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 8px; }
 .g-next a { display: block; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; text-decoration: none; color: var(--text); transition: border-color .15s, transform .15s; }
 .g-next a:hover { border-color: var(--green); transform: translateY(-2px); }
-.g-next-title { font-family: 'National Park', sans-serif; font-weight: 800; font-size: 15px; margin-bottom: 3px; }
+.g-next-title { font-family: 'Overpass', sans-serif; font-weight: 800; font-size: 15px; margin-bottom: 3px; }
 .g-next-desc { font-size: 13px; color: var(--text-dim); }
 
 /* FAQ */
@@ -104,7 +104,7 @@ a { color: var(--green-dark); }
 .g-check .g-check-text strong { display: block; color: var(--text); }
 .g-check li.done .g-check-text strong { text-decoration: line-through; color: var(--text-dim); }
 .g-toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
-.g-progress { font-family: 'National Park', sans-serif; font-weight: 800; color: var(--green-dark); font-size: 14px; margin-right: auto; }
+.g-progress { font-family: 'Overpass', sans-serif; font-weight: 800; color: var(--green-dark); font-size: 14px; margin-right: auto; }
 
 /* Live offers box */
 .g-offers { background: var(--gold-pale); border: 1px solid #f0dcbc; border-radius: var(--radius); padding: 14px 16px; margin: 12px 0; }
@@ -123,10 +123,10 @@ a { color: var(--green-dark); }
 .g-reviews ul { list-style: none; padding: 0 !important; margin: 4px 0 6px !important; }
 .g-reviews li { padding: 12px 0; border-bottom: 1px solid var(--border); margin: 0 !important; }
 .g-reviews li:last-child { border-bottom: none; }
-.g-rev-outlet { font-family: 'National Park', sans-serif; font-weight: 800; font-size: 15px; color: var(--text); margin-right: 8px; }
+.g-rev-outlet { font-family: 'Overpass', sans-serif; font-weight: 800; font-size: 15px; color: var(--text); margin-right: 8px; }
 .g-rev-tag { font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; border-radius: 20px; padding: 2px 8px; vertical-align: 2px; }
 .g-rev-tag.pos { background: var(--green-pale); color: var(--green-dark); }
-.g-rev-tag.mix { background: #eef2f7; color: #475569; }
+.g-rev-tag.mix { background: #EEF0EC; color: #4A5049; }
 .g-rev-tag.neg { background: var(--gold-pale); color: var(--gold); }
 .g-reviews li p { margin: 5px 0 0 !important; font-size: 14.5px !important; }
 
@@ -171,9 +171,9 @@ footer { max-width: 780px; margin: 0 auto; padding: 20px 16px 40px; font-size: 1
   .g-section h3 { font-size: 19px; color: var(--forest, #1E3B2F); }
   .g-section p, .g-section li { font-size: 16.5px; line-height: 1.65; }
   .g-toc { background: transparent; border: 0; border-left: 0; border-radius: 0; padding: 0; margin-bottom: 30px; }
-  .g-toc-label { font: 800 17px 'National Park', sans-serif !important; color: var(--forest, #1E3B2F) !important; }
+  .g-toc-label { font: 800 17px 'Overpass', sans-serif !important; color: var(--forest, #1E3B2F) !important; }
   .g-answer { background: #fff; border: 1px solid var(--border); border-radius: 4px; padding: 18px 20px; }
-  .g-answer-label { font: 800 17px 'National Park', sans-serif !important; color: var(--forest, #1E3B2F) !important; }
+  .g-answer-label { font: 800 17px 'Overpass', sans-serif !important; color: var(--forest, #1E3B2F) !important; }
   .g-answer p { font-size: 16.5px; }
   .g-note, .g-tip { border-radius: 4px; }
   .g-table th { text-transform: none; letter-spacing: 0; font-size: 13.5px; color: var(--text); }
@@ -181,7 +181,7 @@ footer { max-width: 780px; margin: 0 auto; padding: 20px 16px 40px; font-size: 1
   .g-next a:hover { border-color: var(--forest, #1E3B2F); }
   .g-btn { border-radius: 4px; }
   .g-code, .g-cta-bar { border-radius: 4px; }
-  .g-step-num { background: var(--forest, #1E3B2F); color: var(--letter, #F1E6CF); }
+  .g-step-num { background: var(--forest, #1E3B2F); color: var(--letter, #F1EEE6); }
   /* demo-drive tick boxes: square, pen-on-paper */
   .g-check li { padding: 14px 2px; }
   .g-check input { appearance: none; -webkit-appearance: none; width: 22px; height: 22px; border: 2px solid var(--text); border-radius: 2px; background: #fff; margin-top: 1px; display: grid; place-content: center; }
@@ -198,7 +198,7 @@ footer { max-width: 780px; margin: 0 auto; padding: 20px 16px 40px; font-size: 1
   .g-table.g-stack thead { display: none; }
   .g-table.g-stack tr { padding: 12px 0; border-bottom: 1px solid var(--border); }
   .g-table.g-stack td { border: 0; padding: 3px 0; }
-  .g-table.g-stack td:first-child { font-family: 'National Park', sans-serif; font-size: 16px; padding-bottom: 6px; }
+  .g-table.g-stack td:first-child { font-family: 'Overpass', sans-serif; font-size: 16px; padding-bottom: 6px; }
   .g-table.g-stack td[data-label] { text-align: right; overflow: hidden; }
   .g-table.g-stack td[data-label]::before { content: attr(data-label); float: left; text-align: left; color: var(--text-dim); font-weight: 600; max-width: 55%; margin-right: 16px; }
   .g-table:not(.g-stack) { min-width: 0 !important; font-size: 13.5px; }

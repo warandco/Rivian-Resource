@@ -1,8 +1,8 @@
 /* ─── RIVIAN RESOURCE — SHARED STYLES ─── */
 
-@font-face { font-family: 'National Park'; src: url(/fonts/national-park-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'National Park'; src: url(/fonts/national-park-latin-700-normal.woff2) format('woff2'); font-weight: 600 700; font-display: swap; }
-@font-face { font-family: 'National Park'; src: url(/fonts/national-park-latin-800-normal.woff2) format('woff2'); font-weight: 800 900; font-display: swap; }
+@font-face { font-family: 'Overpass'; src: url(/fonts/overpass-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Overpass'; src: url(/fonts/overpass-latin-700-normal.woff2) format('woff2'); font-weight: 600 700; font-display: swap; }
+@font-face { font-family: 'Overpass'; src: url(/fonts/overpass-latin-800-normal.woff2) format('woff2'); font-weight: 800 900; font-display: swap; }
 @font-face { font-family: 'Schibsted Grotesk'; src: url(/fonts/schibsted-grotesk-latin-400-normal.woff2) format('woff2'); font-weight: 400 500; font-display: swap; }
 @font-face { font-family: 'Schibsted Grotesk'; src: url(/fonts/schibsted-grotesk-latin-600-normal.woff2) format('woff2'); font-weight: 600 700; font-display: swap; }
 @font-face { font-family: 'Schibsted Grotesk'; src: url(/fonts/schibsted-grotesk-latin-800-normal.woff2) format('woff2'); font-weight: 800 900; font-display: swap; }
@@ -11,19 +11,19 @@
   /* Trailhead theme */
   --forest: #1E3B2F;
   --forest-2: #2A4B3D;
-  --sign: #463A30;
-  --sign-edge: #322920;
-  --letter: #F1E6CF;
-  --stone: #F4F5F2;
+  --sign: #3B3D39;
+  --sign-edge: #2A2C29;
+  --letter: #F1EEE6;
+  --stone: #F3F3F0;
   --trail: #C98B2B;
   --rule: #D9DCD6;
 
   --green: #2E6B4F;
   --green-dark: #1E3B2F;
   --green-light: #C9D4CC;
-  --green-pale: #E7EEE8;
+  --green-pale: #EEF0EC;
   --gold: #C98B2B;
-  --bg: #F4F5F2;
+  --bg: #F3F3F0;
   --bg-card: #ffffff;
   --bg-secondary: #EEF0EC;
   --border: #D9DCD6;
@@ -77,7 +77,7 @@ body {
   gap: 10px;
   text-decoration: none;
   color: var(--text);
-  font-family: 'National Park', sans-serif;
+  font-family: 'Overpass', sans-serif;
   font-weight: 700;
   font-size: 17px;
 }
@@ -113,7 +113,7 @@ body {
 }
 
 .strip-label  { color: rgba(255,255,255,.6); white-space: nowrap; font-size: 12px; }
-.strip-code   { font-family: 'National Park', sans-serif; font-weight: 700; color: var(--green-light); white-space: nowrap; letter-spacing: .04em; }
+.strip-code   { font-family: 'Overpass', sans-serif; font-weight: 700; color: var(--green-light); white-space: nowrap; letter-spacing: .04em; }
 .strip-divider { width: 1px; height: 14px; background: rgba(255,255,255,.2); flex-shrink: 0; }
 .strip-perks  { color: rgba(255,255,255,.75); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0; font-size: 12px; }
 .strip-perks strong { color: #fff; }
@@ -166,7 +166,7 @@ body {
 }
 
 .page-title {
-  font-family: 'National Park', sans-serif;
+  font-family: 'Overpass', sans-serif;
   font-size: clamp(26px, 4vw, 42px);
   font-weight: 800;
   color: var(--text);
@@ -187,7 +187,7 @@ body {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-family: 'National Park', sans-serif;
+  font-family: 'Overpass', sans-serif;
   font-size: 15px;
   font-weight: 700;
   color: var(--text);
@@ -239,7 +239,7 @@ body {
   transition: background 0.2s ease, transform 0.2s ease;
 }
 
-.cta-btn:hover { background: #18b882; transform: translateY(-1px); }
+.cta-btn:hover { background: #2A4B3D; transform: translateY(-1px); }
 .cta-btn.full { width: 100%; }
 
 /* ─── TAG ─── */
@@ -318,7 +318,7 @@ footer img { width: 80px; opacity: 0.3; display: block; margin: 0 auto 12px; }
 .sidebar-referral p { color: #ffffff; }
 
 .sidebar-referral-code {
-  font-family: 'National Park', sans-serif;
+  font-family: 'Overpass', sans-serif;
   font-size: 22px;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -327,7 +327,7 @@ footer img { width: 80px; opacity: 0.3; display: block; margin: 0 auto 12px; }
 
 .sidebar-referral-perks {
   font-size: 13px;
-  color: #9FE1CB;
+  color: #C9D4CC;
   margin-bottom: 16px;
   line-height: 1.6;
 }
@@ -341,7 +341,7 @@ footer img { width: 80px; opacity: 0.3; display: block; margin: 0 auto 12px; }
   gap: 6px;
   width: 100%;
   background: var(--green-light);
-  color: #0a2e22;
+  color: #1E3B2F;
   border: none;
   padding: 10px 0;
   border-radius: var(--radius-sm);
@@ -353,7 +353,7 @@ footer img { width: 80px; opacity: 0.3; display: block; margin: 0 auto 12px; }
   text-decoration: none;
 }
 
-.sidebar-referral-btn:hover { background: #7de0bb; }
+.sidebar-referral-btn:hover { background: #F1EEE6; }
 
 /* ─── RESOURCE ROWS ─── */
 .resource-row {
