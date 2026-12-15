@@ -72,6 +72,25 @@
     .stops .pop { font: 700 13px 'Schibsted Grotesk', sans-serif; color: #9A6A1E; margin-left: 8px; }
     .stops .also { margin-top: 14px; font-size: 15px; color: var(--ink-2); }
     .stops .also a { color: var(--forest); font-weight: 600; text-underline-offset: 3px; margin-left: 10px; }
+    /* Desktop: the five stops as a road */
+    @media (min-width: 761px) {
+      .start { grid-template-columns: 1fr; gap: 26px; padding: 40px 0 46px; }
+      .start > div:first-child { padding-top: 0; display: flex; align-items: center; justify-content: space-between; gap: 40px; }
+      .start .lede { margin-bottom: 0; max-width: 40em; }
+      .start .btn-forest { flex: 0 0 auto; }
+      .stops h2 { margin-bottom: 18px; }
+      .stops ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 0; }
+      .stops li { position: relative; }
+      .stops li:not(:last-child)::after { content: ""; position: absolute; top: 16px; left: 44px; right: 10px; border-top: 3px dashed var(--trail); opacity: .8; }
+      .stops li a { display: block; padding: 0 18px 0 0; border-bottom: 0; }
+      .stops .n { display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--forest); color: var(--forest); font-size: 15px; margin-bottom: 14px; background: var(--stone); }
+      .stops li.hot .n { background: var(--trail); border-color: var(--trail); color: #fff; }
+      .stops li a:hover .n { background: var(--forest); color: var(--letter); }
+      .stops .t { font-size: 18px; }
+      .stops .pop { display: block; margin: 2px 0 0; }
+      .stops .chev { display: none; }
+      .stops .also { margin-top: 22px; }
+    }
     .top-nav .container.nav-inner { max-width: 1160px; padding: 14px 0; }
     .np { font-family: 'Overpass', 'Schibsted Grotesk', sans-serif; }
 
