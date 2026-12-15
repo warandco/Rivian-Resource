@@ -72,8 +72,10 @@
       background: var(--letter); color: var(--forest); font: 800 16px/33px 'Overpass', sans-serif; text-align: center;
     }
     .route li.popular::before { background: var(--trail); color: #fff; }
-    .route .stop { font: 700 22px/1.15 'Overpass', sans-serif; color: var(--letter); text-decoration: none; display: inline-block; margin-bottom: 6px; }
-    .route .stop:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    .route .stop { font: 700 22px/1.15 'Overpass', sans-serif; color: var(--letter); display: inline-block; margin-bottom: 6px;
+      text-decoration: underline; text-decoration-color: rgba(201,139,43,.75); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+    .route .stop:hover { text-decoration-color: var(--trail); text-decoration-thickness: 3px; }
+    .route .stop:focus-visible { outline: 3px solid var(--trail); outline-offset: 4px; }
     .route p { font-size: 15px; line-height: 1.5; color: #C9D4CC; max-width: 24ch; }
     .route .also { margin-top: 8px; font-size: 14px; }
     .route .also a { color: var(--letter); text-underline-offset: 3px; margin-right: 10px; }

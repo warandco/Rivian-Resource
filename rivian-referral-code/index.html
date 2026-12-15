@@ -25,230 +25,143 @@
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"aabd2c264abb41589ccfd2223c79ae42"}'></script>
 
   <style>
+    body { background: var(--stone); }
+    .rf-band { background: var(--forest); color: var(--letter); padding: 44px 0 46px; }
+    .rf-wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+    .rf-top { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 40px; align-items: center; }
+    .rf-kicker { font-size: 14px; font-weight: 600; color: #C9D4CC; margin-bottom: 12px; }
+    .rf-band h1 { font: 800 clamp(32px, 4.2vw, 48px)/1.06 'Overpass', sans-serif; letter-spacing: -.01em; color: var(--letter); margin-bottom: 16px; text-wrap: balance; }
+    .rf-lede { font-size: 18px; line-height: 1.6; color: #DCE3DD; max-width: 36em; }
+    .rf-sign { background: var(--sign); color: var(--letter); border-radius: 6px; padding: 26px 28px 24px;
+      box-shadow: inset 0 0 0 3px var(--sign-edge), inset 0 0 0 7px var(--sign), inset 0 0 0 9px rgba(241,238,230,.3); }
+    .rf-sign-label { font-size: 14px; font-weight: 600; color: #D6D3CB; }
+    .rf-code { display: block; font: 800 clamp(30px, 3.6vw, 40px)/1.1 'Overpass', sans-serif; letter-spacing: .03em; color: #fff; margin: 6px 0 6px; }
+    .rf-perks { font-size: 15px; color: #E4E1D9; margin-bottom: 18px; }
+    .rf-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .rf-btn { display: inline-flex; align-items: center; justify-content: center; font: 700 15px/1 'Schibsted Grotesk', sans-serif; padding: 13px 18px; border-radius: 4px; text-decoration: none; cursor: pointer; border: 1.5px solid transparent; }
+    .rf-btn-main { background: var(--letter); color: var(--sign); border-color: var(--letter); }
+    .rf-btn-ghost { background: transparent; color: var(--letter); border-color: rgba(241,238,230,.6); }
+    .rf-btn-ghost:hover { border-color: var(--letter); }
+    .rf-copied { display: none; font-size: 14px; font-weight: 600; color: #E9B65C; margin-top: 10px; }
+    .rf-fine { font-size: 13.5px; color: #D6D3CB; margin-top: 14px; line-height: 1.55; }
+    .rf-fine a { color: var(--letter); }
 
-    .page-wrap { max-width: 760px !important; margin: 0 auto !important; padding: 0 20px 80px; width: 100%; box-sizing: border-box; }
-    body > .page-wrap, #main-content .page-wrap, .page-wrap { max-width: 760px !important; margin-left: auto !important; margin-right: auto !important; }
+    .rf-body { max-width: 760px; margin: 0 auto; padding: 40px 24px 64px; }
+    .rf-sec { border-top: 3px solid var(--forest); padding-top: 18px; margin-top: 44px; }
+    .rf-sec:first-child { margin-top: 0; }
+    .rf-sec h2 { font: 800 26px/1.2 'Overpass', sans-serif; color: var(--forest); margin-bottom: 12px; }
+    .rf-sec p { font-size: 17px; line-height: 1.65; color: var(--ink); margin-bottom: 12px; }
+    .rf-sec .rf-small { font-size: 14px; color: var(--ink-2); }
+    .rf-sec a { color: var(--forest); font-weight: 600; text-underline-offset: 3px; }
+    .rf-sign-off { font-weight: 600; color: var(--ink-2); }
 
-    /* ─── BELOW HERO ─── */
-    .below-hero { padding:44px 0 0; text-align:center; }
-    .below-eyebrow { color:var(--text-muted); font-size:14px; font-weight:600; margin-bottom:10px; }
-    .below-title { font-family:'Overpass',sans-serif; font-size:clamp(26px,4vw,42px); font-weight:800; color:var(--text); line-height:1.1; letter-spacing:-0.03em; margin-bottom:14px; }
-    .below-sub { color:var(--text-muted); font-size:16px; max-width:500px; margin:0 auto 32px; line-height:1.65; }
+    .rf-table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 16px; }
+    .rf-table th { text-align: left; font-size: 14px; font-weight: 600; color: var(--ink-2); padding: 0 0 8px; border-bottom: 1.5px solid var(--forest); }
+    .rf-table th:last-child, .rf-table td:last-child { text-align: right; }
+    .rf-table td { padding: 12px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+    .rf-table td:last-child { font-weight: 700; color: var(--forest); white-space: nowrap; padding-left: 16px; }
+    .rf-table tr.rf-muted td { color: var(--ink-2); font-weight: 400; }
 
-    /* code block */
-    .code-block { display:inline-flex; align-items:center; gap:20px; background:var(--bg-secondary); border:1px solid var(--border-hover); border-radius:var(--radius); padding:18px 26px; margin-bottom:20px; flex-wrap:wrap; justify-content:center; }
-    .code-divider { width:1px; height:32px; background:var(--border-hover); }
-    .code-label { font-size:10px; font-weight:600; color:var(--text-dim); text-transform: none; letter-spacing: 0; margin-bottom:3px; }
-    .code-value { font-family:'Overpass',sans-serif; font-size:22px; font-weight:800; color:var(--text); letter-spacing:0.04em; }
-    .code-value.green { color:var(--green); }
-    .code-value.gold  { color:var(--gold); }
-    .btn-row { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; }
-    .btn-primary { display:inline-flex; align-items:center; gap:8px; background:var(--green); color:#fff; border:none; padding:13px 26px; border-radius:var(--radius-sm); font-family:'Schibsted Grotesk',sans-serif; font-size:15px; font-weight:600; cursor:pointer; text-decoration:none; transition:background 0.2s,transform 0.2s; }
-    .btn-primary:hover { background:#2A4B3D; transform:translateY(-2px); }
-    .btn-secondary { display:inline-flex; align-items:center; gap:8px; background:transparent; color:var(--text); border:1px solid var(--border-hover); padding:13px 26px; border-radius:var(--radius-sm); font-family:'Schibsted Grotesk',sans-serif; font-size:15px; font-weight:600; cursor:pointer; text-decoration:none; transition:border-color 0.2s,transform 0.2s,background 0.2s; }
-    .btn-secondary:hover { transform:translateY(-2px); background:var(--bg-secondary); }
-    .copied-msg { display:none; margin-top:12px; color:var(--green); font-weight:600; font-size:14px; }
+    .rf-steps { list-style: none; counter-reset: s; margin: 4px 0 0; padding: 0; }
+    .rf-steps li { counter-increment: s; position: relative; padding: 0 0 18px 46px; font-size: 17px; line-height: 1.6; }
+    .rf-steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--forest); color: var(--letter); font: 800 15px/31px 'Overpass', sans-serif; text-align: center; }
 
-    /* ─── CONTENT ─── */
-    .content-main { display:flex; flex-direction:column; gap:20px; padding-top:40px; }
+    .faq-list { margin-top: 4px; }
+    .faq-item { border-bottom: 1px solid var(--rule); }
+    .faq-q { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; background: none; border: 0; padding: 16px 0; font: 700 17px/1.35 'Schibsted Grotesk', sans-serif; color: var(--ink); text-align: left; cursor: pointer; }
+    .faq-chevron { width: 18px; height: 18px; flex: 0 0 18px; color: var(--forest); transition: transform .2s; }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); }
+    .faq-a { display: none; padding: 0 0 16px; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-a p { font-size: 16px; line-height: 1.65; color: var(--ink-2); margin: 0; }
+    .inline-link { color: var(--forest); font-weight: 600; }
+    .faq-q:focus-visible { outline: 3px solid var(--trail); outline-offset: 2px; }
 
-    /* ─── SECTION LABEL (h2 styled) ─── */
-    .section-label {
-      font-family: 'Overpass', sans-serif;
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text);
-      margin: 0 0 2px 0;
-      padding: 0;
-    }
+    .rf-more { list-style: none; padding: 0; margin: 0; }
+    .rf-more li { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+    .rf-more li a { font-size: 17px; }
+    .rf-more li span { display: block; font-size: 14.5px; color: var(--ink-2); margin-top: 2px; }
 
-    .points-section { padding:24px; }
-    .points-table { margin-top:14px; border-radius:var(--radius-sm); overflow:hidden; border:1px solid var(--border); }
-    .points-row { display:flex; justify-content:space-between; align-items:center; padding:12px 16px; border-bottom:1px solid var(--border); background:var(--bg-card); }
-    .points-row:last-child { border-bottom:none; }
-    .points-row:nth-child(even) { background:var(--bg-secondary); }
-    .points-config { font-size:14px; color:var(--text-muted); }
-    .points-value  { font-family:'Overpass',sans-serif; font-size:15px; font-weight:700; color:var(--green); }
-
-    .timing-callout { background:#fef9ec; border:1px solid rgba(186,117,23,0.2); border-radius:var(--radius); padding:20px 22px; display:flex; gap:16px; align-items:flex-start; }
-    .timing-icon { font-size:22px; flex-shrink:0; margin-top:1px; line-height:1; }
-    .timing-title { font-size:13px; font-weight:700; color:var(--gold); margin-bottom:5px; text-transform: none; letter-spacing: 0; }
-    .timing-text { font-size:14px; color:var(--text-muted); line-height:1.7; }
-    .timing-text strong { color:var(--text); }
-
-    /* ─── HOW-TO SECTION ─── */
-    .howto-section { padding: 28px 24px; }
-    .howto-section h2 { margin-bottom: 16px; }
-    .howto-intro { font-size: 15px; color: var(--text-muted); line-height: 1.75; margin-bottom: 20px; }
-    .howto-steps { display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px; }
-    .howto-step { display: flex; gap: 14px; align-items: flex-start; }
-    .howto-num { flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--green-pale); color: var(--green); font-family: 'Overpass', sans-serif; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
-    .howto-step-text { font-size: 14px; color: var(--text-muted); line-height: 1.65; }
-    .howto-step-text strong { color: var(--text); }
-    .howto-forgot { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px 16px; margin-top: 6px; }
-    .howto-forgot-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
-    .howto-forgot p { font-size: 13px; color: var(--text-muted); line-height: 1.65; margin: 0; }
-    .howto-body { font-size: 14px; color: var(--text-muted); line-height: 1.75; margin-top: 16px; }
-    .howto-body + .howto-body { margin-top: 10px; }
-
-    /* ─── UPDATED BADGE ─── */
-    .updated-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text-dim); background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px; margin-bottom: 10px; }
-    .updated-badge::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--green); display: inline-block; }
-
-    .faq-section { padding:24px; }
-    .faq-list { display:flex; flex-direction:column; gap:8px; margin-top:14px; }
-    .faq-item { background:var(--bg-secondary); border:1px solid var(--border); border-radius:var(--radius-sm); overflow:hidden; }
-    .faq-q { width:100%; background:none; border:none; padding:16px 18px; text-align:left; display:flex; justify-content:space-between; align-items:center; gap:16px; font-family:'Schibsted Grotesk',sans-serif; font-size:15px; font-weight:600; color:var(--text); cursor:pointer; transition:background 0.2s; }
-    .faq-q:hover { background:rgba(0,0,0,0.03); }
-    .faq-chevron { flex-shrink:0; width:18px; height:18px; color:var(--text-dim); transition:transform 0.3s; }
-    .faq-item.open .faq-chevron { transform:rotate(180deg); }
-    .faq-a { max-height:0; overflow:hidden; transition:max-height 0.35s ease,padding 0.35s ease; padding:0 18px; }
-    .faq-item.open .faq-a { max-height:600px; padding:0 18px 16px; }
-    .faq-a p { font-size:14px; color:var(--text-muted); line-height:1.7; }
-
-    .inline-link { color:var(--green); text-decoration:none; font-weight:600; border-bottom:1px solid rgba(29,158,117,0.3); transition:border-color 0.2s; }
-    .inline-link:hover { border-color:var(--green); }
-
-    .back-section { padding:24px; }
-    .back-section p { font-size:14px; color:var(--text-muted); line-height:1.7; margin-bottom:14px; }
-
-    /* ─── OWNER INTRO ─── */
-    .owner-intro { display:flex; gap:18px; align-items:flex-start; padding:28px 0 0; }
-    .owner-avatar { flex-shrink:0; width:64px; height:64px; border-radius:50%; overflow:hidden; border:2px solid var(--green); position:relative; }
-    .owner-avatar img { width:100%; height:100%; object-fit:cover; display:block; }
-    .owner-avatar-fallback { display:none; width:100%; height:100%; background:var(--green-dark); color:var(--green); font-family:'Overpass',sans-serif; font-size:24px; font-weight:800; align-items:center; justify-content:center; }
-    .owner-intro-text { flex:1; }
-    .owner-intro-name { font-family:'Overpass',sans-serif; font-size:13px; font-weight:700; color:var(--text); margin-bottom:6px; }
-    .owner-intro-text p { font-size:14px; color:var(--text-muted); line-height:1.7; margin:0; }
-    @media (max-width:480px) { .owner-intro { gap:14px; } .owner-avatar { width:52px; height:52px; } }
-
-    /* ─── BACK SECTION CARDS ─── */
-    .back-link-item { display:flex; flex-direction:column; gap:3px; padding:14px 0; border-bottom:1px solid var(--border); }
-    .back-link-item:last-child { border-bottom:none; }
-    .back-link-item a { font-size:15px; font-weight:600; }
-    .back-link-item span { font-size:13px; color:var(--text-dim); line-height:1.5; }
-
-    /* ─── MOBILE BAR ─── */
-    .mobile-copy-bar { display:none; position:fixed; bottom:0; left:0; right:0; background:var(--green-dark); padding:12px 16px; z-index:200; align-items:center; justify-content:space-between; gap:12px; }
-    .mobile-copy-bar-text { display:flex; flex-direction:column; }
-    .mobile-copy-bar-code { font-family:'Overpass',sans-serif; font-size:16px; font-weight:800; color:#fff; letter-spacing:0.04em; }
-    .mobile-copy-bar-perks { font-size:11px; color:#C9D4CC; }
-    .mobile-copy-bar-btn { display:flex; align-items:center; gap:6px; background:var(--green-light); color:#1E3B2F; border:none; padding:10px 18px; border-radius:var(--radius-sm); font-family:'Schibsted Grotesk',sans-serif; font-size:13px; font-weight:700; cursor:pointer; white-space:nowrap; flex-shrink:0; }
-    .mobile-copy-bar-btn { text-decoration:none; padding:10px 14px; }
-    .mobile-copy-bar .mobile-copy-bar-text { flex:1; min-width:0; }
-    .mobile-copy-bar-perks { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    /* Mobile copy bar */
+    .mobile-copy-bar { display:none; position:fixed; bottom:0; left:0; right:0; background:var(--forest); padding:12px 16px; z-index:200; align-items:center; justify-content:space-between; gap:12px; border-top: 3px solid var(--sign); }
+    .mobile-copy-bar-text { display:flex; flex-direction:column; flex:1; min-width:0; }
+    .mobile-copy-bar-code { font-family:'Overpass',sans-serif; font-size:17px; font-weight:800; color:#fff; letter-spacing:0.04em; }
+    .mobile-copy-bar-perks { font-size:12px; color:#C9D4CC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .mobile-copy-bar-actions { display:flex; align-items:center; gap:8px; flex-shrink:0; }
-    .mobile-copy-bar-copy { display:flex; align-items:center; justify-content:center; width:38px; height:38px; background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.25); border-radius:var(--radius-sm); cursor:pointer; }
-    .mobile-copy-bar-copied { font-size:12px; color:var(--green-light); font-weight:600; display:none; text-align:center; width:100%; }
-    @media (max-width:680px) { .mobile-copy-bar { display:flex; flex-wrap:wrap; } body { padding-bottom:72px; } }
+    .mobile-copy-bar-btn { display:flex; align-items:center; background:var(--letter); color:var(--forest); text-decoration:none; padding:10px 14px; border-radius:4px; font:700 14px/1 'Schibsted Grotesk',sans-serif; white-space:nowrap; }
+    .mobile-copy-bar-copy { display:flex; align-items:center; justify-content:center; width:38px; height:38px; background:transparent; color:#fff; border:1.5px solid rgba(241,238,230,.5); border-radius:4px; cursor:pointer; }
+    .mobile-copy-bar-copied { font-size:13px; color:#E9B65C; font-weight:600; display:none; text-align:center; width:100%; }
 
+    @media (max-width: 860px) { .rf-top { grid-template-columns: 1fr; gap: 26px; } .rf-band { padding: 30px 0 32px; } }
+    @media (max-width: 520px) { .rf-table thead { display: none; } .rf-table, .rf-table tbody, .rf-table tr, .rf-table td { display: block; width: 100%; } .rf-table tr { padding: 10px 0; border-bottom: 1px solid var(--rule); } .rf-table td { border: 0; padding: 0; text-align: left !important; } .rf-table td:last-child { padding: 4px 0 0; white-space: normal; } }
+    @media (max-width: 680px) { .mobile-copy-bar { display:flex; flex-wrap:wrap; } body { padding-bottom:72px; } .rf-sign { padding: 22px 20px 20px; } .rf-lede { font-size: 17px; } .rf-sec h2 { font-size: 23px; } }
   </style>
-
-  <link rel="stylesheet" href="/pages.css?v=5">
 </head>
 <body>
 
   <div id="site-nav"></div>
 
-  <div class="page-wrap">
-
-    <!-- HEADLINE -->
-    <div class="below-hero">
-      <div class="below-eyebrow">Owner of a 2026 R1S Dual Performance Max in Las Vegas</div>
-      <h1 class="below-title">If you don't have a friend<br>with a Rivian, <span>you found one.</span></h1>
-      <p class="below-sub">If you know a Rivian owner personally, use their code. If not, I'm happy to be your person. The rewards are the same either way.</p>
-
-      <div class="code-block">
-        <div>
-          <div class="code-label">Referral Code</div>
-          <div class="code-value green">SCOTT4395475</div>
-        </div>
-        <div class="code-divider"></div>
-        <div>
-          <div class="code-label">Free Charging</div>
-          <div class="code-value gold">3 Months</div>
-        </div>
-        <div class="code-divider"></div>
-        <div>
-          <div class="code-label">Max Rewards</div>
-          <div class="code-value">500 Points</div>
-        </div>
+  <header class="rf-band">
+    <div class="rf-wrap rf-top">
+      <div>
+        <p class="rf-kicker">From a 2026 R1S owner in Las Vegas</p>
+        <h1>If you don't have a friend with a Rivian, you found one.</h1>
+        <p class="rf-lede">If you know a Rivian owner personally, use their code. If not, I'm happy to be your person. The rewards are the same either way.</p>
       </div>
-
-      <div class="btn-row">
-        <a href="https://rivian.com/configurations/list?reprCode=SCOTT4395475" target="_blank" rel="noopener noreferrer" class="btn-primary">Start your R1 order, code applied →</a>
-      </div>
-      <p style="font-size:13px;color:var(--text-dim);margin-top:14px;">Opens Rivian's configurator with SCOTT4395475 already applied. Or <button onclick="heroCopy()" style="background:none;border:none;color:var(--green);font-size:13px;font-weight:600;cursor:pointer;padding:0;font-family:inherit;">copy SCOTT4395475</button> to enter manually.</p>
-      <div class="copied-msg" id="heroCopied">✓ Copied. Paste SCOTT4395475 at checkout</div>
-      <div style="max-width:520px; margin:18px auto 0; padding:12px 16px; background:#fef9ec; border:1px solid rgba(186,117,23,0.25); border-radius:10px; font-size:13.5px; color:var(--text-muted); line-height:1.6; text-align:left;"><strong style="color:var(--text);">Already ordered without a code?</strong> Rivian's terms say codes can't be added after ordering, though some owners report a Rivian Guide adding one before delivery. To try, call your Guide early and ask about adding SCOTT4395475.</div>
-    </div>
-
-    <!-- PERSONAL INTRO -->
-    <div class="owner-intro">
-      <div class="owner-avatar">
-        <img src="/images/scott-r1s.jpg" alt="Scott with his 2026 Rivian R1S in Las Vegas" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
-        <div class="owner-avatar-fallback">S</div>
-      </div>
-      <div class="owner-intro-text">
-        <div class="owner-intro-name">Scott, Las Vegas, NV</div>
-        <p>I've owned my R1S since early 2026 and built this site to make Rivian research less confusing.</p>
+      <div class="rf-sign">
+        <div class="rf-sign-label">My referral code</div>
+        <span class="rf-code">SCOTT4395475</span>
+        <p class="rf-perks">3 months of Adventure Network charging, plus up to 500 Rivian Rewards points on a new R1S or R1T.</p>
+        <div class="rf-actions">
+          <a href="https://rivian.com/configurations/list?reprCode=SCOTT4395475" target="_blank" rel="noopener noreferrer" class="rf-btn rf-btn-main">Start your R1 order, code applied</a>
+          <button type="button" class="rf-btn rf-btn-ghost" onclick="heroCopy()">Copy code</button>
+        </div>
+        <div class="rf-copied" id="heroCopied">✓ Copied. Paste SCOTT4395475 at checkout</div>
+        <p class="rf-fine">Already ordered without a code? Rivian's terms say codes can't be added after ordering, though some owners report a Rivian Guide adding one before delivery. To try, call your Guide early and ask about adding SCOTT4395475.</p>
       </div>
     </div>
+  </header>
 
-    <!-- CONTENT -->
-    <div class="content-main">
+  <main class="rf-body">
 
-      <div class="card points-section">
-        <h2 class="section-label">Rewards by configuration</h2>
-        <p style="font-size:14px;color:var(--text-muted);margin-top:6px;margin-bottom:0;">Every qualifying order gets 3 months of free Adventure Network charging. Points are redeemable toward purchases in the Rivian Gear Shop and R1 Shop, or select one-time purchases in your account. Points can't be used for deposits, reservations, regulatory fees or taxes.</p>
-        <div class="points-table">
-          <div class="points-row"><span class="points-config">Tri or Quad Motor (2027: Performance or Quad)</span><span class="points-value">500 pts + free charging</span></div>
-          <div class="points-row"><span class="points-config">Dual Motor, Max or Large Battery</span><span class="points-value">250 pts + free charging</span></div>
-          <div class="points-row"><span class="points-config">Dual Motor Standard</span><span class="points-value">100 pts + free charging</span></div>
-          <div class="points-row"><span class="points-config">R2 (any configuration)</span><span class="points-value" style="color:var(--text-dim);">Not currently eligible</span></div>
-          <div class="points-row"><span class="points-config">Free Adventure Network charging</span><span class="points-value" style="color:var(--gold);">3 months ⚡</span></div>
-        </div>
-        <p style="font-size:11px;color:var(--text-dim);margin-top:10px;line-height:1.6;">Per Rivian, only new R1S and R1T orders currently earn referral points. Points you already have can still be spent on an R2. Subject to Rivian program terms. Verify at <a href="https://rivian.com" target="_blank" rel="noopener noreferrer" style="color:var(--green);font-weight:600;">rivian.com</a> before ordering.</p>
-      </div>
+    <section class="rf-sec">
+      <h2>Who's behind the code</h2>
+      <p>I'm Scott. I've owned my R1S since early 2026 and built this site to make Rivian research less confusing. If the buying guides or delivery checklist helped you decide, using my code is an easy way to say thanks, and it costs you nothing.</p>
+      <p class="rf-sign-off">Scott, Las Vegas, NV</p>
+    </section>
 
-      <div class="timing-callout">
-        <div class="timing-icon">⚠️</div>
-        <div>
-          <div class="timing-title">When free charging starts</div>
-          <p class="timing-text">The 3-month free charging period starts when Rivian grants it, <strong>around your delivery date</strong>, not at your first plug-in. The clock runs whether or not you've charged yet. Plan your first road trips early.</p>
-        </div>
-      </div>
+    <section class="rf-sec">
+      <h2>Rewards by configuration</h2>
+      <table class="rf-table">
+        <thead><tr><th>Your new order</th><th>You get</th></tr></thead>
+        <tbody>
+          <tr><td>Tri or Quad Motor (2027: Performance or Quad)</td><td>500 pts + 3 mo. charging</td></tr>
+          <tr><td>Dual Motor, Max or Large Battery</td><td>250 pts + 3 mo. charging</td></tr>
+          <tr><td>Dual Motor Standard</td><td>100 pts + 3 mo. charging</td></tr>
+          <tr class="rf-muted"><td>R2 (any configuration)</td><td>Not currently eligible</td></tr>
+        </tbody>
+      </table>
+      <p class="rf-small">Points are redeemable toward purchases in the Rivian Gear Shop and R1 Shop, or select one-time purchases in your account. They can't be used for deposits, reservations, regulatory fees or taxes. Per Rivian, only new R1S and R1T orders currently earn referral points; points you already have can still be spent on an R2. Subject to Rivian program terms. Verify at <a href="https://rivian.com" target="_blank" rel="noopener noreferrer">rivian.com</a> before ordering.</p>
+    </section>
 
-      <!-- HOW-TO SECTION (new) -->
-      <div class="card howto-section">
-        <div class="updated-badge">Updated Dec 2026</div>
-        <h2 class="section-label">How to use a Rivian referral code</h2>
+    <section class="rf-sec">
+      <h2>When free charging starts</h2>
+      <p>The 3-month free charging period starts when Rivian grants it, <strong>around your delivery date</strong>, not at your first plug-in. The clock runs whether or not you've charged yet, so plan your first road trips early.</p>
+    </section>
 
-        <p class="howto-intro">Using a Rivian referral code takes about 10 seconds at checkout, but you can only add it before your order is placed.</p>
+    <section class="rf-sec">
+      <h2>How to use a Rivian referral code</h2>
+      <p>It takes about 10 seconds at checkout, but you can only add it before your order is placed.</p>
+      <ol class="rf-steps">
+        <li><strong>Start your configuration on rivian.com.</strong> Head to the R1S or R1T configuration page (R2 orders don't currently earn referral points). The referral code field appears at the order summary step.</li>
+        <li><strong>Enter the code before submitting.</strong> Paste <strong>SCOTT4395475</strong> into the referral code field on your order summary screen. The page will confirm it's applied.</li>
+        <li><strong>Complete your order.</strong> Your free Adventure Network charging activates automatically at delivery.</li>
+        <li><strong>Use your points in the Gear Shop or R1 Shop.</strong> Points are redeemable toward accessories, gear, and select vehicle purchases. They expire two years after being credited, so don't let them sit.</li>
+      </ol>
+    </section>
 
-        <div class="howto-steps">
-          <div class="howto-step">
-            <div class="howto-num">1</div>
-            <div class="howto-step-text"><strong>Start your configuration on rivian.com.</strong> Head to the R1S or R1T configuration page (R2 orders don't currently earn referral points). The referral code field appears at the order summary step.</div>
-          </div>
-          <div class="howto-step">
-            <div class="howto-num">2</div>
-            <div class="howto-step-text"><strong>Enter the code before submitting.</strong> Paste <strong>SCOTT4395475</strong> into the referral code field on your order summary screen. The page will confirm it's applied.</div>
-          </div>
-          <div class="howto-step">
-            <div class="howto-num">3</div>
-            <div class="howto-step-text"><strong>Complete your order.</strong> Your free Adventure Network charging activates automatically at delivery.</div>
-          </div>
-          <div class="howto-step">
-            <div class="howto-num">4</div>
-            <div class="howto-step-text"><strong>Use your points in the Gear Shop or R1 Shop.</strong> Points are redeemable toward accessories, gear, and select vehicle purchases. They expire two years after being credited, so don't let them sit.</div>
-          </div>
-        </div>
-
-      </div>
-
-      <div class="card faq-section">
-        <h2 class="section-label">Frequently asked</h2>
+    <section class="rf-sec">
+      <h2>Frequently asked</h2>
         <div class="faq-list">
           <div class="faq-item open">
             <button class="faq-q" onclick="toggleFaq(this)">Does this cost me anything extra?<svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
@@ -275,37 +188,20 @@
             <div class="faq-a"><p>Rivian Resource is an independent, owner-operated site, not affiliated with Rivian Automotive. The referral code belongs to a Las Vegas-based 2026 R1S Dual Performance Max owner. <a href="/about/" class="inline-link">More on the About page</a></p></div>
           </div>
         </div>
-      </div>
+    </section>
 
-      <div class="card back-section">
-        <h2 class="section-label">More from this site</h2>
-        <p>The rest of the site is built around making the Rivian ownership experience less confusing.</p>
-        <div>
-          <div class="back-link-item">
-            <a href="/how-to-order-rivian/" class="inline-link">How to Order a Rivian, Step by Step</a>
-            <span>Demo drive, configuration, deposit, financing, and exactly where the referral code goes at checkout.</span>
-          </div>
-          <div class="back-link-item">
-            <a href="/r1s-buying-guide/" class="inline-link">Which R1S Should You Buy?</a>
-            <span>Premium vs. Performance vs. Quad, battery and wheel choices, new vs. used, and R1S vs. R2.</span>
-          </div>
-          <div class="back-link-item">
-            <a href="/#digest" class="inline-link">Latest Rivian News</a>
-            <span>Fresh Rivian headlines from around the web, updated automatically on the homepage.</span>
-          </div>
-          <div class="back-link-item">
-            <a href="/accessories/" class="inline-link">Owner-Tested Accessories</a>
-            <span>Gear Guard SSDs, wireless chargers, CCS adapters and more for the R1S and R1T, each one bought and used by me.</span>
-          </div>
-          <div class="back-link-item">
-            <a href="/compare/" class="inline-link">R1S vs R2 Comparison</a>
-            <span>If you're still deciding which vehicle to order, this breaks down the real differences beyond the spec sheet.</span>
-          </div>
-        </div>
-      </div>
+    <section class="rf-sec">
+      <h2>More from this site</h2>
+      <ul class="rf-more">
+        <li><a href="/how-to-order-rivian/">How to order a Rivian, step by step</a><span>Demo drive, configuration, deposit, financing, and exactly where the referral code goes at checkout.</span></li>
+        <li><a href="/r1s-buying-guide/">Which R1S should you buy?</a><span>Premium vs. Performance vs. Quad, battery and wheel choices, new vs. used, and R1S vs. R2.</span></li>
+        <li><a href="/delivery/">Delivery checklist</a><span>43 checks to make before you sign.</span></li>
+        <li><a href="/accessories/">Owner-tested accessories</a><span>Gear Guard SSDs, wireless chargers, CCS adapters and more for the R1S and R1T, each one bought and used by me.</span></li>
+        <li><a href="/compare/">R1S vs R2 builder</a><span>If you're still deciding which vehicle to order, this breaks down the real differences beyond the spec sheet.</span></li>
+      </ul>
+    </section>
 
-    </div>
-  </div>
+  </main>
 
   <footer>
     <div style="max-width:760px;margin:0 auto;padding:0 20px;">
@@ -325,7 +221,7 @@
       <div class="mobile-copy-bar-perks">3 mo. free charging, up to 500 pts</div>
     </div>
     <div class="mobile-copy-bar-actions">
-      <a href="https://rivian.com/configurations/list?reprCode=SCOTT4395475" target="_blank" rel="noopener noreferrer" class="mobile-copy-bar-btn">Apply code →</a>
+      <a href="https://rivian.com/configurations/list?reprCode=SCOTT4395475" target="_blank" rel="noopener noreferrer" class="mobile-copy-bar-btn">Apply code</a>
       <button type="button" class="mobile-copy-bar-copy" onclick="mobileCopy()" aria-label="Copy code SCOTT4395475"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
     </div>
     <div class="mobile-copy-bar-copied" id="mobileCopied">✓ Copied. Paste at checkout</div>
