@@ -17,7 +17,7 @@
   <link rel="preload" href="/images/r1s-bigbear-wide.jpg" as="image" media="(min-width: 761px)">
   <link rel="preload" href="/images/r1s-bigbear-wide-1100.jpg" as="image" media="(max-width: 760px)">
   <link rel="preload" href="/fonts/overpass-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/shared.css?v=6">
+  <link rel="stylesheet" href="/shared.css?v=8">
 
   <style>
     @font-face { font-family: 'Overpass'; src: url(/fonts/overpass-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; }
@@ -31,8 +31,8 @@
     :root {
       --forest: #1E3B2F;
       --forest-2: #2A4B3D;
-      --sign: #3B3D39;
-      --sign-edge: #2A2C29;
+      --sign: #34383A;
+      --sign-edge: #24282A;
       --letter: #F1EEE6;
       --stone: #F3F3F0;
       --ink: #20231F;
@@ -104,7 +104,7 @@
     .ref-sign { background: var(--sign); color: var(--letter); border-radius: 6px; padding: 24px 24px 22px;
       box-shadow: inset 0 0 0 3px var(--sign-edge), inset 0 0 0 7px var(--sign), inset 0 0 0 9px rgba(241,230,207,.3); }
     .ref-sign h2 { color: var(--letter); font-size: 26px; }
-    .ref-sign p { color: #E8D9BB; font-size: 16px; }
+    .ref-sign p { color: #DEDAD1; font-size: 16px; }
     .ref-code { display: block; font: 800 30px/1.1 'Overpass', sans-serif; letter-spacing: .03em; margin: 14px 0 16px; color: #fff; }
     .ref-actions { display: flex; gap: 10px; flex-wrap: wrap; }
     .btn { display: inline-flex; align-items: center; justify-content: center; font: 600 15px 'Schibsted Grotesk', sans-serif; padding: 12px 18px; border-radius: 4px; text-decoration: none; cursor: pointer; border: 2px solid transparent; }
@@ -163,8 +163,11 @@
       .gear { grid-template-columns: 1fr 1fr; gap: 24px; }
     }
     @media (max-width: 760px) {
-      .hero { height: min(94vw, 420px); background-image: url(/images/r1s-bigbear-wide-1100.jpg); background-size: auto 100%; background-position: 48% 100%; }
-      .hero h1 { font-size: 32px; }
+      .hero { height: calc(min(94vw, 420px) * .75); background-image: url(/images/r1s-bigbear-wide-1100.jpg); background-size: auto min(94vw, 420px); background-position: 48% 100%; }
+      .hero h1 { font-size: 28px; }
+      .ref-sign { padding: 20px 18px 18px; }
+      .ref-sign h2 { font-size: 22px; }
+      .ref-sign p { font-size: 15px; }
       .hero .wrap { padding-top: 18px; }
       .start { grid-template-columns: 1fr; gap: 30px; padding: 22px 0 36px; }
       .lede { font-size: 16.5px; margin-bottom: 16px; }
@@ -225,7 +228,7 @@
         <aside>
           <div class="ref-sign" id="referral">
             <h2 class="np">Ordering an R1S or R1T?</h2>
-            <p>Configure with an owner's referral code and you get Rivian Rewards points plus 3 months of Adventure Network charging, at no change to your price. If this site helped, use mine.</p>
+            <p>Rewards points plus 3 months of Adventure Network charging, at no change to your price.</p>
             <span class="ref-code">SCOTT4395475</span>
             <div class="ref-actions">
               <a class="btn btn-letter" href="https://rivian.com/configurations/list?reprCode=SCOTT4395475" target="_blank" rel="noopener noreferrer">Configure an R1</a>

@@ -208,3 +208,22 @@ footer { max-width: 780px; margin: 0 auto; padding: 20px 16px 40px; font-size: 1
   .g-table .th-short { display: inline; }
 }
 .th-short { display: none; }
+
+/* ─── Light guide headers, flat answer, granite code card (match the homepage) ─── */
+@media screen {
+  .g-header { background: var(--stone, #F3F3F0) !important; border-bottom: 1px solid var(--rule, #D9DCD6); padding: 30px 20px 24px !important; }
+  .g-eyebrow { color: var(--ink-2, #4A5049) !important; }
+  .g-title { color: var(--forest, #1E3B2F) !important; }
+  .g-sub { color: var(--ink-2, #4A5049) !important; }
+  .g-meta { color: #6B7069 !important; }
+  .g-meta a { color: var(--forest, #1E3B2F) !important; }
+  .g-answer { background: transparent !important; border: 0 !important; border-top: 1px solid var(--rule, #D9DCD6) !important; border-bottom: 1px solid var(--rule, #D9DCD6) !important; border-radius: 0 !important; padding: 16px 0 !important; }
+  .g-answer p { font-size: 16.5px !important; line-height: 1.6; }
+  .g-cta-bar { background: var(--sign, #34383A) !important; color: var(--letter, #F1EEE6); border: 0 !important; border-radius: 6px !important; padding: 18px 20px !important;
+    box-shadow: inset 0 0 0 3px var(--sign-edge, #24282A), inset 0 0 0 7px var(--sign, #34383A), inset 0 0 0 9px rgba(241,238,230,.3) !important; }
+  .g-cta-bar p { color: #DEDAD1 !important; }
+  .g-cta-bar p strong { color: #fff !important; }
+  .g-cta-bar a:not(.g-btn) { color: var(--letter, #F1EEE6) !important; }
+  .g-cta-bar .g-btn-primary, .g-cta-bar .g-btn:first-child { background: var(--letter, #F1EEE6) !important; color: var(--sign, #34383A) !important; border-color: var(--letter, #F1EEE6) !important; }
+  .g-cta-bar .g-btn-ghost, .g-cta-bar .g-btn + .g-btn, .g-cta-bar button.g-btn { background: transparent !important; color: var(--letter, #F1EEE6) !important; border: 1.5px solid rgba(241,238,230,.55) !important; }
+}

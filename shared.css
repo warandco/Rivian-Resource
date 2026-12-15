@@ -11,8 +11,8 @@
   /* Trailhead theme */
   --forest: #1E3B2F;
   --forest-2: #2A4B3D;
-  --sign: #3B3D39;
-  --sign-edge: #2A2C29;
+  --sign: #34383A;
+  --sign-edge: #24282A;
   --letter: #F1EEE6;
   --stone: #F3F3F0;
   --trail: #C98B2B;
@@ -407,3 +407,16 @@ footer img { width: 80px; opacity: 0.3; display: block; margin: 0 auto 12px; }
 .section-label { text-transform: none !important; letter-spacing: 0 !important; }
 
 .footer-guides-label { text-transform: none !important; letter-spacing: 0 !important; }
+
+/* ─── Light page headers (match the homepage) ─── */
+@media screen {
+  .page-header { background: var(--stone, #F3F3F0) !important; border-bottom: 1px solid var(--rule, #D9DCD6) !important; padding: 34px 0 26px !important; }
+  .page-header .page-title { color: var(--forest, #1E3B2F) !important; }
+  .page-header .page-sub, .page-header p { color: var(--ink-2, #4A5049) !important; }
+  .page-header .page-sub strong, .page-header p strong { color: var(--ink, #20231F) !important; }
+  .page-header a { color: var(--forest, #1E3B2F) !important; }
+  .page-header .page-eyebrow { color: var(--ink-2, #4A5049) !important; }
+  .page-header .stat-pill { color: var(--ink-2, #4A5049) !important; }
+  .page-header .stat-pill strong { color: var(--ink, #20231F) !important; }
+  .page-header .affiliate-note, .page-header small { color: var(--ink-2, #4A5049) !important; }
+}
