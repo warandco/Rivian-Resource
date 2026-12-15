@@ -53,9 +53,8 @@
     .hero .wrap { position: relative; z-index: 1; padding-top: clamp(28px, 4vw, 52px); }
     .hero h1 { font: 700 clamp(32px, 4.4vw, 58px)/1.04 'Overpass', sans-serif; letter-spacing: -.015em; max-width: 13em; text-wrap: balance; text-shadow: 0 1px 18px rgba(0,0,0,.25); }
     /* Start here: intro + the five stops */
-    .start { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 64px; padding: 44px 0 52px; align-items: start; }
-    .start > div:first-child { grid-column: 2; grid-row: 1; padding-top: 44px; }
-    .start > .stops { grid-column: 1; grid-row: 1; }
+    .start { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 64px; padding: 44px 0 52px; align-items: start; }
+    .start > div:first-child { padding-top: 44px; }
     .lede { font-size: 19px; line-height: 1.55; color: var(--ink-2); margin-bottom: 20px; max-width: 30em; }
     .btn-forest { display: inline-block; background: var(--forest); color: var(--letter); font: 700 16px/1 'Schibsted Grotesk', sans-serif; padding: 15px 20px; border-radius: 3px; text-decoration: none; }
     .btn-forest:hover { background: #2A4B3D; }

@@ -60,6 +60,12 @@
       gap: 12px;
       box-shadow: 0 2px 10px rgba(0,0,0,.06);
     }
+    .progress-road { flex: 1; position: relative; padding-top: 14px; }
+    .progress-road .progress-track { flex: none; }
+    .progress-car { position: absolute; top: 1px; left: calc((100% - 30px) * var(--p, 0)); transition: left .35s cubic-bezier(.4,0,.2,1); line-height: 0; }
+    .progress-car svg { display: block; }
+    @media print { .progress-car { display: none; } .progress-road { padding-top: 0; } }
+    @media (prefers-reduced-motion: reduce) { .progress-car { transition: none; } }
     .progress-track {
       flex: 1;
       height: 7px;
@@ -685,7 +691,7 @@
 <div id="site-nav"></div>
 <!-- PROGRESS -->
 <div class="progress-bar-wrap">
-  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-road" id="progressRoad"><span class="progress-car" aria-hidden="true"><svg viewBox="0 0 30 14" width="30" height="14"><path d="M2 10V6.6Q2 5 3.6 4.7L7.2 3.9 9.6 1.7Q10.1 1.2 10.9 1.2H22.4Q23.5 1.2 24.3 2L26.8 4.6Q28.7 5 28.7 6.9V10Z" fill="#34383A"/><path d="M10.7 2.4H16.8V4.5H8.6ZM17.8 2.4H22.4Q22.9 2.4 23.3 2.8L24.9 4.5H17.8Z" fill="#C9D4CC"/><rect x="26.6" y="5.6" width="2" height="1.1" rx=".5" fill="#F1EEE6"/><circle cx="8.2" cy="10.4" r="2.7" fill="#1C1E1B"/><circle cx="22.8" cy="10.4" r="2.7" fill="#1C1E1B"/><circle cx="8.2" cy="10.4" r="1.1" fill="#9A9E97"/><circle cx="22.8" cy="10.4" r="1.1" fill="#9A9E97"/></svg></span><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div>
   <div class="progress-label" id="progressLabel">0 / 43</div>
   <div class="progress-pct" id="progressPct">0%</div>
   <button type="button" class="progress-reset" id="progressReset" onclick="resetChecklist()" aria-label="Reset checklist" hidden><svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-5"/></svg>Reset</button>
@@ -1400,7 +1406,7 @@
       totalVisible += vis; totalChecked += chk;
     });
     const pct = totalVisible ? Math.round((totalChecked / totalVisible) * 100) : 0;
-    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressFill').style.width = pct + '%'; document.getElementById('progressRoad').style.setProperty('--p', pct / 100);
     document.getElementById('progressLabel').textContent = totalChecked + ' / ' + totalVisible;
     document.getElementById('progressPct').textContent = pct + '%';
     // Critical items for the chosen model, with a rough time (the full 43 take about 40 minutes)
