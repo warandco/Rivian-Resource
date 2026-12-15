@@ -763,10 +763,10 @@
                 <label class="calc-label">Home electricity rate</label>
                 <div class="calc-input-wrap">
                   <span class="calc-unit calc-unit-left">$</span>
-                  <input type="number" id="electricRate" value="0.16" min="0.05" max="0.60" step="0.01" class="calc-input calc-input-prefix" oninput="calcCost()">
+                  <input type="number" id="electricRate" value="0.18" min="0.05" max="0.60" step="0.01" class="calc-input calc-input-prefix" oninput="calcCost()">
                   <span class="calc-unit">/kWh</span>
                 </div>
-                <div class="calc-hint" id="elecRateHint">US avg ~$0.16, Nevada ~$0.12</div>
+                <div class="calc-hint" id="elecRateHint">US avg ~$0.18, Nevada ~$0.13</div>
               </div>
 
               <div class="calc-field">
@@ -825,7 +825,7 @@
           </div>
 
           <p style="font-size:11px; color:var(--text-dim); margin-top:18px; line-height:1.6;">
-            Assumes home charging only. Energy use is the EPA's combined kWh/100 mi (fueleconomy.gov), which counts charging losses; gas prices are state averages refreshed automatically. Real-world efficiency varies by temperature, speed, and driving style. Public charging costs vary by network and location. Methodology updated November 2026.
+            Assumes home charging only. Energy use is the EPA's combined kWh/100 mi (fueleconomy.gov), which counts charging losses; gas prices are state averages refreshed automatically. Real-world efficiency varies by temperature, speed, and driving style. Public charging costs vary by network and location. Methodology updated December 2026.
           </p>
         </div>
 
@@ -1642,15 +1642,16 @@
 
   <script>
 
+    // EIA Electric Power Monthly, residential, September 2026 (released Nov 2026)
     const STATE_RATES = {
-      AL:0.14, AK:0.24, AZ:0.13, AR:0.11, CA:0.28, CO:0.14, CT:0.24,
-      DE:0.14, FL:0.13, GA:0.13, HI:0.44, ID:0.10, IL:0.14, IN:0.13,
-      IA:0.12, KS:0.13, KY:0.11, LA:0.10, ME:0.22, MD:0.15, MA:0.24,
-      MI:0.17, MN:0.14, MS:0.12, MO:0.12, MT:0.11, NE:0.11, NV:0.12,
-      NH:0.22, NJ:0.17, NM:0.13, NY:0.21, NC:0.12, ND:0.10, OH:0.13,
-      OK:0.10, OR:0.11, PA:0.15, RI:0.23, SC:0.13, SD:0.11, TN:0.12,
-      TX:0.13, UT:0.11, VT:0.18, VA:0.13, WA:0.10, WV:0.12, WI:0.15,
-      WY:0.10, DC:0.15
+      AL:0.17, AK:0.28, AZ:0.15, AR:0.15, CA:0.31, CO:0.18, CT:0.27,
+      DE:0.19, DC:0.26, FL:0.15, GA:0.16, HI:0.48, ID:0.14, IL:0.19,
+      IN:0.17, IA:0.15, KS:0.16, KY:0.14, LA:0.13, ME:0.31, MD:0.22,
+      MA:0.31, MI:0.23, MN:0.17, MS:0.14, MO:0.16, MT:0.16, NE:0.14,
+      NV:0.13, NH:0.29, NJ:0.25, NM:0.17, NY:0.28, NC:0.15, ND:0.14,
+      OH:0.19, OK:0.15, OR:0.16, PA:0.22, RI:0.30, SC:0.17, SD:0.16,
+      TN:0.13, TX:0.16, UT:0.13, VT:0.25, VA:0.18, WA:0.15, WV:0.16,
+      WI:0.19, WY:0.15
     };
 
     async function detectElectricRate() {
@@ -1727,7 +1728,7 @@
     function calcCost() {
       const miles      = parseFloat(document.getElementById('miles').value) || 0;
       const efficiency = parseFloat(document.getElementById('battery').value) || 2.5;
-      const elecRate   = parseFloat(document.getElementById('electricRate').value) || 0.16;
+      const elecRate   = parseFloat(document.getElementById('electricRate').value) || 0.18;
       const mpg        = parseFloat(document.getElementById('mpg').value) || 28;
       const gasPrice = parseFloat(document.getElementById('gasPrice').value) || 0;
       if (miles <= 0) return;

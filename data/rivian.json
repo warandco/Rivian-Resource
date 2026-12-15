@@ -1,7 +1,7 @@
 {
   "_readme": "Single source of truth for prices, availability and the 'checked' date on the buyer guide pages. Edit a value here and commit: a GitHub Action updates every page that shows it. Prices exclude destination. Derived values (price gaps) are calculated automatically.",
   "meta": {
-    "checked": "Dec 6, 2026"
+    "checked": "Dec 14, 2026"
   },
   "prices": {
     "r1s.premium": "$83,990",
