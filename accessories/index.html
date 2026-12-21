@@ -650,6 +650,7 @@
   document.querySelectorAll('#modelFilter .filter-btn').forEach(function(b){ b.addEventListener('click',function(){ apply(b.getAttribute('data-model'),true); }); });
   var q=null; try{ q=new URL(location.href).searchParams.get('model'); }catch(e){}
   apply(q==='r1'||q==='r2'?q:'all',false);
+  window.accApplyModel=function(m){ apply(m,false); };
 })();
 </script>
 </body>

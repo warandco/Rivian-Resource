@@ -370,6 +370,7 @@
     document.getElementById('pickRef').hidden = !r.r1;
     var box0 = document.getElementById('pickResult'); box0.classList.toggle('is-r1', !!r.r1);
     if (r.cfg) { var c = document.getElementById('pickConfigure'); c.href = 'https://rivian.com/configurations/builder?MODEL=' + r.cfg + '&reprCode=SCOTT4395475'; c.textContent = 'Configure an ' + r.cfg + ', code applied'; }
+    try { var mk = String(r.model || '').toLowerCase().replace(/[^a-z0-9]/g, ''); if (/^(r1s|r1t|r2)$/.test(mk)) localStorage.setItem('rr-model', mk); } catch (e) {}
     var box = document.getElementById('pickResult'); box.classList.add('show');
     if (typeof gtag === 'function') gtag('event', 'picker_result', { model: r.model, body: answers.body, seats: answers.seats, tow: answers.tow, budget: answers.budget, want: answers.want });
     if (box.getBoundingClientRect().top > window.innerHeight - 120) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
