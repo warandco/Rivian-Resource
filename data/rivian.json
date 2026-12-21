@@ -15,7 +15,19 @@
     "r2.premium": "$53,990",
     "r2.standard_lr": "$48,490",
     "r2.standard": "$44,990",
-    "r2.destination": "$1,495"
+    "r2.destination": "$1,495",
+    "vs.gravity": "$79,900",
+    "vs.escalade_iq": "$129,700",
+    "vs.ev9": "$54,990",
+    "vs.defender_110": "$66,950",
+    "vs.land_cruiser": "$57,880",
+    "vs.defender_130": "$75,950",
+    "vs.gx_overtrail_plus": "$83,460",
+    "vs.g550": "$153,900",
+    "vs.g580": "$163,750",
+    "vs.escalade": "$102,700",
+    "vs.grenadier_fieldmaster": "$79,000",
+    "vs.model_y": "$39,990"
   },
   "availability": {
     "r2.performance": "Delivering now",
