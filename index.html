@@ -117,10 +117,17 @@
     .news-fallback { padding-top: 12px; color: var(--ink-2); }
     .news-fallback a { color: var(--forest); font-weight: 600; }
     @media (max-width: 760px) { .news-item:nth-child(n+6) { display: none; } }
-    .ticker { margin-top: 36px; }
-    .ticker h3 { font: 700 17px 'Overpass', sans-serif; color: var(--forest); margin-bottom: 4px; }
-    .pp-side p { color: #5B615D; font-size: 15px; line-height: 1.5; margin-bottom: 6px; }
-    .pp-side a { color: var(--forest); font-size: 15px; font-weight: 600; text-underline-offset: 3px; }
+    .pp-card { display: block; margin-top: 36px; border: 1px solid rgba(30,59,47,.16); border-radius: 6px; overflow: hidden; background: #FAF9F5; text-decoration: none; color: inherit; transition: border-color .2s, box-shadow .2s; }
+    .pp-card img { display: block; width: 100%; height: auto; background: #10281F; }
+    .pp-body { display: block; padding: 16px 20px 18px; }
+    .pp-title { display: block; font: 700 20px 'Overpass', sans-serif; color: var(--forest); margin-bottom: 4px; }
+    .pp-text { display: block; color: #5B615D; font-size: 15px; line-height: 1.5; }
+    .pp-grid { display: flex; gap: 5px; margin: 12px 0 14px; }
+    .pp-grid i { width: 18px; height: 18px; border-radius: 4px; background: #3DB37F; }
+    .pp-grid i.y { background: #F2C94C; } .pp-grid i.o { background: #F0954A; }
+    .pp-btn { display: inline-block; font: 600 14px 'Schibsted Grotesk', sans-serif; color: var(--letter); background: var(--forest); padding: 9px 14px; border-radius: 4px; }
+    .pp-card:hover { border-color: rgba(30,59,47,.45); box-shadow: 0 6px 18px rgba(30,59,47,.12); }
+    .pp-card:focus-visible { outline: 2px solid var(--trail); outline-offset: 2px; }
 
     /* referral: quiet card, the code is the only emphasis */
     .ref-sign { background: #FAF9F5; border: 1px solid rgba(30,59,47,.16); border-radius: 6px; padding: 20px 22px 18px; }
@@ -181,7 +188,7 @@
       .split aside { display: contents; }
       .split .ref-sign { order: 1; }
       .split .recall { order: 2; margin-top: 0; }
-      .split .ticker { order: 3; margin-top: 0; }
+      .split .pp-card { order: 3; margin-top: 0; }
       .gear { grid-template-columns: 1fr 1fr; gap: 24px; }
     }
     @media (max-width: 760px) {
@@ -268,11 +275,15 @@
               <a id="vinBtn" href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener noreferrer" class="btn btn-forest">Check NHTSA</a>
             </div>
           </div>
-          <div class="ticker pp-side">
-            <h3>Pin Park</h3>
-            <p>A daily map game I made: pin five U.S. parks and landmarks on the map, scored by distance.</p>
-            <a href="https://playpinpark.com/?utm_source=rivianresource&amp;utm_medium=referral&amp;utm_campaign=home_sidebar" target="_blank" rel="noopener">Play today's game</a>
-          </div>
+          <a class="pp-card" href="https://playpinpark.com/?utm_source=rivianresource&amp;utm_medium=referral&amp;utm_campaign=home_sidebar" target="_blank" rel="noopener">
+            <img src="/images/pinpark-map.webp" alt="Map of the United States with pins dropped on three parks" width="640" height="402" loading="lazy">
+            <span class="pp-body">
+              <span class="pp-title">Pin Park</span>
+              <span class="pp-text">Five parks and landmarks a day. How close can you pin them on the map? A free daily game I made.</span>
+              <span class="pp-grid" aria-hidden="true"><i class="g"></i><i class="y"></i><i class="g"></i><i class="o"></i><i class="g"></i></span>
+              <span class="pp-btn"><span id="ppPlay">Play today's puzzle</span> &rarr;</span>
+            </span>
+          </a>
         </aside>
       </div>
     </section>
@@ -417,5 +428,6 @@
   <script src="/shared.js"></script>
   <script src="/nav-init.js"></script>
 
+<script>(function(){var e=document.getElementById('ppPlay');if(!e)return;var d=new Date(),a=new Date(d.getFullYear(),d.getMonth(),d.getDate()),n=Math.round((a-new Date(2026,11,7))/864e5)+1;if(n>0)e.textContent='Play puzzle #'+n;})();</script>
 </body>
 </html>
