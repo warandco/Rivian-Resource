@@ -138,6 +138,7 @@
     <h2>Every buying guide</h2>
     <div class="g-next g-hub">
       <a href="/r1s-buying-guide/"><div class="g-next-title">Which R1S to buy</div><div class="g-next-desc">Trims, battery, wheels and new vs. used.</div></a>
+      <a href="/r1t-buying-guide/"><div class="g-next-title">Which R1T to buy</div><div class="g-next-desc">Towing, payload, bed and gear tunnel.</div></a>
       <a href="/r2-buying-guide/"><div class="g-next-title">Which R2 to buy</div><div class="g-next-desc">Every trim and when it arrives.</div></a>
       <a href="/r1s-vs-competition/"><div class="g-next-title">R1S vs. other SUVs</div><div class="g-next-desc">Defender, Land Cruiser, GX, Scout and more.</div></a>
       <a href="/demo-drive/"><div class="g-next-title">Demo drive checklist</div><div class="g-next-desc">What to test before you order.</div></a>
@@ -308,7 +309,7 @@
     <span class="footer-guides-label">Pages</span>
     <a href="/which-rivian/">Which Rivian?</a>
     <a href="/r2-buying-guide/">R2 Buying Guide</a>
-    <a href="/r1s-buying-guide/">R1S Buying Guide</a><a href="/r1s-vs-competition/">R1S vs. Other SUVs</a>
+    <a href="/r1s-buying-guide/">R1S Buying Guide</a><a href="/r1t-buying-guide/">R1T Buying Guide</a><a href="/r1s-vs-competition/">R1S vs. Other SUVs</a>
     <a href="/how-to-order-rivian/">How to Order</a>
     <a href="/demo-drive/">Demo Drive</a>
     <a href="/delivery/">Delivery Checklist</a>
@@ -342,7 +343,7 @@
       else why.push('Premium is the value trim. Long Range adds the most range (up to 420 miles).');
       if (a.seats === '7') why.push('Heads up: the R1T seats five. If you need six or seven seats, the R1S tows 7,700 lb.');
       if (a.budget === 'low') why.push('A new R1T starts at $79,990. Under $60k means a used R1T, so check Rivian’s pre-owned inventory.');
-      return { model: 'R1T', cfg: 'R1T', guide: '/r1s-buying-guide/#trims', label: 'Read the trim guide (R1T shares R1S trims) →', r1: true, why: why };
+      return { model: 'R1T', cfg: 'R1T', guide: '/r1t-buying-guide/', label: 'Which R1T to buy →', r1: true, why: why };
     }
     if (a.seats === '7' || a.tow === 'mid' || (a.want === 'top' && a.budget !== 'low')) {
       if (a.seats !== '7' && a.tow !== 'mid') why.push('You need five seats, but you want the flagship. The R1S is the bigger, more capable SUV: up to 410 miles of range versus 330, air suspension, and 7,700 lb towing.');
