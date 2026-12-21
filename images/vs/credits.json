@@ -61,5 +61,47 @@
   "page": "https://commons.wikimedia.org/wiki/File:2022_Lexus_LX600_F_Sport,_NYIAS_2022.jpg",
   "artist": "Kevauto",
   "license": "CC BY-SA 4.0"
+ },
+ "lexus-gx": {
+  "src": "Lexus GX (J250)",
+  "file": "File:2024_Lexus_GX_550_Luxury+,_front_12.8.24.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:2024_Lexus_GX_550_Luxury%2B,_front_12.8.24.jpg",
+  "artist": "Kevauto",
+  "license": "CC BY-SA 4.0"
+ },
+ "mercedes-g-class": {
+  "src": "Mercedes-Benz G-Class (W465)",
+  "file": "File:Mercedes-Benz_W463_G_350_BlueTEC_01_(cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_W463_G_350_BlueTEC_01_(cropped).jpg",
+  "artist": "Julian Herzog (Website)",
+  "license": "CC BY 4.0"
+ },
+ "cadillac-escalade": {
+  "src": "Cadillac Escalade (fifth generation)",
+  "file": "File:2026_Cadillac_Escalade_ESV.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:2026_Cadillac_Escalade_ESV.jpg",
+  "artist": "BuickCentury04",
+  "license": "CC BY-SA 4.0"
+ },
+ "ineos-grenadier": {
+  "src": "Ineos Grenadier",
+  "file": "File:Ineos_Grenadier_1X7A7445.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ineos_Grenadier_1X7A7445.jpg",
+  "artist": "Alexander Migl",
+  "license": "CC BY-SA 4.0"
+ },
+ "ford-bronco": {
+  "src": "Ford Bronco (sixth generation)",
+  "file": "File:Ford_Bronco_(6th_generation)_Outer_Banks_1X7A0384.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ford_Bronco_(6th_generation)_Outer_Banks_1X7A0384.jpg",
+  "artist": "Alexander Migl",
+  "license": "CC BY-SA 4.0"
+ },
+ "tesla-model-y": {
+  "src": "Tesla Model Y",
+  "file": "File:Tesla_Model_Y_Premium_(Facelift)_–_f_05052026.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tesla_Model_Y_Premium_(Facelift)_%E2%80%93_f_05052026.jpg",
+  "artist": "© M 93",
+  "license": "CC BY-SA 3.0 de"
  }
 }
