@@ -117,7 +117,7 @@
     .news-fallback { padding-top: 12px; color: var(--ink-2); }
     .news-fallback a { color: var(--forest); font-weight: 600; }
     @media (max-width: 760px) { .news-item:nth-child(n+6) { display: none; } }
-    .pp-card { display: block; margin-top: 36px; border: 1px solid rgba(30,59,47,.16); border-radius: 6px; overflow: hidden; background: #FAF9F5; text-decoration: none; color: inherit; transition: border-color .2s, box-shadow .2s; }
+    .pp-card { display: block; margin-top: 24px; border: 1px solid rgba(30,59,47,.16); border-radius: 6px; overflow: hidden; background: #FAF9F5; text-decoration: none; color: inherit; transition: border-color .2s, box-shadow .2s; }
     .pp-card img { display: block; width: 100%; height: auto; background: #10281F; }
     .pp-body { display: block; padding: 16px 20px 18px; }
     .pp-title { display: block; font: 700 20px 'Overpass', sans-serif; color: var(--forest); margin-bottom: 4px; }
@@ -146,9 +146,9 @@
     .ref-fine { margin-top: 12px; font-size: 13px !important; color: #737873 !important; }
     .ref-fine a { color: var(--forest); }
 
-    .recall { margin-top: 32px; }
-    .recall h2 { font-size: 24px; }
-    .recall p { color: var(--ink-2); font-size: 16px; margin-bottom: 12px; }
+    .recall { margin-top: 24px; background: #FAF9F5; border: 1px solid rgba(30,59,47,.16); border-radius: 6px; padding: 20px 22px; }
+    .recall h2 { font-size: 20px; color: var(--forest); margin-bottom: 6px; }
+    .recall p { color: #5B615D; font-size: 15px; line-height: 1.5; margin-bottom: 12px; }
     .recall-row { display: flex; gap: 10px; flex-wrap: wrap; }
     .vin-input { flex: 1 1 200px; font: 400 16px 'Schibsted Grotesk', sans-serif; padding: 11px 12px; border: 2px solid var(--rule); border-radius: 4px; background: #fff; color: var(--ink); text-transform: uppercase; }
     .vin-input::placeholder { text-transform: none; color: #8a8f88; }
@@ -195,6 +195,7 @@
       .hero { height: calc(min(94vw, 420px) * .75); background-image: url(/images/r1s-bigbear-wide-1100.jpg); background-size: auto min(94vw, 420px); background-position: 48% 100%; }
       .hero h1 { font-size: 28px; }
       .ref-sign { padding: 18px 18px 16px; }
+      .recall { padding: 18px; }
       .ref-sign h2 { font-size: 19px; }
       .hero .wrap { padding-top: 18px; }
       .start { grid-template-columns: 1fr; gap: 30px; padding: 22px 0 36px; }
