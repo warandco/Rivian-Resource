@@ -1192,8 +1192,8 @@
       r2: {
         gen2: [
           { id:'r2-perf',  label:'Performance',  motor:'Dual Motor AWD',   capacity:87.9, range:330, peakKw:217, dc1080:29, rangeNote:'EPA est.' },
-          { id:'r2-prem',  label:'Premium',       motor:'Dual Motor AWD',   capacity:87.9, range:330, peakKw:217, dc1080:29, rangeNote:'EPA est.' },
-          { id:'r2-std',   label:'Standard',      motor:'Single Motor RWD', capacity:87.9, range:345, peakKw:150, rangeNote:'Rivian est., not EPA-rated, avail. 2027' },
+          { id:'r2-rwd',   label:'Premium RWD',   motor:'Single Motor RWD', capacity:87.9, range:345, peakKw:217, dc1080:29, rangeNote:'Rivian est., not EPA-rated' },
+          { id:'r2-prem',  label:'Premium AWD',   motor:'Dual Motor AWD',   capacity:87.9, range:330, peakKw:217, dc1080:29, rangeNote:'avail. 2027' },
         ],
       },
     };
@@ -1232,9 +1232,8 @@
           { id:'20as',  label:'20"', sub:'Bicolor Carbon AS',   factor:1.00, impact:'EPA baseline' },
           { id:'21as',  label:'21"', sub:'Liquid Tungsten AS',  factor:1.00, impact:'Range TBD'    },
         ],
-        'r2-std': [
-          { id:'19as',  label:'19"', sub:'Machined Graphite AS', factor:1.00, impact:'Rivian est. baseline' },
-          { id:'20as',  label:'20"', sub:'Bicolor Carbon AS',    factor:1.00, impact:'Range TBD'            },
+        'r2-rwd': [
+          { id:'20as',  label:'20"', sub:'Standard wheel',       factor:1.00, impact:'Rivian est. baseline' },
         ],
       },
     };
@@ -1329,8 +1328,8 @@
       const wheels = getWheelSet(model, vid);
       const container = document.getElementById('wheelGrid');
       const noteEl = document.getElementById('wheelNote');
-      if (model === 'r2' && vid === 'r2-std') {
-        noteEl.textContent = 'R2 Standard range is Rivian\'s estimate, not EPA-rated. Wheel-specific range figures for the alternate wheel are not yet published.';
+      if (model === 'r2' && vid === 'r2-rwd') {
+        noteEl.textContent = 'R2 Premium RWD range is Rivian\'s preliminary estimate on 20" tires, not EPA-rated. Rivian hasn\'t published its battery size or charging speed, so the calculator uses the dual-motor R2\'s figures.';
       } else if (model === 'r2') {
         noteEl.textContent = 'EPA range tested on the included standard wheel for each trim. Alternate wheel range impact shown where Rivian has published data.';
       } else {

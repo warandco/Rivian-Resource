@@ -327,7 +327,7 @@
   <div class="compare-page">
 
     <div class="disclaimer">
-      Specifications, pricing, charging speeds, and estimated ranges may change over time and can vary based on wheels, tires, options, software updates, and production revisions. Displayed pricing does not include destination fees (R1S: <span data-r="r1.destination">$1,895</span>, R2: <span data-r="r2.destination">$1,495</span>), taxes, registration, premium paint colors, interior upgrades, accessories, or optional equipment. R2 Performance is delivering now; R2 Premium is due late 2026; R2 Standard trims arrive in 2027. R2 fast-charging speed is a tested figure — Rivian doesn't publish a peak rate. R2 Standard range is Rivian's estimated figure, not EPA-rated. Ranges shown for AWD trims are EPA estimates based on standard wheel configurations; actual range varies. Always verify final configuration details directly at Rivian.com before ordering.
+      Specifications, pricing, charging speeds, and estimated ranges may change over time and can vary based on wheels, tires, options, software updates, and production revisions. Displayed pricing does not include destination fees (R1S: <span data-r="r1.destination">$1,895</span>, R2: <span data-r="r2.destination">$1,495</span>), taxes, registration, premium paint colors, interior upgrades, accessories, or optional equipment. R2 Performance is delivering now and the R2 Premium RWD is ordering now; the Premium AWD and Standard arrive in 2027. R2 fast-charging speed is a tested figure; Rivian doesn't publish a peak rate. R2 Premium RWD range is Rivian's preliminary estimate, not EPA-rated. Ranges shown for AWD trims are EPA estimates based on standard wheel configurations; actual range varies. Always verify final configuration details directly at Rivian.com before ordering.
     </div>
 
     <!-- BUILDERS -->
@@ -397,8 +397,8 @@
             <div class="builder-label">Trim</div>
             <select class="builder-select" id="r2Trim" onchange="onTrimChange()">
               <option value="performance" selected>Performance — 656 hp, <span data-r="r2.performance">$57,990</span>, Delivering now</option>
-              <option value="premium">Premium — 450 hp, <span data-r="r2.premium">$53,990</span>, Late 2026</option>
-              <option value="standard">Standard Long Range — 350 hp, <span data-r="r2.standard_lr">$48,490</span>, 2027 (RWD)</option>
+              <option value="premium_rwd">Premium RWD — 365 hp, <span data-r="r2.premium_rwd">$51,990</span>, Ordering now</option>
+              <option value="premium">Premium AWD — 450 hp, <span data-r="r2.premium">$54,990</span>, 2027</option>
             </select>
           </div>
 
@@ -694,9 +694,9 @@
   };
 
   // ── R2 SPECS ─────────────────────────────
-  // Sources: Rivian.com May 2026 release
-  // Standard: Single-motor RWD, 350 hp, 5.9s, 345 mi est. (not EPA), $48,490, avail 2027
-  // Premium:  Dual-motor AWD,   450 hp, 4.6s, 330 mi EPA,            $53,990, avail Late 2026
+  // Sources: Rivian.com, Dec 15, 2026 (R2 Premium RWD launch)
+  // Premium RWD: Single-motor RWD, 365 hp, 5.6s, 345 mi est. (not EPA, 20" tires), $51,990, ordering now
+  // Premium AWD: Dual-motor AWD,   450 hp, 4.6s, 330 mi,                          $54,990, 2027
   // Performance: Dual-motor AWD, 656 hp, 3.6s, 330 mi EPA,           $57,990, avail Spring 2026
 
   const R2_SPECS = {
@@ -715,7 +715,7 @@
       availability: 'Delivering now',
     },
     premium: {
-      hp: 450, torque: 537, zero60: 4.6, price: 53990,
+      hp: 450, torque: 537, zero60: 4.6, price: 54990,
       drivetrain: 'Dual Motor AWD',
       battery: '~87.9 kWh',
       charge: '~190 kW peak (tested)',
@@ -726,21 +726,20 @@
       altRangeLabel: 'EPA range not yet published',
       suspension: 'Fixed suspension',
       towing: '4,400 lb (tow pkg req.)',
-      availability: 'Late 2026',
+      availability: '2027',
     },
-    standard: {
-      hp: 350, torque: 355, zero60: 5.9, price: 48490,
+    premium_rwd: {
+      hp: 365, torque: 344, zero60: 5.6, price: 51990,
       drivetrain: 'Single Motor RWD',
-      battery: '~87.9 kWh est.',
-      charge: '~150 kW est.',
+      battery: 'Not published',
+      charge: 'Not published',
       isRWD: true,
-      // Wheels: std=19" Machined Graphite AS (incl, 345 mi est.), alt=20" Bicolor Carbon (+$1k)
       stdRange: 345, altRange: null,
       stdRangeLabel: '345 mi est. (not EPA-rated)',
       altRangeLabel: 'Range not yet published',
       suspension: 'Fixed suspension',
-      towing: 'Up to 4,400 lb (with Tow Package, confirm)',
-      availability: '2027',
+      towing: '3,500 lb',
+      availability: 'Ordering now',
     },
   };
 
@@ -842,18 +841,17 @@
         <option value="alt">20" Black Sand All-Terrain +$1,000, 314 mi EPA</option>`;
       noteEl.textContent = 'Tow hooks standard. Towing 4,400 lb requires optional tow package (~$950). Launch Package (limited time) includes tow package, Autonomy+, and Launch Green paint option.';
     } else if (trim === 'premium') {
-      subEl.textContent = 'Late 2026, Dual Motor AWD, ~87.9 kWh';
+      subEl.textContent = '2027, Dual Motor AWD, ~87.9 kWh';
       wheelSel.innerHTML = `
         <option value="std" selected>20" Bicolor Carbon All-Season (included, 330 mi EPA)</option>
         <option value="alt">21" Liquid Tungsten All-Season +$2,000, EPA range not yet published</option>`;
       noteEl.textContent = 'Tow hooks standard. Towing 4,400 lb requires optional tow package (~$950). EPA range on 21" wheel upgrade not yet published by Rivian.';
     } else {
-      // standard RWD
-      subEl.textContent = '2027, Single Motor RWD, ~87.9 kWh est.';
+      // premium RWD
+      subEl.textContent = 'Ordering now, Single Motor RWD';
       wheelSel.innerHTML = `
-        <option value="std" selected>19" Machined Graphite All-Season (included, 345 mi est.)</option>
-        <option value="alt">20" Bicolor Carbon All-Season +$1,000, Range not yet published</option>`;
-      noteEl.textContent = 'R2 Standard Long Range (RWD) arrives in 2027 at $48,490; a base Standard RWD ($44,990) and Standard AWD Long Range ($51,990) follow. Range of 345 mi is Rivian\'s estimate, not yet EPA-rated. Rated to tow 3,500 lb.';
+        <option value="std" selected>20" wheels (included, 345 mi est.)</option>`;
+      noteEl.textContent = 'Rivian added the Premium RWD on Dec. 15, 2026. Range of 345 mi is Rivian\'s preliminary estimate on 20" tires, not an EPA rating. Rated to tow 3,500 lb. The Premium AWD ($54,990) and the Standard ($44,990) arrive in 2027.';
     }
     updateComparison();
   }
