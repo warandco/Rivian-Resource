@@ -71,7 +71,14 @@
     .stops li.hot .n { color: var(--trail); }
     .stops .pop { font: 700 13px 'Schibsted Grotesk', sans-serif; color: #9A6A1E; margin-left: 8px; }
     .stops .also { margin-top: 14px; font-size: 15px; color: var(--ink-2); }
-    .stops .also a { color: var(--forest); font-weight: 600; text-underline-offset: 3px; margin-left: 10px; }
+    .stops .also { margin-bottom: 10px; }
+    .shortcuts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .shortcuts a { display: block; background: #FAF9F5; border: 1px solid rgba(30,59,47,.16); border-radius: 6px; padding: 14px 16px; text-decoration: none; transition: border-color .2s; }
+    .shortcuts a:hover { border-color: rgba(30,59,47,.5); }
+    .shortcuts a:focus-visible { outline: 2px solid var(--trail); outline-offset: 2px; }
+    .shortcuts .t { display: block; font: 700 16px 'Overpass', sans-serif; color: var(--forest); }
+    .shortcuts .d { display: block; font-size: 14px; color: #5B615D; margin-top: 2px; line-height: 1.4; }
+    @media (max-width: 700px) { .shortcuts { grid-template-columns: 1fr; gap: 8px; } }
     /* Desktop: the five stops as a road */
     @media (min-width: 761px) {
       .start { grid-template-columns: 1fr; gap: 26px; padding: 40px 0 46px; }
@@ -235,8 +242,12 @@
         <li class="hot"><a href="/delivery/"><span class="n">4</span><span><span class="t">Delivery day<span class="pop">Most shared</span></span><span class="d">43 checks before you sign for it</span></span><i class="chev" aria-hidden="true"></i></a></li>
         <li><a href="/first-week/"><span class="n">5</span><span><span class="t">First week</span><span class="d">Setup steps and what to buy first</span></span><i class="chev" aria-hidden="true"></i></a></li>
       </ol>
-      <p class="also">Already know the model?<a href="/r1s-buying-guide/">R1S guide</a><a href="/r2-buying-guide/">R2 guide</a></p>
-      <p class="also" style="margin-top:6px">Comparing brands?<a href="/r1s-vs-competition/">R1S vs. other SUVs</a></p>
+      <p class="also">Already know what you want? Skip ahead.</p>
+      <div class="shortcuts">
+        <a href="/r1s-buying-guide/"><span class="t">R1S buying guide</span><span class="d">Premium, Performance or Quad, and which battery</span></a>
+        <a href="/r2-buying-guide/"><span class="t">R2 buying guide</span><span class="d">Standard, Premium or Performance</span></a>
+        <a href="/r1s-vs-competition/"><span class="t">R1S vs. other SUVs</span><span class="d">Defender, Land Cruiser, Lexus GX and more</span></a>
+      </div>
     </nav>
   </div>
 
