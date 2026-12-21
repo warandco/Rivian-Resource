@@ -120,22 +120,22 @@
     .ticker { margin-top: 36px; }
     .ticker h3 { font: 700 17px 'Overpass', sans-serif; color: var(--forest); margin-bottom: 4px; }
 
-    /* referral: a small trail sign of its own */
-    .ref-sign { background: var(--sign); color: var(--letter); border-radius: 6px; padding: 24px 24px 22px;
-      box-shadow: inset 0 0 0 3px var(--sign-edge), inset 0 0 0 7px var(--sign), inset 0 0 0 9px rgba(241,230,207,.3); }
-    .ref-sign h2 { color: var(--letter); font-size: 26px; }
-    .ref-sign p { color: #DEDAD1; font-size: 16px; }
-    .ref-code { display: block; font: 800 30px/1.1 'Overpass', sans-serif; letter-spacing: .03em; margin: 14px 0 16px; color: #fff; }
-    .ref-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    /* referral: quiet card, the code is the only emphasis */
+    .ref-sign { background: #FAF9F5; border: 1px solid rgba(30,59,47,.16); border-radius: 6px; padding: 20px 22px 18px; }
+    .ref-sign h2 { color: var(--forest); font-size: 20px; margin-bottom: 6px; }
+    .ref-sign p { color: #5B615D; font-size: 15px; line-height: 1.5; }
+    .ref-code { display: inline-block; font: 700 17px/1 'Overpass', sans-serif; letter-spacing: .06em; color: var(--forest); margin: 14px 0; padding: 9px 12px 7px; border: 1px dashed rgba(30,59,47,.4); border-radius: 4px; background: var(--stone); }
+    .ref-actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .btn { display: inline-flex; align-items: center; justify-content: center; font: 600 15px 'Schibsted Grotesk', sans-serif; padding: 12px 18px; border-radius: 4px; text-decoration: none; cursor: pointer; border: 2px solid transparent; }
-    .btn-letter { background: var(--letter); color: var(--sign); }
-    .btn-letter:hover { background: #fff; }
-    .btn-ghost-letter { background: transparent; color: var(--letter); border-color: rgba(241,230,207,.6); }
-    .btn-ghost-letter:hover { border-color: var(--letter); }
+    .ref-actions .btn { font-size: 14px; padding: 8px 14px; border-width: 1px; }
+    .btn-letter { background: transparent; color: var(--forest); border-color: rgba(30,59,47,.5); }
+    .btn-letter:hover { background: var(--forest); color: var(--letter); }
+    .btn-ghost-letter { background: transparent; color: var(--forest); border-color: transparent; text-decoration: underline; text-underline-offset: 3px; }
+    .btn-ghost-letter:hover { color: var(--forest-2); }
     .btn-forest { background: var(--forest); color: var(--letter); }
     .btn-forest:hover { background: var(--forest-2); }
-    .ref-fine { margin-top: 14px; font-size: 14px !important; }
-    .ref-fine a { color: var(--letter); }
+    .ref-fine { margin-top: 12px; font-size: 13px !important; color: #737873 !important; }
+    .ref-fine a { color: var(--forest); }
 
     .recall { margin-top: 32px; }
     .recall h2 { font-size: 24px; }
@@ -177,17 +177,16 @@
     @media (max-width: 860px) {
       .split, .offtrail { grid-template-columns: 1fr; gap: 40px; }
       .split aside { display: contents; }
-      .split .ref-sign { order: -2; }
-      .split .recall { order: -1; }
-      .split .ticker { order: 1; margin-top: 0; }
+      .split .ref-sign { order: 1; }
+      .split .recall { order: 2; margin-top: 0; }
+      .split .ticker { order: 3; margin-top: 0; }
       .gear { grid-template-columns: 1fr 1fr; gap: 24px; }
     }
     @media (max-width: 760px) {
       .hero { height: calc(min(94vw, 420px) * .75); background-image: url(/images/r1s-bigbear-wide-1100.jpg); background-size: auto min(94vw, 420px); background-position: 48% 100%; }
       .hero h1 { font-size: 28px; }
-      .ref-sign { padding: 20px 18px 18px; }
-      .ref-sign h2 { font-size: 22px; }
-      .ref-sign p { font-size: 15px; }
+      .ref-sign { padding: 18px 18px 16px; }
+      .ref-sign h2 { font-size: 19px; }
       .hero .wrap { padding-top: 18px; }
       .start { grid-template-columns: 1fr; gap: 30px; padding: 22px 0 36px; }
       .start > div:first-child, .start > .stops { grid-column: 1; grid-row: auto; padding-top: 0; }
@@ -285,7 +284,7 @@
         <h2>Gear that earned its spot</h2>
         <p class="lede">Bought for my R1S. Full reviews are on the Accessories page.</p>
         <div class="gear">
-          <a class="item" href="https://link.amazon/B0f0oetyV" target="_blank" rel="noopener noreferrer sponsored">
+          <a class="item" href="https://www.amazon.com/s?k=Samsung+T7+Shield+1TB&amp;tag=rrh07-20" target="_blank" rel="noopener noreferrer sponsored">
             <img src="/images/shield.jpg" alt="Samsung T7 Shield SSD" loading="lazy">
             <div class="name">Samsung T7 Shield 1TB</div>
             <div class="why">The Gear Guard drive. Handles a hot parked cabin, works in the R1 and R2.</div>
