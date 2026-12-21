@@ -39,7 +39,8 @@ fetch('/nav.html')
     const path = window.location.pathname;
     document.querySelectorAll('.nav-links a').forEach(a => {
       const href = a.getAttribute('href');
-      if (href === '/' ? path === '/' : path.startsWith(href)) a.classList.add('active');
+      const match = (a.dataset.match || href).split(' ');
+      if (href === '/' ? path === '/' : match.some(m => path.startsWith(m))) a.classList.add('active');
     });
     const btn     = document.getElementById('navHamburger');
     const links   = document.getElementById('navLinks');
