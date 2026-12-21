@@ -23,14 +23,15 @@
   "r2.standard_lr": "$48,490",
   "vs.defender_110": "$66,950",
   "vs.defender_130": "$75,950",
-  "vs.escalade": "$102,700",
   "vs.escalade_iq": "$129,700",
   "vs.ev9": "$54,990",
-  "vs.g550": "$153,900",
-  "vs.g580": "$163,750",
   "vs.gravity": "$79,900",
   "vs.grenadier_fieldmaster": "$79,000",
   "vs.gx_overtrail_plus": "$83,460",
   "vs.land_cruiser": "$57,880",
-  "vs.model_y": "$39,990"
+  "vs.model_y": "$39,990",
+  "vs.yukon_at4": "$76,600",
+  "vs.yukon_at4u": "$97,900",
+  "vs.yukonxl_at4": "$79,600",
+  "vs.yukonxl_at4u": "$100,900"
 }
