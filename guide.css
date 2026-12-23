@@ -227,3 +227,7 @@ footer { max-width: 780px; margin: 0 auto; padding: 20px 16px 40px; font-size: 1
   .g-cta-bar .g-btn-primary, .g-cta-bar .g-btn:first-child { background: var(--letter, #F1EEE6) !important; color: var(--sign, #34383A) !important; border-color: var(--letter, #F1EEE6) !important; }
   .g-cta-bar .g-btn-ghost, .g-cta-bar .g-btn + .g-btn, .g-cta-bar button.g-btn { background: transparent !important; color: var(--letter, #F1EEE6) !important; border: 1.5px solid rgba(241,238,230,.55) !important; }
 }
+.g-picks { list-style: none; margin: 6px 0 0; padding: 0; }
+.g-picks li { font-size: 15px; line-height: 1.5; color: var(--text); padding: 9px 0; border-top: 1px solid #E4E6E1; }
+.g-picks li:first-child { border-top: 0; padding-top: 2px; }
+.g-picks strong { color: var(--green-dark); }
