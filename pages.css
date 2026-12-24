@@ -88,7 +88,7 @@
   .model-btn.selected *, .vehicle-btn.selected *, .charger-btn.selected *, .wheel-btn.selected * { color: var(--letter, #F1EEE6) !important; }
   .model-btn.selected [class*="-sub"], .model-btn.selected [class*="-desc"], .vehicle-btn.selected [class*="-drive"], .charger-btn.selected [class*="-speed"], .wheel-btn.selected [class*="-label"] { color: #C9D4CC !important; }
   .vehicle-btn-pack, .wheel-btn-impact { border-radius: 2px !important; }
-  .vehicle-btn.selected .vehicle-btn-pack, .wheel-btn.selected .wheel-btn-impact { background: rgba(241,230,207,.14) !important; color: #E9B65C !important; }
+  .vehicle-btn.selected .vehicle-btn-pack, .wheel-btn.selected .wheel-btn-impact { background: rgba(241,230,207,.14) !important; color: #F6D190 !important; }
   .charger-icon { border-radius: 4px !important; }
   .charger-btn.selected .charger-icon { background: rgba(241,230,207,.12) !important; }
   .charger-btn.selected .charger-icon svg { stroke: #E9B65C !important; }
@@ -102,3 +102,5 @@
   .jump-nav a { border-radius: 4px !important; background: #fff !important; border: 1.5px solid #B9BFB6 !important; color: var(--ink, #20231F) !important; }
   .jump-nav a.active { background: var(--forest, #1E3B2F) !important; border-color: var(--forest, #1E3B2F) !important; color: var(--letter, #F1EEE6) !important; }
 }
+
+  .result-tile.primary .result-tile-label { color: #D5DED7 !important; }

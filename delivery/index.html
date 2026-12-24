@@ -24,7 +24,7 @@
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=4">
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"aabd2c264abb41589ccfd2223c79ae42"}'></script>
   <link rel="preload" href="/fonts/overpass-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/shared.css?v=8">
+  <link rel="stylesheet" href="/shared.css?v=9">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -228,7 +228,7 @@
     }
     .model-btn:hover { border-color: var(--green); color: var(--green); }
     .model-btn.active { background: var(--green); border-color: var(--green); color: #fff; }
-    .model-ct { font-size: 11px; font-weight: 700; opacity: .8; margin-left: 5px; }
+    .model-ct { font-size: 11px; font-weight: 700; margin-left: 5px; }
     .model-btn.active .model-ct { color: rgba(255,255,255,.8); }
     .model-hint {
       font-size: 11.5px;
@@ -688,6 +688,9 @@
       .issues-box.visible { display: block !important; background: #fff; border: 1px solid #999; break-inside: avoid; }
       .issues-box h3 { color: #000; }
     }
+      .check-box:focus-visible { outline: 3px solid var(--trail, #C98B2B); outline-offset: 2px; }
+    .owner-note p a { text-decoration: underline !important; text-underline-offset: 2px; }
+      .model-btn:not(.active) .model-ct { color: #5F645D !important; }
   </style>
   <link rel="stylesheet" href="/sheet.css?v=3">
 </head>
@@ -1723,5 +1726,6 @@
 <script>if(location.hash==='#prepDetails'){var pd=document.getElementById('prepDetails');if(pd)pd.open=true;}</script>
 <script src="/nav-init.js"></script>
 <script src="/journey.js" defer></script>
+<script src="/checklist-a11y.js" defer></script>
 </body>
 </html>

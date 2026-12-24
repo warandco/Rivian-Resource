@@ -22,7 +22,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=4">
 <link rel="preload" href="/fonts/overpass-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/shared.css?v=8">
+  <link rel="stylesheet" href="/shared.css?v=9">
 
 
   <style>
@@ -86,7 +86,7 @@
       margin-bottom: 0;
     }
 
-    .builder-label {
+    .builder-label { display: block;
       font-size: 11px;
       font-weight: 700;
       color: var(--text-dim);
@@ -304,7 +304,7 @@
     }
 
   </style>
-  <link rel="stylesheet" href="/pages.css?v=5">
+  <link rel="stylesheet" href="/pages.css?v=7">
 </head>
 
 <body>
@@ -343,7 +343,7 @@
         <div class="builder-content">
 
           <div class="builder-group">
-            <div class="builder-label">Drive System</div>
+            <label class="builder-label" for="r1sDrive">Drive System</label>
             <select class="builder-select" id="r1sDrive" onchange="onDriveChange()">
               <option value="dual" selected>Premium — Dual Motor</option>
               <option value="tri">Performance — Tri Motor</option>
@@ -352,7 +352,7 @@
           </div>
 
           <div class="builder-group">
-            <div class="builder-label">Battery Pack</div>
+            <label class="builder-label" for="r1sBattery">Battery Pack</label>
             <select class="builder-select" id="r1sBattery" onchange="updateComparison()">
               <option value="large">Standard — 108.5 kWh, 329 mi</option>
               <option value="max" selected>Long Range — ~140 kWh, 410 mi (+<span data-r="r1.long_range_add">$7,000</span>)</option>
@@ -360,7 +360,7 @@
           </div>
 
           <div class="builder-group" id="perfGroup">
-            <div class="builder-label">Power Upgrade <span style="font-size:10px;color:var(--text-dim);">+<span data-r="r1.power_upgrade">$5,000</span>, Premium only</span></div>
+            <label class="builder-label" for="r1sPerformance">Power Upgrade <span style="font-size:10px;color:var(--text-dim);">+<span data-r="r1.power_upgrade">$5,000</span>, Premium only</span></label>
             <select class="builder-select" id="r1sPerformance" onchange="updateComparison()">
               <option value="standard">Standard Output — 533 hp, 4.5s 0-60</option>
               <option value="performance" selected>Power Upgrade — 665 hp, 3.4s 0-60</option>
@@ -368,7 +368,7 @@
           </div>
 
           <div class="builder-group">
-            <div class="builder-label">Wheels</div>
+            <label class="builder-label" for="r1sWheels">Wheels</label>
             <select class="builder-select" id="r1sWheels" onchange="updateComparison()">
               <option value="std" selected>22" Sport Bright (included, EPA baseline)</option>
               <option value="22range">22" Range +$1,000</option>
@@ -394,7 +394,7 @@
         <div class="builder-content">
 
           <div class="builder-group">
-            <div class="builder-label">Trim</div>
+            <label class="builder-label" for="r2Trim">Trim</label>
             <select class="builder-select" id="r2Trim" onchange="onTrimChange()">
               <option value="performance" selected>Performance — 656 hp, <span data-r="r2.performance">$57,990</span>, Delivering now</option>
               <option value="premium_rwd">Premium RWD — 365 hp, <span data-r="r2.premium_rwd">$51,990</span>, Ordering now</option>
@@ -403,7 +403,7 @@
           </div>
 
           <div class="builder-group">
-            <div class="builder-label">Wheels</div>
+            <label class="builder-label" for="r2Wheels">Wheels</label>
             <select class="builder-select" id="r2Wheels" onchange="updateComparison()">
               <option value="std" selected>21" Liquid Tungsten All-Season (included, 330 mi EPA)</option>
               <option value="alt">20" Black Sand All-Terrain +$1,000, 314 mi EPA</option>

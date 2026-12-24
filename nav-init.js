@@ -36,6 +36,9 @@ fetch('/nav.html')
   .then(r => r.text())
   .then(html => {
     document.getElementById('site-nav').innerHTML = html;
+    var mc = document.getElementById('main-content') || document.querySelector('main') || document.querySelector('header:not(.top-nav)') || document.getElementById('site-nav').nextElementSibling;
+    if (mc && !mc.id) mc.id = 'main-content';
+    if (mc && !mc.hasAttribute('tabindex')) mc.setAttribute('tabindex', '-1');
     const path = window.location.pathname;
     document.querySelectorAll('.nav-links a').forEach(a => {
       const href = a.getAttribute('href');

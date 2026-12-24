@@ -30,7 +30,7 @@
   --border-hover: #B9BEB6;
   --text: #20231F;
   --text-muted: #4A5049;
-  --text-dim: #6B7069;
+  --text-dim: #5F645D;
   --radius: 8px;
   --radius-sm: 5px;
 }
@@ -420,3 +420,7 @@ footer img { width: 80px; opacity: 0.3; display: block; margin: 0 auto 12px; }
   .page-header .stat-pill strong { color: var(--ink, #20231F) !important; }
   .page-header .affiliate-note, .page-header small { color: var(--ink-2, #4A5049) !important; }
 }
+
+.skip-link { position: absolute; left: 12px; top: -60px; z-index: 1000; background: var(--forest, #1E3B2F); color: #fff; padding: 10px 14px; border-radius: 4px; font-weight: 700; text-decoration: none; }
+.skip-link:focus { top: 12px; }
+#main-content:focus { outline: none; }

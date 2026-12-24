@@ -231,3 +231,5 @@ footer { max-width: 780px; margin: 0 auto; padding: 20px 16px 40px; font-size: 1
 .g-picks li { font-size: 15px; line-height: 1.5; color: var(--text); padding: 9px 0; border-top: 1px solid #E4E6E1; }
 .g-picks li:first-child { border-top: 0; padding-top: 2px; }
 .g-picks strong { color: var(--green-dark); }
+
+.g-offers-label, .g-rev-tag.neg { color: #85590F !important; }

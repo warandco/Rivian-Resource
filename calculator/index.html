@@ -23,7 +23,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=4">
 <link rel="preload" href="/fonts/overpass-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/shared.css?v=8">
+  <link rel="stylesheet" href="/shared.css?v=9">
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aabd2c264abb41589ccfd2223c79ae42"}'></script>
 
   <style>
@@ -686,9 +686,9 @@
     .calc-result-divider { height: 1px; background: var(--border); margin: 6px 0; }
     .calc-result-note { font-size: 12px; color: var(--text-muted); line-height: 1.55; padding-top: 8px; border-top: 1px solid var(--border); margin-top: 4px; }
 
-  </style>
+    </style>
 
-  <link rel="stylesheet" href="/pages.css?v=5">
+  <link rel="stylesheet" href="/pages.css?v=7">
 </head>
 <body>
 
@@ -730,7 +730,7 @@
             <div class="calc-inputs">
 
               <div class="calc-field">
-                <label class="calc-label">Miles driven per month</label>
+                <label class="calc-label" for="miles">Miles driven per month</label>
                 <div class="calc-input-wrap">
                   <input type="number" id="miles" value="1200" min="0" max="5000" class="calc-input" oninput="calcCost()">
                   <span class="calc-unit">mi</span>
@@ -738,7 +738,7 @@
               </div>
 
               <div class="calc-field">
-                <label class="calc-label">Vehicle</label>
+                <label class="calc-label" for="costVehicle">Vehicle</label>
                 <div class="calc-select-wrap">
                   <select id="costVehicle" class="calc-input calc-select" onchange="updateBatteryOptions()">
                     <option value="r1" selected>R1S / R1T</option>
@@ -748,7 +748,7 @@
               </div>
 
               <div class="calc-field">
-                <label class="calc-label">Configuration</label>
+                <label class="calc-label" for="battery">Configuration</label>
                 <div class="calc-select-wrap">
                   <select id="battery" class="calc-input calc-select" onchange="calcCost()">
                     <option value="2.5" selected>Dual Motor, 21–22" wheels — 40 kWh/100 mi</option>
@@ -760,7 +760,7 @@
               </div>
 
               <div class="calc-field">
-                <label class="calc-label">Home electricity rate</label>
+                <label class="calc-label" for="electricRate">Home electricity rate</label>
                 <div class="calc-input-wrap">
                   <span class="calc-unit calc-unit-left">$</span>
                   <input type="number" id="electricRate" value="0.18" min="0.05" max="0.60" step="0.01" class="calc-input calc-input-prefix" oninput="calcCost()">
@@ -770,7 +770,7 @@
               </div>
 
               <div class="calc-field">
-                <label class="calc-label">Comparison vehicle fuel economy</label>
+                <label class="calc-label" for="mpg">Comparison vehicle fuel economy</label>
                 <div class="calc-input-wrap">
                   <input type="number" id="mpg" value="28" min="10" max="60" class="calc-input" oninput="calcCost()">
                   <span class="calc-unit">MPG</span>
@@ -779,7 +779,7 @@
               </div>
 
               <div class="calc-field">
-                <label class="calc-label">Current gas price</label>
+                <label class="calc-label" for="gasPrice">Current gas price</label>
                 <div class="calc-input-wrap">
                   <span class="calc-unit calc-unit-left">$</span>
                   <input type="number" id="gasPrice" value="" min="2.00" max="8.00" step="0.01" class="calc-input calc-input-prefix" oninput="calcCost()">
@@ -925,7 +925,7 @@
               </div>
               <div class="slider-track">
                 <div class="slider-fill" id="startFill" style="width:20%"></div>
-                <input type="range" id="startSlider" min="1" max="99" value="20" step="1" oninput="updateCalc()">
+                <input type="range" id="startSlider" aria-label="Starting charge percent" min="1" max="99" value="20" step="1" oninput="updateCalc()">
               </div>
               <div class="slider-hints"><span>1%</span><span>50%</span><span>99%</span></div>
             </div>
@@ -937,7 +937,7 @@
               </div>
               <div class="slider-track">
                 <div class="slider-fill" id="endFill" style="width:80%"></div>
-                <input type="range" id="endSlider" min="2" max="100" value="80" step="1" oninput="updateCalc()">
+                <input type="range" id="endSlider" aria-label="Target charge percent" min="2" max="100" value="80" step="1" oninput="updateCalc()">
               </div>
               <div class="slider-hints"><span>2%</span><span>50%</span><span>100%</span></div>
             </div>
