@@ -22,12 +22,14 @@
       <a href="/first-week/">First Week</a>
       <a href="/accessories/">Accessories</a>
       <a href="/rivian-referral-code/">Referral Code</a>
+      <a class="nav-pp-m" href="https://playpinpark.com/?utm_source=rivianresource&amp;utm_medium=referral&amp;utm_campaign=mobile_nav" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Play today&rsquo;s Pin Park</a>
     </div>
   </div>
 </nav>
 <style>
   .nav-links a.nav-pp { display: inline-flex; align-items: center; gap: 5px; }
   .nav-links a.nav-pp svg { flex-shrink: 0; }
+  .nav-links a.nav-pp-m { display: none; }
   @media (min-width: 781px) {
     .nav-hamburger { display: none; }
     .nav-links { gap: 24px; }
@@ -85,5 +87,8 @@
     }
     .nav-links a:last-child { border-bottom: none; }
     .nav-links a.active { color: var(--green, #1D9E75); }
+    .nav-links a.nav-pp-m { display: inline-flex; align-items: center; gap: 7px; width: auto; margin-top: 14px; padding: 8px 4px; font-size: 13.5px; font-weight: 500; border-bottom: none; }
+    .top-nav .nav-links a.nav-pp-m { color: rgba(241,230,207,.68); }
+    .top-nav .nav-links a.nav-pp-m svg { fill: var(--trail); }
   }
 </style>
