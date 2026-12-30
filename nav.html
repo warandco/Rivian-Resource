@@ -22,6 +22,7 @@
       <a href="/first-week/">First Week</a>
       <a href="/accessories/">Accessories</a>
       <a href="/rivian-referral-code/">Referral Code</a>
+      <a class="nav-pp-d" href="https://playpinpark.com/?utm_source=rivianresource&amp;utm_medium=referral&amp;utm_campaign=desktop_nav" target="_blank" rel="noopener" aria-label="Play today&rsquo;s Pin Park (opens in a new tab)"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Pin Park</a>
       <a class="nav-pp-m" href="https://playpinpark.com/?utm_source=rivianresource&amp;utm_medium=referral&amp;utm_campaign=mobile_nav" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Play today&rsquo;s Pin Park</a>
     </div>
   </div>
@@ -29,7 +30,16 @@
 <style>
   .nav-links a.nav-pp { display: inline-flex; align-items: center; gap: 5px; }
   .nav-links a.nav-pp svg { flex-shrink: 0; }
-  .nav-links a.nav-pp-m { display: none; }
+  .nav-links a.nav-pp-m, .nav-links a.nav-pp-d { display: none; }
+  @media (min-width: 781px) {
+    .nav-links a.nav-pp-d { display: inline-flex; align-items: center; gap: 6px; padding-left: 20px; border-left: 1px solid rgba(241,230,207,.25); font-size: 14px; font-weight: 500; }
+    .top-nav .nav-links a.nav-pp-d { color: rgba(241,230,207,.68); }
+    .top-nav .nav-links a.nav-pp-d:hover { color: #fff; }
+    .top-nav .nav-links a.nav-pp-d svg { fill: var(--trail); }
+  }
+  @media (max-width: 960px) and (min-width: 781px) {
+    .nav-links a.nav-pp-d { padding-left: 14px; font-size: 13px; }
+  }
   @media (min-width: 781px) {
     .nav-hamburger { display: none; }
     .nav-links { gap: 24px; }
