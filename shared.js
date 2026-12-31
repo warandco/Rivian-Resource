@@ -14,9 +14,9 @@ function stripCopyCode() {
   });
 }
 
-/* Image / right-click protection — does NOT block Ctrl+C */
-document.addEventListener('contextmenu', e => e.preventDefault());
+/* Image protection: right-click is blocked on images only */
+document.addEventListener('contextmenu', e => { if (e.target.closest('img, picture')) e.preventDefault(); });
 document.addEventListener('dragstart', e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
 document.addEventListener('keydown', e => {
-  if ((e.ctrlKey || e.metaKey) && ['u', 's', 'x'].includes(e.key.toLowerCase())) e.preventDefault();
+  if ((e.ctrlKey || e.metaKey) && ['u', 's'].includes(e.key.toLowerCase())) e.preventDefault();
 });
