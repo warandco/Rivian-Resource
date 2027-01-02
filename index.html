@@ -39,82 +39,71 @@
       --ink-2: #4A5049;
       --rule: #D9DCD6;
       --trail: #C98B2B;
+      --trail-lit: #E3AE55; /* trail amber lettering on forest */
       /* kept for the shared nav and footer */
       --green: #2E6B4F; --green-dark: #1E3B2F; --text: #20231F; --text-dim: #6b7069; --border: #D9DCD6;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body { font: 17px/1.6 'Schibsted Grotesk', system-ui, sans-serif; background: var(--stone); color: var(--ink); }
     a { color: inherit; }
+    ::selection { background: var(--trail); color: var(--ink); }
     :focus-visible { outline: 3px solid var(--trail); outline-offset: 2px; }
     .wrap { width: 90%; max-width: 1160px; margin: 0 auto; }
     /* Hero: the photo carries it */
-    .hero { position: relative; height: clamp(380px, 40vw, 540px); background: #2a3b30 url(/images/r1s-bigbear-wide.jpg) center bottom / cover no-repeat; color: #fff; }
+    .hero { position: relative; overflow: hidden; height: clamp(380px, 38vw, 540px); background: #2a3b30; color: #fff; }
+    .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
     .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,22,18,.62) 0%, rgba(14,22,18,.25) 26%, rgba(14,22,18,0) 44%); }
     .hero .wrap { position: relative; z-index: 1; padding-top: clamp(28px, 4vw, 52px); }
-    .hero h1 { font: 700 clamp(32px, 4.4vw, 58px)/1.04 'Overpass', sans-serif; letter-spacing: -.015em; max-width: 13em; text-wrap: balance; text-shadow: 0 1px 18px rgba(0,0,0,.25); }
-    /* Start here: intro + the five stops */
-    .start { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 64px; padding: 44px 0 52px; align-items: start; }
-    .start > div:first-child { padding-top: 44px; }
-    .lede { font-size: 19px; line-height: 1.55; color: var(--ink-2); margin-bottom: 20px; max-width: 30em; }
-    .btn-forest { display: inline-block; background: var(--forest); color: var(--letter); font: 700 16px/1 'Schibsted Grotesk', sans-serif; padding: 15px 20px; border-radius: 3px; text-decoration: none; }
-    .btn-forest:hover { background: #2A4B3D; }
-    .stops h2 { font: 700 24px/1.2 'Overpass', sans-serif; color: var(--ink); margin-bottom: 10px; }
-    .stops ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
-    .stops li a { display: grid; grid-template-columns: 30px 1fr 14px; gap: 14px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--rule); text-decoration: none; color: var(--ink); }
-    .stops .n { font: 700 15px 'Overpass', sans-serif; color: var(--ink-2); font-variant-numeric: tabular-nums; }
-    .stops .t { display: block; font: 700 19px/1.25 'Overpass', sans-serif; }
-    .stops .d { display: block; font-size: 15px; color: var(--ink-2); margin-top: 2px; }
-    .stops .chev { width: 9px; height: 9px; border-top: 2px solid var(--ink); border-right: 2px solid var(--ink); transform: rotate(45deg); }
-    .stops li a:hover .t { text-decoration: underline; text-decoration-color: var(--trail); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-    .stops li a:hover .chev { border-color: var(--trail); }
-    .stops li a:focus-visible { outline: 3px solid var(--trail); outline-offset: 2px; }
-    .stops li.hot .n { color: var(--trail); }
-    .stops .pop { font: 700 13px 'Schibsted Grotesk', sans-serif; color: #85590F; margin-left: 8px; }
-    .stops .also { margin-top: 14px; font-size: 15px; color: var(--ink-2); }
-    .stops .also { margin-bottom: 10px; }
-    .shortcuts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    .shortcuts a { display: block; background: #FAF9F5; border: 1px solid rgba(30,59,47,.16); border-radius: 6px; padding: 14px 16px; text-decoration: none; transition: border-color .2s; }
-    .shortcuts a:hover { border-color: rgba(30,59,47,.5); }
-    .shortcuts a:focus-visible { outline: 2px solid var(--trail); outline-offset: 2px; }
-    .shortcuts .t { display: block; font: 700 16px 'Overpass', sans-serif; color: var(--forest); }
-    .shortcuts .d { display: block; font-size: 14px; color: #5B615D; margin-top: 2px; line-height: 1.4; }
-    @media (max-width: 700px) { .shortcuts { grid-template-columns: 1fr; gap: 8px; } }
-    /* Desktop: the five stops as a road */
-    @media (min-width: 761px) {
-      .start { grid-template-columns: 1fr; gap: 26px; padding: 40px 0 46px; }
-      .start > div:first-child { padding-top: 0; display: flex; align-items: center; justify-content: space-between; gap: 40px; }
-      .start .lede { margin-bottom: 0; max-width: 40em; }
-      .start .btn-forest { flex: 0 0 auto; }
-      .stops h2 { margin-bottom: 18px; }
-      .stops ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 0; }
-      .stops li { position: relative; }
-      .stops li:not(:last-child)::after { content: ""; position: absolute; top: 16px; left: 44px; right: 10px; border-top: 3px dashed var(--trail); opacity: .8; }
-      .stops li a { display: block; padding: 0 18px 0 0; border-bottom: 0; }
-      .stops .n { display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--forest); color: var(--forest); font-size: 15px; margin-bottom: 14px; background: var(--stone); }
-      .stops li.hot .n { background: var(--trail); border-color: var(--trail); color: #fff; }
-      .stops li a:hover .n { background: var(--forest); color: var(--letter); }
-      .stops .t { font-size: 18px; }
-      .stops .pop { display: block; margin: 2px 0 0; }
-      .stops .chev { display: none; }
-      .stops .also { margin-top: 22px; }
+    .hero h1 { font: 800 clamp(32px, 4.6vw, 64px)/1.04 'Overpass', sans-serif; letter-spacing: -.015em; max-width: 13em; text-wrap: balance; text-shadow: 0 1px 18px rgba(0,0,0,.25); }
+
+    /* The road: five stops on the forest band */
+    .road { background: var(--forest); color: var(--letter); padding: 40px 0 52px; }
+    .road :focus-visible { outline-color: var(--trail-lit); }
+    .road-intro { display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; margin-bottom: 34px; }
+    .road-intro p { font-size: 19px; line-height: 1.5; max-width: 34em; text-wrap: pretty; }
+    .road-intro p a { text-underline-offset: 3px; }
+    .road-cta { display: flex; gap: 12px; flex: 0 0 auto; }
+    .road .btn-sign { background: var(--letter); color: var(--forest); }
+    .road .btn-sign:hover { background: #fff; }
+    .road .btn-line { color: var(--letter); border-color: rgba(241,238,230,.55); }
+    .road .btn-line:hover { border-color: var(--letter); background: var(--forest-2); }
+    .stops h2 { font: 700 24px/1.2 'Overpass', sans-serif; margin-bottom: 20px; }
+    .stops ol { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .stops li { position: relative; }
+    .stops li:not(:last-child)::before { content: ""; position: absolute; top: 21px; left: 46px; right: 0; border-top: 3px dashed var(--trail); }
+    .stops a { position: relative; display: block; height: 100%; padding-right: 22px; text-decoration: none; }
+    .stops .n { display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; padding-top: 3px; border-radius: 50%; border: 2px solid var(--letter); background: var(--forest); font: 800 20px/1 'Overpass', sans-serif; margin-bottom: 16px; transition: background-color .18s, color .18s; }
+    .stops .t { display: block; font: 700 22px/1.2 'Overpass', sans-serif; }
+    .stops .d { display: block; font-size: 15.5px; line-height: 1.45; color: #CBD3C9; margin-top: 5px; text-wrap: pretty; }
+    .stops .pop { display: block; font-weight: 600; font-size: 14.5px; color: var(--trail-lit); margin-top: 5px; }
+    .stops .hot .n { background: var(--trail); border-color: var(--trail); color: var(--ink); }
+    @media (hover: hover) {
+      .stops a:hover .n { background: var(--letter); border-color: var(--letter); color: var(--forest); }
+      .stops a:hover .t { text-decoration: underline; text-decoration-color: var(--trail); text-decoration-thickness: 2px; text-underline-offset: 5px; }
     }
+
+    /* Guides: ruled, no boxes */
+    .guides { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; margin-top: 18px; }
+    .guides a { display: block; height: 100%; border-top: 3px solid var(--forest); padding: 14px 0 6px; text-decoration: none; }
+    .guides .t { display: block; font: 700 20px/1.25 'Overpass', sans-serif; color: var(--forest); }
+    .guides .d { display: block; font-size: 15px; line-height: 1.45; color: var(--ink-2); margin-top: 3px; }
+    .guides a:hover .t { text-decoration: underline; text-decoration-color: var(--trail); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
     .top-nav .container.nav-inner { max-width: 1160px; padding: 14px 0; }
     .np { font-family: 'Overpass', 'Schibsted Grotesk', sans-serif; }
 
-    /* ── Hero: the trailhead sign and the route ── */
 
-    /* ── Below the route ── */
     section.band { padding: 56px 0; border-bottom: 1px solid var(--rule); }
     section.band:last-of-type { border-bottom: 0; }
     .band h2 { font: 800 clamp(26px, 3vw, 34px)/1.1 'Overpass', sans-serif; color: var(--forest); margin-bottom: 10px; }
     .band .lede { color: var(--ink-2); max-width: 60ch; margin-bottom: 22px; }
 
-    .split { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; }
+    .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 56px; }
 
     /* news */
     .news-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .digest-date { font-size: 14px; color: var(--ink-2); }
-    .news-list { list-style: none; border-top: 2px solid var(--forest); }
+    .news-list { list-style: none; border-top: 3px solid var(--forest); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; }
     .news-item { padding: 14px 0; border-bottom: 1px solid var(--rule); }
     .news-item a { font-weight: 600; font-size: 17px; line-height: 1.35; text-decoration: none; }
     .news-item a:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -124,48 +113,47 @@
     .news-fallback { padding-top: 12px; color: var(--ink-2); }
     .news-fallback a { color: var(--forest); font-weight: 600; }
     @media (max-width: 760px) { .news-item:nth-child(n+6) { display: none; } }
-    .pp-card { display: block; margin-top: 24px; border: 1px solid rgba(30,59,47,.16); border-radius: 6px; overflow: hidden; background: #FAF9F5; text-decoration: none; color: inherit; transition: border-color .2s, box-shadow .2s; }
-    .pp-card img { display: block; width: 100%; height: auto; background: #10281F; }
-    .pp-body { display: block; padding: 16px 20px 18px; }
-    .pp-title { display: block; font: 700 20px 'Overpass', sans-serif; color: var(--forest); margin-bottom: 4px; }
-    .pp-text { display: block; color: #5B615D; font-size: 15px; line-height: 1.5; }
-    .pp-grid { display: flex; gap: 5px; margin: 12px 0 14px; }
-    .pp-grid i { width: 18px; height: 18px; border-radius: 4px; background: #3DB37F; }
-    .pp-grid i.y { background: #F2C94C; } .pp-grid i.o { background: #F0954A; }
-    .pp-btn { display: inline-block; font: 600 14px 'Schibsted Grotesk', sans-serif; color: var(--letter); background: var(--forest); padding: 9px 14px; border-radius: 4px; }
-    .pp-card:hover { border-color: rgba(30,59,47,.45); box-shadow: 0 6px 18px rgba(30,59,47,.12); }
-    .pp-card:focus-visible { outline: 2px solid var(--trail); outline-offset: 2px; }
 
-    /* referral: quiet card, the code is the only emphasis */
-    .ref-sign { background: #FAF9F5; border: 1px solid rgba(30,59,47,.16); border-radius: 6px; padding: 20px 22px 18px; }
-    .ref-sign h2 { color: var(--forest); font-size: 20px; margin-bottom: 6px; }
-    .ref-sign p { color: #5B615D; font-size: 15px; line-height: 1.5; }
-    .ref-code { display: inline-block; font: 700 17px/1 'Overpass', sans-serif; letter-spacing: .06em; color: var(--forest); margin: 14px 0; padding: 9px 12px 7px; border: 1px dashed rgba(30,59,47,.4); border-radius: 4px; background: var(--stone); }
-    .ref-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; font: 600 15px 'Schibsted Grotesk', sans-serif; padding: 12px 18px; border-radius: 4px; text-decoration: none; cursor: pointer; border: 2px solid transparent; }
-    .ref-actions .btn { font-size: 14px; padding: 8px 14px; border-width: 1px; }
-    .btn-letter { background: transparent; color: var(--forest); border-color: rgba(30,59,47,.5); }
-    .btn-letter:hover { background: var(--forest); color: var(--letter); }
-    .btn-ghost-letter { background: transparent; color: var(--forest); border-color: transparent; text-decoration: underline; text-underline-offset: 3px; }
-    .btn-ghost-letter:hover { color: var(--forest-2); }
+    /* Pin Park: one row, map beside the pitch */
+    .pp { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: center; text-decoration: none; }
+    .pp img { display: block; width: 100%; height: auto; border-radius: 4px; background: #10281F; }
+    .pp h2 { margin-bottom: 8px; }
+    .pp p { max-width: 34em; color: var(--ink-2); margin-bottom: 18px; }
+
+    /* The one tinted band: the two things you do here, not read */
+    section.band.act { background: #E1E8DF; border-bottom: 0; }
+    section.band:has(+ .act) { border-bottom: 0; }
+    .act .ref-code { background: var(--stone); }
+    /* referral: quiet, the code is the only emphasis */
+    .split h2 { font-size: 24px; margin-bottom: 8px; }
+    .split p { color: var(--ink-2); font-size: 16px; line-height: 1.5; max-width: 36em; }
+    .ref-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 16px 0 14px; }
+    .ref-code { font: 700 19px/1 'Overpass', sans-serif; letter-spacing: .05em; color: var(--forest); padding: 14px 14px 11px; border: 1px dashed var(--forest); border-radius: 4px; user-select: all; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; font: 600 16px/1.2 'Schibsted Grotesk', sans-serif; padding: 10px 18px; border-radius: 4px; text-decoration: none; cursor: pointer; border: 2px solid transparent; background: transparent; touch-action: manipulation; }
+    .btn-outline { color: var(--forest); border-color: var(--forest); }
+    .btn-outline:hover { background: var(--forest); color: var(--letter); }
+    .btn-text { color: var(--forest); padding: 10px 8px; text-decoration: underline; text-underline-offset: 3px; }
+    .btn-text:hover { color: var(--green); }
     .btn-forest { background: var(--forest); color: var(--letter); }
     .btn-forest:hover { background: var(--forest-2); }
-    .ref-fine { margin-top: 12px; font-size: 13px !important; color: #616661 !important; }
-    .ref-fine a { color: var(--forest); }
+    .split .ref-fine { font-size: 14.5px; }
+    .split .ref-fine a, .vin-alt a { color: var(--forest); text-underline-offset: 3px; }
 
-    .recall { margin-top: 24px; background: #FAF9F5; border: 1px solid rgba(30,59,47,.16); border-radius: 6px; padding: 20px 22px; }
-    .recall h2 { font-size: 20px; color: var(--forest); margin-bottom: 6px; }
-    .recall p { color: #5B615D; font-size: 15px; line-height: 1.5; margin-bottom: 12px; }
+    .vin-form { margin-top: 14px; }
+    .vin-form label { display: block; font-weight: 600; font-size: 15px; margin-bottom: 6px; }
     .recall-row { display: flex; gap: 10px; flex-wrap: wrap; }
-    .vin-input { flex: 1 1 200px; font: 400 16px 'Schibsted Grotesk', sans-serif; padding: 11px 12px; border: 2px solid var(--rule); border-radius: 4px; background: #fff; color: var(--ink); text-transform: uppercase; }
-    .vin-input::placeholder { text-transform: none; color: #8a8f88; }
-    .vin-input:focus { border-color: var(--forest); outline: none; }
+    .vin-input { flex: 1 1 220px; min-width: 0; min-height: 46px; font: 400 16px 'Schibsted Grotesk', sans-serif; padding: 10px 12px; border: 2px solid #7C837A; border-radius: 4px; background: #fff; color: var(--ink); text-transform: uppercase; }
+    .vin-input:focus-visible { border-color: var(--forest); }
+    .vin-input[aria-invalid="true"] { border-color: #9A3412; }
+    .split .vin-msg { color: #8A2D0E; font-weight: 600; font-size: 15px; margin-top: 8px; }
+    .vin-msg:empty { display: none; }
+    .split .vin-alt { font-size: 14.5px; margin-top: 10px; }
 
     /* gear with photos */
     .gear { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
     .gear a.item { text-decoration: none; display: block; }
     .gear .item-link { text-decoration: none; display: block; color: inherit; }
-    .aff-note { margin-top: 14px; font-size: 12.5px; color: #5F645D; }
+    .aff-note { margin-top: 14px; font-size: 14px; color: var(--ink-2); }
     .gear .buy-row { display: flex; gap: 0 20px; flex-wrap: wrap; }
     .gear img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 4px; background: #fff; display: block; margin-bottom: 12px; }
     .gear .name { font-weight: 600; font-size: 18px; line-height: 1.3; }
@@ -175,7 +163,7 @@
 
     /* off-trail: tools and other sites */
     .offtrail { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; }
-    .links-list { list-style: none; border-top: 2px solid var(--forest); }
+    .links-list { list-style: none; border-top: 3px solid var(--forest); }
     .links-list li { padding: 12px 0; border-bottom: 1px solid var(--rule); }
     .links-list a { font-weight: 600; text-decoration: none; }
     .links-list a:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -193,115 +181,139 @@
     .footer-guides a { color: var(--ink-2); text-decoration: none; padding: 2px 8px; font-size: 13px; }
     .footer-guides a:hover { color: var(--forest); text-decoration: underline; }
 
+    @media (max-width: 1080px) and (min-width: 761px) {
+      .road-intro { flex-direction: column; align-items: flex-start; }
+      .stops .t { font-size: 19px; }
+      .stops a { padding-right: 14px; }
+      .guides { grid-template-columns: 1fr 1fr; row-gap: 18px; }
+    }
     @media (max-width: 860px) {
       .split, .offtrail { grid-template-columns: 1fr; gap: 40px; }
-      .split aside { display: contents; }
-      .split .ref-sign { order: 1; }
-      .split .recall { order: 2; margin-top: 0; }
-      .split .pp-card { order: 3; margin-top: 0; }
+      .split > div + div { border-top: 1px solid #BFCABD; padding-top: 40px; }
+      .news-list { grid-template-columns: 1fr; }
       .gear { grid-template-columns: 1fr 1fr; gap: 24px; }
+      .pp { gap: 28px; }
     }
     @media (max-width: 760px) {
-      .hero { height: calc(min(94vw, 420px) * .75); background-image: url(/images/r1s-bigbear-wide-1100.jpg); background-size: auto min(94vw, 420px); background-position: 48% 100%; }
-      .hero h1 { font-size: 28px; }
-      .ref-sign { padding: 18px 18px 16px; }
-      .recall { padding: 18px; }
-      .ref-sign h2 { font-size: 19px; }
+      .hero { height: calc(min(94vw, 420px) * .75); }
+      .hero img { inset: auto 0 0; height: min(94vw, 420px); object-position: 48% 100%; }
+      .hero h1 { font-size: clamp(25px, 7.2vw, 34px); }
       .hero .wrap { padding-top: 18px; }
-      .start { grid-template-columns: 1fr; gap: 30px; padding: 22px 0 36px; }
-      .start > div:first-child, .start > .stops { grid-column: 1; grid-row: auto; padding-top: 0; }
-      .lede { font-size: 16.5px; margin-bottom: 16px; }
-      .stops h2 { font-size: 22px; }
-      .stops .t { font-size: 17.5px; }
-      .stops .d { font-size: 14px; }
+      .road { padding: 24px 0 30px; }
+      .road-intro { flex-direction: column; align-items: stretch; gap: 18px; margin-bottom: 30px; }
+      .road-intro p { font-size: 17px; }
+      .road-cta { flex-direction: column; gap: 10px; }
+      /* the trail runs down the page */
+      .stops ol { grid-template-columns: 1fr; }
+      .stops li:not(:last-child)::before { top: 46px; bottom: 0; left: 21px; right: auto; border-top: 0; border-left: 3px dashed var(--trail); }
+      .stops a { display: grid; grid-template-columns: 46px 1fr; gap: 0 16px; padding: 0 0 24px; }
+      .stops li:last-child a { padding-bottom: 0; }
+      .stops .n { margin: 0; }
+      .stops .t { font-size: 20px; }
+      .stops .pop, .stops .d { font-size: 15px; margin-top: 3px; }
+      .guides { grid-template-columns: 1fr; margin-top: 14px; }
+      .guides a { border-top-width: 1px; border-color: var(--rule); padding: 13px 0; }
+      .guides li:first-child a { border-top: 3px solid var(--forest); }
       .gear { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 5vw; margin: 0 -5vw; padding: 0 5vw 6px; scrollbar-width: none; }
       .gear::-webkit-scrollbar { display: none; }
       .gear > .item { flex: 0 0 78%; scroll-snap-align: start; }
+      .pp { grid-template-columns: 1fr; gap: 20px; }
       .sites { columns: 1; }
-      section.band { padding: 44px 0; }
+      section.band { padding: 40px 0; }
     }
+    @media (prefers-reduced-motion: reduce) { .stops .n { transition: none; } }
   </style>
 </head>
 <body>
 
   <div id="site-nav"></div>
 
-  <header class="hero" role="img" aria-label="Scott's gray R1S parked at a trailhead in the pines">
-    <div class="wrap"><h1>The road to owning a Rivian</h1></div>
-  </header>
+  <main id="main-content">
+    <header class="hero">
+      <picture>
+        <source media="(max-width: 760px)" srcset="/images/r1s-bigbear-wide-1100.jpg">
+        <img src="/images/r1s-bigbear-wide.jpg" alt="Scott's gray R1S parked at a trailhead in the pines" width="1800" height="1066" fetchpriority="high">
+      </picture>
+      <div class="wrap"><h1>The road to owning a Rivian</h1></div>
+    </header>
 
-  <div class="wrap start">
-    <div>
-      <p class="lede">Every stop, mapped by an R1S owner, from the first click to the first road trip. Buying guides, checklists and recommended gear.</p>
-      <a class="btn-forest" href="/which-rivian/">Find your Rivian</a>
-    </div>
-    <nav class="stops" aria-label="Rivian ownership, step by step">
-      <h2>Every stop, in order</h2>
-      <ol>
-        <li><a href="/which-rivian/"><span class="n">1</span><span><span class="t">Choose a model</span><span class="d">Five questions to the right Rivian</span></span><i class="chev" aria-hidden="true"></i></a></li>
-        <li><a href="/demo-drive/"><span class="n">2</span><span><span class="t">Demo drive</span><span class="d">What to test in 30 minutes before you order</span></span><i class="chev" aria-hidden="true"></i></a></li>
-        <li><a href="/how-to-order-rivian/"><span class="n">3</span><span><span class="t">Order</span><span class="d">Deposit, financing, trade-in and the referral code</span></span><i class="chev" aria-hidden="true"></i></a></li>
-        <li class="hot"><a href="/delivery/"><span class="n">4</span><span><span class="t">Delivery day<span class="pop">Most shared</span></span><span class="d">43 checks before you sign for it</span></span><i class="chev" aria-hidden="true"></i></a></li>
-        <li><a href="/first-week/"><span class="n">5</span><span><span class="t">First week</span><span class="d">Setup steps and what to buy first</span></span><i class="chev" aria-hidden="true"></i></a></li>
-      </ol>
-      <p class="also">Comparing trims or brands?</p>
-      <div class="shortcuts">
-        <a href="/r1s-buying-guide/"><span class="t">R1S buying guide</span><span class="d">Premium, Performance or Quad, and which battery</span></a>
-        <a href="/r2-buying-guide/"><span class="t">R2 buying guide</span><span class="d">Standard, Premium or Performance</span></a>
-        <a href="/r1s-vs-competition/"><span class="t">R1S vs. other SUVs</span><span class="d">Defender, Land Cruiser, Lexus GX and more</span></a>
-      </div>
-    </nav>
-  </div>
-
-  <main>
-    <section class="band">
-      <div class="wrap split">
-        <div id="digest">
-          <div class="news-head">
-            <h2>Rivian news</h2>
-            <span class="digest-date" id="newsUpdated"></span>
-          </div>
-          <p class="lede">Headlines from established auto and EV outlets. Links open the original story.</p>
-          <ul class="news-list" id="newsList" aria-live="polite">
-            <li class="news-loading">Loading headlines…</li>
-          </ul>
-          <div class="news-fallback" id="newsFallback" hidden>
-            Headlines are unavailable right now. For the latest, visit
-            <a href="https://insideevs.com/rivian/" target="_blank" rel="noopener noreferrer">InsideEVs</a> or
-            <a href="https://electrek.co/guides/rivian/" target="_blank" rel="noopener noreferrer">Electrek</a>.
+    <div class="road">
+      <div class="wrap">
+        <div class="road-intro">
+          <p>Every stop, mapped by <a href="/about/">an R1S owner</a>, from the first click to the first road trip. Buying guides, checklists and recommended gear.</p>
+          <div class="road-cta">
+            <a class="btn btn-sign" href="/which-rivian/">Find your Rivian</a>
+            <a class="btn btn-line" href="/delivery/">Open the delivery checklist</a>
           </div>
         </div>
+        <nav class="stops" aria-label="Rivian ownership, step by step">
+          <h2>Every stop, in order</h2>
+          <ol>
+          <li><a href="/which-rivian/"><span class="n" aria-hidden="true">1</span><span><span class="t">Choose a model</span><span class="d">Five questions to the right Rivian</span></span></a></li>
+          <li><a href="/demo-drive/"><span class="n" aria-hidden="true">2</span><span><span class="t">Demo drive</span><span class="d">What to test in 30 minutes before you order</span></span></a></li>
+          <li><a href="/how-to-order-rivian/"><span class="n" aria-hidden="true">3</span><span><span class="t">Order</span><span class="d">Deposit, financing, trade-in and the referral code</span></span></a></li>
+          <li class="hot"><a href="/delivery/"><span class="n" aria-hidden="true">4</span><span><span class="t">Delivery day</span><span class="pop">Most shared</span><span class="d">43 checks before you sign for it</span></span></a></li>
+          <li><a href="/first-week/"><span class="n" aria-hidden="true">5</span><span><span class="t">First week</span><span class="d">Setup steps and what to buy first</span></span></a></li>
+          </ol>
+        </nav>
+      </div>
+    </div>
 
-        <aside>
-          <div class="ref-sign" id="referral">
-            <h2 class="np">Ordering an R1S or R1T?</h2>
-            <p>Rewards points plus 3 months of Adventure Network charging, at no change to your price.</p>
-            <span class="ref-code">SCOTT4395475</span>
-            <div class="ref-actions">
-              <a class="btn btn-letter" href="https://rivian.com/configurations/list?reprCode=SCOTT4395475" target="_blank" rel="noopener noreferrer">Configure an R1</a>
-              <button class="btn btn-ghost-letter" type="button" onclick="copyCode(this)">Copy code</button>
-            </div>
-            <p class="ref-fine">New R1 orders only. Rivian's terms say a code can't be added after ordering. <a href="/rivian-referral-code/">How referral rewards work</a></p>
+    <section class="band">
+      <div class="wrap">
+        <h2>Comparing trims or brands?</h2>
+        <ul class="guides">
+          <li><a href="/r1s-buying-guide/"><span class="t">R1S buying guide</span><span class="d">Premium, Performance or Quad, and which battery</span></a></li>
+          <li><a href="/r1t-buying-guide/"><span class="t">R1T buying guide</span><span class="d">Trims and batteries for the truck</span></a></li>
+          <li><a href="/r2-buying-guide/"><span class="t">R2 buying guide</span><span class="d">Standard, Premium or Performance</span></a></li>
+          <li><a href="/r1s-vs-competition/"><span class="t">R1S vs. other SUVs</span><span class="d">Defender, Land Cruiser, Lexus GX and more</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band act">
+      <div class="wrap split">
+        <div id="referral">
+          <h2>Ordering an R1S or R1T?</h2>
+          <p>Rewards points plus 3 months of Adventure Network charging, at no change to your price.</p>
+          <div class="ref-actions">
+            <span class="ref-code" id="refCode">SCOTT4395475</span>
+            <button class="btn btn-text" type="button" id="copyBtn">Copy code</button>
+            <a class="btn btn-outline" href="https://rivian.com/configurations/list?reprCode=SCOTT4395475" target="_blank" rel="noopener noreferrer">Configure an R1</a>
           </div>
-
-          <div class="recall" id="recall">
-            <h2>Check a VIN for recalls</h2>
-            <p>Recent R1S, R1T and R2 builds have open recalls. Check before delivery or a used purchase.</p>
+          <p class="ref-fine">New R1 orders only. Rivian's terms say a code can't be added after ordering. <a href="/rivian-referral-code/">How referral rewards work</a></p>
+        </div>
+        <div id="recall">
+          <h2>Check a VIN for recalls</h2>
+          <p>Recent R1S, R1T and R2 builds have open recalls. Check before delivery or a used purchase.</p>
+          <form class="vin-form" id="vinForm" novalidate>
+            <label for="vinInput">17-character VIN</label>
             <div class="recall-row">
-              <input id="vinInput" type="text" placeholder="17-digit VIN" maxlength="17" class="vin-input" aria-label="VIN" />
-              <a id="vinBtn" href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener noreferrer" class="btn btn-forest">Check NHTSA</a>
+              <input id="vinInput" name="vin" type="text" maxlength="17" class="vin-input" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="vinMsg">
+              <button class="btn btn-forest" type="submit">Check NHTSA</button>
             </div>
-          </div>
-          <a class="pp-card" href="https://playpinpark.com/?utm_source=rivianresource&amp;utm_medium=referral&amp;utm_campaign=home_sidebar" target="_blank" rel="noopener">
-            <img src="/images/pinpark-map.webp" alt="Map of the United States with pins dropped on three parks" width="640" height="402" loading="lazy">
-            <span class="pp-body">
-              <span class="pp-title">Pin Park</span>
-              <span class="pp-text">Five parks and landmarks a day. How close can you pin them on the map? A free daily game I made.</span>
-              <span class="pp-grid" aria-hidden="true"><i class="g"></i><i class="y"></i><i class="g"></i><i class="o"></i><i class="g"></i></span>
-              <span class="pp-btn"><span id="ppPlay">Play today's puzzle</span> &rarr;</span>
-            </span>
-          </a>
-        </aside>
+            <p class="vin-msg" id="vinMsg" role="alert"></p>
+          </form>
+          <p class="vin-alt">No VIN yet? <a href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener noreferrer">Browse recalls on NHTSA</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap" id="digest">
+        <div class="news-head">
+          <h2>Rivian news</h2>
+          <span class="digest-date" id="newsUpdated"></span>
+        </div>
+        <p class="lede">Headlines from established auto and EV outlets. Links open the original story.</p>
+        <ul class="news-list" id="newsList" aria-live="polite">
+          <li class="news-loading">Loading headlines…</li>
+        </ul>
+        <div class="news-fallback" id="newsFallback" hidden>
+          Headlines are unavailable right now. For the latest, visit
+          <a href="https://insideevs.com/rivian/" target="_blank" rel="noopener noreferrer">InsideEVs</a> or
+          <a href="https://electrek.co/guides/rivian/" target="_blank" rel="noopener noreferrer">Electrek</a>.
+        </div>
       </div>
     </section>
 
@@ -333,12 +345,25 @@
           <a class="item" href="https://link.amazon/B0iwcN1oh" target="_blank" rel="noopener noreferrer sponsored">
             <img src="/images/rivian-wall-charger.jpg" alt="Rivian Wall Charger with its cable coiled around it" loading="lazy">
             <div class="name">Rivian Wall Charger</div>
-            <div class="why">Hard-wired Level 2 home charging. Cheaper than the Tesla unit right now.</div>
+            <div class="why">Hard-wired Level 2 home charging.</div>
             <span class="buy">See it on Amazon</span>
           </a>
         </div>
         <p class="aff-note">As an Amazon Associate I earn from qualifying purchases.</p>
         <div class="band-foot"><a class="btn btn-forest" href="/accessories/">All accessory reviews</a></div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="pp">
+          <img src="/images/pinpark-map.webp" alt="Map of the United States with pins dropped on three parks" width="640" height="402" loading="lazy">
+          <div>
+            <h2>Pin Park</h2>
+            <p>Five parks and landmarks a day. How close can you pin them on the map? A free daily game I made.</p>
+            <a class="btn btn-outline" id="ppPlay" href="https://playpinpark.com/?utm_source=rivianresource&amp;utm_medium=referral&amp;utm_campaign=home_sidebar" target="_blank" rel="noopener">Play today's puzzle</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -397,13 +422,28 @@
   </footer>
 
   <script>
-    function copyCode(btn) {
-      navigator.clipboard.writeText('SCOTT4395475').then(() => {
-        const original = btn.textContent;
-        btn.textContent = '✓ Copied';
-        setTimeout(() => { btn.textContent = original; }, 2000);
+    // ─── Referral code: copy, or select it if the browser refuses ───
+    (function () {
+      const btn = document.getElementById('copyBtn');
+      const code = document.getElementById('refCode');
+      let timer;
+      const say = (text) => {
+        btn.textContent = text;
+        clearTimeout(timer);
+        timer = setTimeout(() => { btn.textContent = 'Copy code'; }, 2500);
+      };
+      btn.setAttribute('aria-live', 'polite');
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(code.textContent);
+          if (window.gtag) gtag('event', 'copy_referral_code', { method: 'button', page_path: location.pathname });
+          say('Copied');
+        } catch (e) {
+          getSelection().selectAllChildren(code);
+          say('Selected, now copy it');
+        }
       });
-    }
+    })();
 
     // ─── Live news feed ───
     const NEWS_URL = 'https://rivian-news-feed.scott-b9a.workers.dev/';
@@ -438,18 +478,24 @@
         .catch(showFallback);
     })();
 
-    document.addEventListener('DOMContentLoaded', () => {
-      const vinInput = document.getElementById('vinInput');
-      const vinBtn = document.getElementById('vinBtn');
-      if (vinInput && vinBtn) {
-        vinInput.addEventListener('input', function () {
-          const vin = this.value.trim().toUpperCase();
-          vinBtn.href = vin.length === 17
-            ? `https://www.nhtsa.gov/recalls?vin=${vin}`
-            : 'https://www.nhtsa.gov/recalls';
-        });
-      }
-    });
+    // ─── VIN check: works with Enter, and says what is wrong ───
+    (function () {
+      const form = document.getElementById('vinForm');
+      const input = document.getElementById('vinInput');
+      const msg = document.getElementById('vinMsg');
+      const clear = () => { msg.textContent = ''; input.removeAttribute('aria-invalid'); };
+      input.addEventListener('input', clear);
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        clear();
+        const vin = input.value.replace(/\s/g, '').toUpperCase();
+        let problem = '';
+        if (vin.length !== 17) problem = vin.length ? `That's ${vin.length} of 17 characters. Check the VIN and try again.` : 'Enter the 17-character VIN.';
+        else if (!/^[A-HJ-NPR-Z0-9]{17}$/.test(vin)) problem = 'VINs never use the letters I, O or Q. Check for a 1 or 0.';
+        if (problem) { msg.textContent = problem; input.setAttribute('aria-invalid', 'true'); input.focus(); return; }
+        window.open('https://www.nhtsa.gov/recalls?vin=' + encodeURIComponent(vin), '_blank', 'noopener');
+      });
+    })();
   </script>
 
   <script src="/shared.js"></script>

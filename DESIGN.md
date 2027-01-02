@@ -13,6 +13,8 @@ An owner's field guide to buying and living with a Rivian. The look borrows from
 - **Ink** (`#20231F`): body text and headings on light backgrounds
 - **Ink 2** (`#4A5049`): secondary text
 - **Moss** (`#2E6B4F`): links, checkmarks, small accents on light backgrounds
+- **Action tint** (`#E1E8DF`): one full-width band per page, behind the things visitors do (referral code, VIN check)
+- **Trail lettering** (`#E3AE55`): amber text on forest only
 - **Trail amber** (`#C98B2B`): the trail line, active nav underline, focus ring, critical markers. Never a fill for large areas.
 - **Rule** (`#D9DCD6`): hairline dividers
 
@@ -25,7 +27,8 @@ An owner's field guide to buying and living with a Rivian. The look borrows from
 ## 4. Component Stylings
 - **Buttons**: 4px radius. Primary is forest with sign-lettering text; on sign brown, a lettering-colored button. Arrows only on forward buttons.
 - **Signs**: sign-brown panel, 6px radius, triple inset border (edge, brown, faint lettering line).
-- **Trail**: numbered stops on a 3px dashed trail-amber line; the most-used stop gets an amber dot and a "Most shared" tag.
+- **Trail**: numbered stops on a 3px dashed trail-amber line, set on a full-width forest band on the homepage; the most-used stop gets an amber dot and a "Most shared" tag.
+- **Action band**: a tinted full-width band, no border or corners, only where visitors take an action. Use one per page. Guides, news, gear and links stay unboxed; headings, rules and photos organize them.
 - **Sections**: no cards. A 3px forest rule on top, an Overpass title, content on stone.
 - **Checklists**: white ruled rows, square 22px tick boxes (2px ink border, forest when checked). Severity shown with words and weight: critical items get an amber diamond and bold amber-brown text, important items plain gray, minor items light gray.
 - **Filters**: text toggles; the active one is underlined in trail amber.
@@ -41,6 +44,7 @@ Flat. No drop shadows on cards; separation comes from rules, the forest band and
 ## 7. Do's and Don'ts
 - Do lead with real owner photos and the buyer's sequence.
 - Do keep amber rare: trail, focus, critical markers.
+- Don't box something unless you can say why it needs a box, and don't alternate tinted bands down the page.
 - Don't use pill chips for stats, colored all-caps badges, icon tiles, cards inside cards, colored left borders, em dashes in new copy, or middle-dot separators outside footers.
 
 ## 8. Responsive Behavior
