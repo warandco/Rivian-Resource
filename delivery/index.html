@@ -1557,7 +1557,6 @@
     const hint = document.getElementById('modelHint');
     if (hint) hint.dataset.model = model;
     if (hint) hint.textContent = MODEL_HINTS[model] || '';
-    if (hint && model === 'r2') hint.insertAdjacentHTML('beforeend', ' <a href="/r2-delivery-checklist/" style="color:var(--green); font-weight:600;">See known R2 problems</a>');
     const pl = document.getElementById('printTopLabel');
     if (pl) pl.textContent = model === 'all' ? 'Print' : 'Print ' + model.toUpperCase() + ' list';
     recompute();

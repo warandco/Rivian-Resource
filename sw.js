@@ -1,9 +1,9 @@
 // Service worker: lets the Delivery and First Week checklists open without a signal.
 // Strategy: network first for everything on this site (so visitors always get the latest page when online),
 // falling back to the saved copy when offline. Other sites (analytics, Amazon) are never touched.
-const CACHE = 'rr-v3';
+const CACHE = 'rr-v2';
 const PRECACHE = [
-  '/delivery/', '/r2-delivery-checklist/', '/first-week/',
+  '/delivery/', '/first-week/',
   '/shared.css?v=9', '/sheet.css?v=3', '/shared.js', '/nav-init.js', '/nav.html', '/journey.js', '/checklist-a11y.js',
   '/fonts/overpass-latin-400-normal.woff2', '/fonts/overpass-latin-700-normal.woff2', '/fonts/overpass-latin-800-normal.woff2',
   '/fonts/schibsted-grotesk-latin-400-normal.woff2', '/fonts/schibsted-grotesk-latin-600-normal.woff2', '/fonts/schibsted-grotesk-latin-800-normal.woff2',
