@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Rivian Delivery Checklist — 43-Point Inspection for R2, R1S &amp; R1T</title>
+  <title>Rivian Delivery Checklist for R2, R1S &amp; R1T: 43 Checks Before You Sign</title>
   <meta name="description" content="Don't sign until you check all 43 items. Owner-built delivery inspection checklist for the Rivian R2, R1S, and R1T — exterior, interior, tech, road test, and active recalls. Takes under an hour."/>
   <link rel="canonical" href="https://www.rivianresource.com/delivery/"/>
   <meta property="og:title" content="Rivian R2, R1S &amp; R1T Delivery Checklist — 43-Point Inspection Guide"/>
@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://www.rivianresource.com/delivery/"/>
   <meta property="og:type" content="website"/>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"WebPage","name":"Rivian Delivery Checklist","url":"https://www.rivianresource.com/delivery/","description":"A 43-point delivery inspection checklist for the Rivian R2, R1S, and R1T.","dateModified":"2026-12-09","publisher":{"@type":"Organization","name":"Rivian Resource","url":"https://www.rivianresource.com/"}}
+  {"@context":"https://schema.org","@type":"WebPage","name":"Rivian Delivery Checklist","url":"https://www.rivianresource.com/delivery/","description":"A 43-point delivery inspection checklist for the Rivian R2, R1S, and R1T.","dateModified":"2027-01-02","publisher":{"@type":"Organization","name":"Rivian Resource","url":"https://www.rivianresource.com/"}}
   </script>
   <link rel="icon" type="image/svg+xml" href="/images/logo.svg?v=4">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4">
@@ -195,7 +195,32 @@
     .header-ref a:hover { text-decoration: underline; }
     @media print { .header-ref { display: none !important; } }
     .print-footer { display: none; }
-    @media print { .print-footer { display: block !important; margin-top: 14px; padding-top: 10px; border-top: 1px solid #ccc; font-size: 11px; color: #333; line-height: 1.5; } }
+    @media print { .print-footer { display: flex !important; align-items: center; gap: 14px; break-inside: avoid; margin-top: 14px; padding-top: 10px; border-top: 1px solid #ccc; font-size: 11px; color: #333; line-height: 1.5; } }
+    .page-facts { margin-top: 8px; font-size: 14px; }
+    .top-actions { display: flex; gap: 10px; }
+    .top-actions .print-top-btn { margin-left: 0; min-height: 44px; padding: 8px 18px; justify-content: center; font-size: 14px; }
+    @media print { .top-actions { display: none !important; } .page-facts { font-size: 11px; color: #333; } .print-qr { width: 76px; height: 76px; flex-shrink: 0; } }
+    @media screen {
+      .main-col { gap: 10px; }
+      .prep-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: stretch; margin-bottom: 4px; }
+      .prep-row .prep { margin: 0 !important; min-width: 0; }
+      .prep-row .prep[open] { grid-column: 1 / -1; }
+      .crit-toggle { padding: 4px 0 !important; }
+      .prep summary { min-height: 44px; }
+      .pre-buys .fb-item:first-of-type { border-top: 1px solid var(--border); }
+      .pre-buys .fb-btn, .pre-buys .fb-review { display: inline-flex; align-items: center; min-height: 44px; }
+    }
+    @media screen and (max-width: 760px) {
+      .page-header { padding: 18px 16px 14px !important; }
+      .page-title { margin-bottom: 6px; }
+      .page-body { padding-top: 14px; }
+      .prep summary { padding: 11px 12px; }
+    }
+    @media (max-width: 560px) {
+      .top-actions .print-top-btn { flex: 1; }
+      .jump-nav { justify-content: space-between; gap: 0; }
+      .jump-nav a { margin-right: 0 !important; }
+    }
     .model-filter {
       display: flex;
       align-items: center;
@@ -659,6 +684,7 @@
     .prep li { font-size: 13px; color: var(--text-muted); line-height: 1.55; padding: 8px 0 0; }
     .prep li strong { color: var(--text); }
     .prep a { color: var(--green); }
+    .prep a.fb-btn { color: #fff; }
     @media print { .prep { display: none !important; } }
     /* ── DEFECT LOG ── */
     .flag-btn { display: inline-block; margin-top: 6px; padding: 0; border: none; background: none; font: inherit; font-size: 11px; font-weight: 600; color: var(--text-dim); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
@@ -708,13 +734,8 @@
   <div class="page-header-inner">
 <h1 class="page-title">Rivian Delivery Checklist</h1>
     <div class="print-source">rivianresource.com/delivery</div>
-    <p class="page-sub"><strong style="color:#fff;">Inspect before you sign</strong>, while you have the most leverage. Tap each item, flag and photograph anything off, then paste the issue list into a service request in the app.</p>
-    <div class="header-stats">
-      <div class="stat-pill"><strong id="itemsStat">43</strong> items</div>
-      <div class="stat-pill"><strong>~40 min</strong> inspection</div>
-      <div class="stat-pill"><strong>6</strong> sections</div>
-      <div class="stat-pill">Reviewed <strong>Dec 2026</strong></div>
-    </div>
+    <p class="page-sub"><strong>For the R2, R1S and R1T.</strong> Inspect before you sign, while you have the most leverage. Tap each item, and flag and photograph anything off.</p>
+    <p class="page-facts"><strong id="itemsStat">43</strong> checks, about 40 minutes. Reviewed Dec 2026.</p>
   </div>
 </div>
 <div class="print-ref-top">
@@ -723,8 +744,9 @@
 <div class="page-body">
   <div class="main-col">
     <!-- BEFORE DELIVERY DAY -->
+    <div class="prep-row">
     <details class="prep" id="prepDetails">
-      <summary><span>Before delivery day<span class="prep-sub">8 things to finish in the days before you pick up</span></span><svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <summary><span>Before delivery day<span class="prep-sub">8 things to finish</span></span><svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></summary>
       <ol>
         <li><strong>Finish your purchase steps in the Rivian app.</strong> Upload proof of insurance and sign contracts before delivery. Insurance rules vary by state, so <a href="https://rivian.com/support/article/what-insurance-documents-do-i-need-before-delivery" target="_blank" rel="noopener noreferrer">check Rivian's state list</a>.</li>
         <li><strong>Pay early.</strong> If your delivery site doesn't hold a dealer license, <a href="https://rivian.com/support/article/delivery-day-payment" target="_blank" rel="noopener noreferrer">payment must be completed before your appointment</a>, not brought on the day. ACH is fastest (typically 1–2 days), wire takes 3–5 days, and a mailed cashier's check must be received by end of business the day before, with tracking that shows it was delivered. Ask your Guide which applies to your site.</li>
@@ -736,6 +758,33 @@
         <li><strong>Plan for the inspection.</strong> Allow about 40 minutes, inspect in good light, and bring a charged phone for photos and its flashlight. Delivery centers often have weak signal, so open this page once beforehand: it will then load even offline, and you can add it to your home screen from your browser's Share or menu button. Pick your model below so only the checks that apply are shown.</li>
       </ol>
     </details>
+    <!-- ORDER BEFORE PICKUP (affiliate) -->
+    <details class="prep pre-buys" id="before-pickup">
+      <summary><span>Order before pickup<span class="prep-sub">Charger, USB drive, adapter</span></span><svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <div class="fb-item">
+        <div class="fb-body">
+          <div class="fb-name">Level 2 home charger <span class="model-tag">NACS R1 &amp; R2</span></div>
+          <div class="fb-why">Order this first if you need an electrician to install it. I use the Tesla Wall Connector. Any of these three works on a NACS-port Rivian, so compare prices.</div>
+        </div>
+        <div class="fb-links"><a href="https://link.amazon/B0iwcN1oh" target="_blank" rel="noopener noreferrer sponsored" class="fb-btn" data-product="Rivian Wall Charger">Rivian</a><a href="https://link.amazon/B06b7qZXy" target="_blank" rel="noopener noreferrer sponsored" class="fb-btn" data-product="Tesla Wall Connector">Tesla</a><a href="https://link.amazon/B0iXMVEB8" target="_blank" rel="noopener noreferrer sponsored" class="fb-btn" data-product="Emporia Level 2 Charger">Emporia</a><a href="/accessories/#tesla-wall-connector" class="fb-review">Review</a></div>
+      </div>
+      <div class="fb-item">
+        <div class="fb-body">
+          <div class="fb-name">Samsung T7 Shield 1TB <span class="model-tag">R1 &amp; R2</span></div>
+          <div class="fb-why">Gear Guard and Drive Cam need a USB drive to save footage. The Shield handles hot parked cabins.</div>
+        </div>
+        <div class="fb-links"><a href="https://www.amazon.com/s?k=Samsung+T7+Shield+1TB&amp;tag=rrh07-20" target="_blank" rel="noopener noreferrer sponsored" class="fb-btn">Amazon</a><a href="/accessories/#t7shield-review" class="fb-review">Review</a></div>
+      </div>
+      <div class="fb-item">
+        <div class="fb-body">
+          <div class="fb-name">A2Z CCS1 to NACS adapter <span class="model-tag">NACS R1 &amp; R2</span></div>
+          <div class="fb-why">Lets your NACS-port Rivian use CCS1-only fast chargers, like Electrify America. Quad configurations already include Rivian's own adapter. Lives in the frunk.</div>
+        </div>
+        <div class="fb-links"><a href="https://link.amazon/B07cGWtrj" target="_blank" rel="noopener noreferrer sponsored" class="fb-btn">Amazon</a><a href="/accessories/#a2z-adapter" class="fb-review">Review</a></div>
+      </div>
+      <div class="fb-foot">As an Amazon Associate, I earn from qualifying purchases at no extra cost to you. <a href="/accessories/">All accessory reviews</a></div>
+    </details>
+    </div>
     <!-- MODEL FILTER -->
     <div class="model-filter" id="modelFilter" role="group" aria-label="Filter checklist by model">
       <span class="model-filter-label">Model</span>
@@ -743,10 +792,13 @@
       <button type="button" class="model-btn" data-model="r1t" onclick="applyModelFilter('r1t')">R1T<span class="model-ct" data-ct="r1t"></span></button>
       <button type="button" class="model-btn" data-model="r1s" onclick="applyModelFilter('r1s')">R1S<span class="model-ct" data-ct="r1s"></span></button>
       <button type="button" class="model-btn" data-model="r2" onclick="applyModelFilter('r2')">R2<span class="model-ct" data-ct="r2"></span></button>
-      <button type="button" class="print-top-btn" id="printTopBtn" onclick="printChecklist()"><svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span id="printTopLabel">Print checklist</span></button>
     </div>
     <div class="model-hint" id="modelHint"></div>
-    <label class="crit-toggle"><input type="checkbox" id="critOnly" onchange="toggleCriticalOnly(this.checked)"><span class="crit-toggle-text">Short on time? Show only <span class="badge badge-critical">Critical</span> items, the ones not to sign without<span id="critCount"></span>.</span></label>
+    <label class="crit-toggle"><input type="checkbox" id="critOnly" onchange="toggleCriticalOnly(this.checked)"><span class="crit-toggle-text">Only <span class="badge badge-critical">Critical</span> items<span id="critCount"></span></span></label>
+    <div class="top-actions">
+      <button type="button" class="print-top-btn" id="printTopBtn" onclick="printChecklist()"><svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span id="printTopLabel">Print</span></button>
+      <button type="button" class="print-top-btn" id="shareBtn" onclick="shareChecklist()"><svg viewBox="0 0 24 24"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg><span id="shareLabel" aria-live="polite">Share</span></button>
+    </div>
     <div class="print-help" id="printHelpTop" role="status" style="display:none;"><strong>Print menu didn't open?</strong> In Safari, tap the Share button, then <strong>Print</strong>. If you opened this link inside an app (Reddit, Google, Gmail), first tap the compass or "Open in Safari," then print.</div>
     <!-- JUMP NAV -->
     <nav class="jump-nav">
@@ -755,7 +807,7 @@
       <a href="#sec-interior">Interior</a>
       <a href="#sec-tech">Tech</a>
       <a href="#sec-roadtest">Road Test</a>
-      <a href="#sec-docs">Recalls &amp; Docs</a>
+      <a href="#sec-docs">Docs</a>
     </nav>
     <!-- ══════════════════════════════════
          1. EXTERIOR — 12 items
@@ -1308,7 +1360,10 @@
     <div class="owner-note">
       <p>Have a suggestion to improve this checklist? If you've been through a Rivian delivery and noticed something missing, I'd love to hear it: <a href="mailto:rivianresource@gmail.com" style="color:var(--green); text-decoration:none;">rivianresource@gmail.com</a>.</p>
     </div>
-    <div class="print-footer">rivianresource.com/delivery</div>
+    <div class="print-footer">
+      <svg class="print-qr" viewBox="0 0 45 45" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h7v1h-7zM8 0h1v1h-1zM11 0h1v1h-1zM13 0h1v1h-1zM15 0h1v1h-1zM17 0h1v1h-1zM20 0h4v1h-4zM26 0h1v1h-1zM28 0h1v1h-1zM30 0h1v1h-1zM32 0h1v1h-1zM36 0h1v1h-1zM38 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM12 1h1v1h-1zM14 1h5v1h-5zM23 1h1v1h-1zM26 1h1v1h-1zM29 1h2v1h-2zM32 1h1v1h-1zM35 1h1v1h-1zM38 1h1v1h-1zM44 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM13 2h1v1h-1zM15 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM22 2h2v1h-2zM25 2h1v1h-1zM30 2h2v1h-2zM33 2h1v1h-1zM35 2h1v1h-1zM38 2h1v1h-1zM40 2h3v1h-3zM44 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM16 3h2v1h-2zM20 3h3v1h-3zM25 3h1v1h-1zM27 3h1v1h-1zM31 3h1v1h-1zM33 3h1v1h-1zM35 3h2v1h-2zM38 3h1v1h-1zM40 3h3v1h-3zM44 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h4v1h-4zM15 4h1v1h-1zM20 4h5v1h-5zM26 4h1v1h-1zM28 4h1v1h-1zM30 4h1v1h-1zM34 4h3v1h-3zM38 4h1v1h-1zM40 4h3v1h-3zM44 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM11 5h1v1h-1zM13 5h2v1h-2zM17 5h2v1h-2zM20 5h1v1h-1zM24 5h4v1h-4zM30 5h1v1h-1zM38 5h1v1h-1zM44 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM34 6h1v1h-1zM36 6h1v1h-1zM38 6h7v1h-7zM9 7h1v1h-1zM18 7h3v1h-3zM24 7h2v1h-2zM28 7h2v1h-2zM32 7h2v1h-2zM35 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM6 8h2v1h-2zM11 8h2v1h-2zM15 8h2v1h-2zM20 8h5v1h-5zM26 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM35 8h1v1h-1zM39 8h1v1h-1zM42 8h1v1h-1zM44 8h1v1h-1zM2 9h2v1h-2zM8 9h4v1h-4zM13 9h2v1h-2zM21 9h3v1h-3zM25 9h1v1h-1zM28 9h2v1h-2zM32 9h2v1h-2zM35 9h1v1h-1zM39 9h3v1h-3zM43 9h2v1h-2zM0 10h2v1h-2zM3 10h1v1h-1zM6 10h1v1h-1zM10 10h2v1h-2zM13 10h2v1h-2zM16 10h1v1h-1zM20 10h1v1h-1zM22 10h3v1h-3zM27 10h3v1h-3zM31 10h2v1h-2zM35 10h2v1h-2zM39 10h3v1h-3zM44 10h1v1h-1zM2 11h2v1h-2zM5 11h1v1h-1zM7 11h2v1h-2zM10 11h1v1h-1zM14 11h5v1h-5zM21 11h1v1h-1zM23 11h1v1h-1zM28 11h1v1h-1zM30 11h4v1h-4zM35 11h1v1h-1zM37 11h1v1h-1zM40 11h2v1h-2zM0 12h1v1h-1zM2 12h2v1h-2zM6 12h2v1h-2zM9 12h1v1h-1zM15 12h1v1h-1zM18 12h1v1h-1zM20 12h1v1h-1zM22 12h4v1h-4zM28 12h3v1h-3zM32 12h1v1h-1zM34 12h2v1h-2zM37 12h2v1h-2zM40 12h2v1h-2zM43 12h1v1h-1zM0 13h2v1h-2zM5 13h1v1h-1zM7 13h4v1h-4zM13 13h3v1h-3zM18 13h1v1h-1zM21 13h2v1h-2zM24 13h2v1h-2zM29 13h1v1h-1zM31 13h1v1h-1zM33 13h1v1h-1zM35 13h1v1h-1zM41 13h1v1h-1zM44 13h1v1h-1zM0 14h1v1h-1zM3 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM11 14h1v1h-1zM15 14h2v1h-2zM19 14h1v1h-1zM21 14h1v1h-1zM24 14h2v1h-2zM29 14h1v1h-1zM32 14h2v1h-2zM36 14h2v1h-2zM40 14h2v1h-2zM44 14h1v1h-1zM4 15h1v1h-1zM7 15h2v1h-2zM11 15h2v1h-2zM14 15h2v1h-2zM17 15h3v1h-3zM21 15h2v1h-2zM25 15h2v1h-2zM28 15h2v1h-2zM32 15h1v1h-1zM34 15h2v1h-2zM37 15h3v1h-3zM41 15h1v1h-1zM43 15h1v1h-1zM1 16h1v1h-1zM4 16h3v1h-3zM8 16h1v1h-1zM11 16h4v1h-4zM16 16h1v1h-1zM18 16h1v1h-1zM20 16h3v1h-3zM24 16h3v1h-3zM28 16h2v1h-2zM32 16h1v1h-1zM34 16h1v1h-1zM40 16h1v1h-1zM43 16h1v1h-1zM0 17h2v1h-2zM4 17h2v1h-2zM13 17h1v1h-1zM15 17h1v1h-1zM17 17h2v1h-2zM23 17h2v1h-2zM28 17h2v1h-2zM32 17h2v1h-2zM35 17h1v1h-1zM37 17h1v1h-1zM39 17h1v1h-1zM41 17h1v1h-1zM44 17h1v1h-1zM0 18h2v1h-2zM6 18h2v1h-2zM9 18h2v1h-2zM12 18h1v1h-1zM16 18h3v1h-3zM24 18h2v1h-2zM27 18h3v1h-3zM31 18h2v1h-2zM37 18h1v1h-1zM43 18h2v1h-2zM0 19h2v1h-2zM3 19h1v1h-1zM7 19h3v1h-3zM11 19h1v1h-1zM15 19h1v1h-1zM19 19h1v1h-1zM21 19h1v1h-1zM23 19h1v1h-1zM27 19h4v1h-4zM32 19h2v1h-2zM35 19h3v1h-3zM39 19h3v1h-3zM0 20h2v1h-2zM4 20h5v1h-5zM11 20h5v1h-5zM18 20h7v1h-7zM28 20h1v1h-1zM30 20h1v1h-1zM32 20h1v1h-1zM34 20h1v1h-1zM36 20h6v1h-6zM44 20h1v1h-1zM0 21h5v1h-5zM8 21h1v1h-1zM10 21h1v1h-1zM13 21h4v1h-4zM18 21h3v1h-3zM24 21h2v1h-2zM27 21h3v1h-3zM31 21h3v1h-3zM35 21h2v1h-2zM40 21h2v1h-2zM44 21h1v1h-1zM0 22h5v1h-5zM6 22h1v1h-1zM8 22h3v1h-3zM12 22h3v1h-3zM17 22h2v1h-2zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM30 22h1v1h-1zM36 22h1v1h-1zM38 22h1v1h-1zM40 22h3v1h-3zM44 22h1v1h-1zM0 23h1v1h-1zM2 23h1v1h-1zM4 23h1v1h-1zM8 23h7v1h-7zM17 23h1v1h-1zM19 23h2v1h-2zM24 23h1v1h-1zM27 23h3v1h-3zM31 23h3v1h-3zM36 23h1v1h-1zM40 23h2v1h-2zM43 23h2v1h-2zM0 24h3v1h-3zM4 24h6v1h-6zM12 24h1v1h-1zM14 24h11v1h-11zM28 24h2v1h-2zM32 24h1v1h-1zM36 24h5v1h-5zM0 25h1v1h-1zM2 25h1v1h-1zM9 25h2v1h-2zM14 25h1v1h-1zM17 25h1v1h-1zM19 25h2v1h-2zM22 25h4v1h-4zM28 25h2v1h-2zM31 25h1v1h-1zM33 25h1v1h-1zM37 25h1v1h-1zM39 25h1v1h-1zM42 25h1v1h-1zM44 25h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM10 26h2v1h-2zM13 26h1v1h-1zM16 26h2v1h-2zM19 26h4v1h-4zM25 26h1v1h-1zM29 26h1v1h-1zM36 26h1v1h-1zM38 26h1v1h-1zM42 26h1v1h-1zM44 26h1v1h-1zM0 27h3v1h-3zM7 27h2v1h-2zM12 27h4v1h-4zM17 27h4v1h-4zM22 27h2v1h-2zM28 27h2v1h-2zM31 27h2v1h-2zM34 27h3v1h-3zM38 27h1v1h-1zM41 27h1v1h-1zM44 27h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM9 28h1v1h-1zM12 28h1v1h-1zM14 28h1v1h-1zM17 28h1v1h-1zM20 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM28 28h1v1h-1zM30 28h1v1h-1zM32 28h1v1h-1zM35 28h1v1h-1zM37 28h1v1h-1zM43 28h2v1h-2zM1 29h1v1h-1zM3 29h3v1h-3zM8 29h1v1h-1zM10 29h1v1h-1zM12 29h1v1h-1zM16 29h1v1h-1zM20 29h1v1h-1zM22 29h2v1h-2zM25 29h1v1h-1zM27 29h3v1h-3zM31 29h2v1h-2zM36 29h1v1h-1zM38 29h2v1h-2zM41 29h1v1h-1zM44 29h1v1h-1zM0 30h2v1h-2zM4 30h3v1h-3zM13 30h1v1h-1zM16 30h1v1h-1zM18 30h1v1h-1zM20 30h1v1h-1zM23 30h3v1h-3zM27 30h1v1h-1zM29 30h1v1h-1zM33 30h1v1h-1zM35 30h6v1h-6zM42 30h1v1h-1zM44 30h1v1h-1zM0 31h1v1h-1zM12 31h1v1h-1zM15 31h1v1h-1zM18 31h8v1h-8zM27 31h2v1h-2zM30 31h4v1h-4zM35 31h2v1h-2zM38 31h1v1h-1zM41 31h1v1h-1zM43 31h1v1h-1zM2 32h3v1h-3zM6 32h2v1h-2zM10 32h1v1h-1zM14 32h1v1h-1zM18 32h1v1h-1zM20 32h1v1h-1zM22 32h2v1h-2zM25 32h1v1h-1zM28 32h1v1h-1zM30 32h1v1h-1zM32 32h1v1h-1zM34 32h2v1h-2zM39 32h1v1h-1zM43 32h2v1h-2zM1 33h1v1h-1zM3 33h1v1h-1zM5 33h1v1h-1zM7 33h2v1h-2zM10 33h2v1h-2zM13 33h2v1h-2zM17 33h1v1h-1zM19 33h2v1h-2zM22 33h4v1h-4zM28 33h2v1h-2zM32 33h2v1h-2zM35 33h3v1h-3zM39 33h1v1h-1zM41 33h4v1h-4zM4 34h1v1h-1zM6 34h1v1h-1zM14 34h1v1h-1zM19 34h1v1h-1zM21 34h2v1h-2zM27 34h3v1h-3zM33 34h1v1h-1zM35 34h2v1h-2zM38 34h1v1h-1zM40 34h2v1h-2zM44 34h1v1h-1zM1 35h4v1h-4zM9 35h1v1h-1zM14 35h2v1h-2zM18 35h2v1h-2zM21 35h1v1h-1zM23 35h1v1h-1zM25 35h1v1h-1zM28 35h4v1h-4zM35 35h1v1h-1zM37 35h4v1h-4zM43 35h1v1h-1zM0 36h1v1h-1zM3 36h2v1h-2zM6 36h1v1h-1zM8 36h3v1h-3zM14 36h2v1h-2zM17 36h10v1h-10zM28 36h1v1h-1zM32 36h2v1h-2zM35 36h6v1h-6zM44 36h1v1h-1zM8 37h1v1h-1zM11 37h4v1h-4zM17 37h2v1h-2zM20 37h1v1h-1zM24 37h1v1h-1zM27 37h3v1h-3zM31 37h1v1h-1zM33 37h1v1h-1zM35 37h2v1h-2zM40 37h2v1h-2zM44 37h1v1h-1zM0 38h7v1h-7zM8 38h1v1h-1zM10 38h3v1h-3zM15 38h3v1h-3zM20 38h1v1h-1zM22 38h1v1h-1zM24 38h5v1h-5zM31 38h1v1h-1zM36 38h1v1h-1zM38 38h1v1h-1zM40 38h5v1h-5zM0 39h1v1h-1zM6 39h1v1h-1zM11 39h5v1h-5zM17 39h1v1h-1zM19 39h2v1h-2zM24 39h3v1h-3zM28 39h2v1h-2zM31 39h3v1h-3zM35 39h2v1h-2zM40 39h2v1h-2zM43 39h1v1h-1zM0 40h1v1h-1zM2 40h3v1h-3zM6 40h1v1h-1zM9 40h1v1h-1zM11 40h1v1h-1zM13 40h1v1h-1zM19 40h6v1h-6zM28 40h1v1h-1zM30 40h3v1h-3zM36 40h5v1h-5zM0 41h1v1h-1zM2 41h3v1h-3zM6 41h1v1h-1zM9 41h1v1h-1zM13 41h3v1h-3zM17 41h1v1h-1zM19 41h1v1h-1zM23 41h1v1h-1zM25 41h1v1h-1zM27 41h1v1h-1zM29 41h1v1h-1zM31 41h1v1h-1zM36 41h3v1h-3zM40 41h1v1h-1zM43 41h2v1h-2zM0 42h1v1h-1zM2 42h3v1h-3zM6 42h1v1h-1zM8 42h1v1h-1zM12 42h1v1h-1zM14 42h1v1h-1zM16 42h1v1h-1zM18 42h2v1h-2zM22 42h1v1h-1zM24 42h1v1h-1zM27 42h2v1h-2zM33 42h1v1h-1zM36 42h1v1h-1zM38 42h1v1h-1zM40 42h2v1h-2zM44 42h1v1h-1zM0 43h1v1h-1zM6 43h1v1h-1zM10 43h3v1h-3zM18 43h1v1h-1zM20 43h2v1h-2zM23 43h3v1h-3zM28 43h1v1h-1zM31 43h4v1h-4zM37 43h1v1h-1zM41 43h1v1h-1zM0 44h7v1h-7zM8 44h1v1h-1zM17 44h1v1h-1zM19 44h2v1h-2zM22 44h3v1h-3zM26 44h1v1h-1zM28 44h1v1h-1zM31 44h2v1h-2zM37 44h1v1h-1zM40 44h1v1h-1zM44 44h1v1h-1z"/></svg>
+      <div><strong>Next: your first week.</strong> Scan for the setup checklist and the gear I use, or go to rivianresource.com/first-week.<br>This checklist: rivianresource.com/delivery</div>
+    </div>
   </div><!-- /main-col -->
   <div class="undo-toast" id="undoToast" role="status" aria-live="polite"><span id="undoMsg">Checklist reset.</span><button type="button" onclick="undoReset()">Undo</button></div>
   <!-- ══════════════════════════════════
@@ -1385,7 +1440,7 @@
   }
 
   const MODEL_HINTS = {
-    all: 'Showing all items. Pick your model to hide checks that don’t apply to it.',
+    all: 'Pick your model to hide checks that don’t apply.',
     r1t: 'R1T (truck): includes the tonneau cover and gear tunnel checks.',
     r1s: 'R1S (SUV): tonneau and gear tunnel checks are hidden; third-row/liftgate checks apply.',
     r2:  'R2: R1-only recalls and equipment (gear tunnel, tonneau, air suspension) are hidden, and R2-specific checks are included.'
@@ -1421,7 +1476,7 @@
     // Critical items for the chosen model, with a rough time (the full 43 take about 40 minutes)
     const critN = [...document.querySelectorAll('.checklist-item')].filter(it => itemMatches(it, currentModel) && it.querySelector('.badge-critical')).length;
     const cc = document.getElementById('critCount');
-    if (cc) cc.textContent = critN ? ' (' + critN + ' items, about ' + Math.max(5, Math.round(critN * 0.9 / 5) * 5) + ' minutes)' : '';
+    if (cc) cc.textContent = critN ? ' (' + critN + ', about ' + Math.max(5, Math.round(critN * 0.9 / 5) * 5) + ' minutes)' : '';
     syncUrl();
     const itemsStat = document.getElementById('itemsStat');
     if (itemsStat) itemsStat.textContent = totalVisible;
@@ -1471,6 +1526,29 @@
     try { window.print(); } catch (e) {}
   }
 
+  // Share with a tagged link, so shared visits show up in Analytics instead of counting as Direct.
+  function shareChecklist() {
+    const url = 'https://www.rivianresource.com/delivery/?' + (currentModel !== 'all' ? 'model=' + currentModel + '&' : '') +
+      'utm_source=share_button&utm_medium=referral&utm_campaign=delivery_checklist';
+    const name = currentModel === 'all' ? 'Rivian' : 'Rivian ' + currentModel.toUpperCase();
+    const label = document.getElementById('shareLabel');
+    const say = t => { label.textContent = t; setTimeout(() => { label.textContent = 'Share'; }, 2500); };
+    const sent = method => { if (typeof gtag === 'function') gtag('event', 'share', { method: method, content_type: 'delivery_checklist', item_id: currentModel }); };
+    const copied = () => { say('Link copied'); sent('copy'); };
+    const copy = () => {
+      const old = () => {
+        const ta = document.createElement('textarea'); ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+        ta.remove(); if (ok) copied(); else say('Copy failed');
+      };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(copied, old); else old();
+    };
+    if (navigator.share) navigator.share({ title: name + ' delivery checklist', url: url }).then(() => sent('share_sheet'), e => { if (!e || e.name !== 'AbortError') copy(); });
+    else copy();
+  }
+  document.getElementById('before-pickup').addEventListener('toggle', e => { if (e.target.open && typeof gtag === 'function') gtag('event', 'before_pickup_open', { model: currentModel }); });
+
   function applyModelFilter(model) {
     currentModel = model;
     document.querySelectorAll('.model-btn').forEach(b =>
@@ -1480,7 +1558,7 @@
     if (hint) hint.dataset.model = model;
     if (hint) hint.textContent = MODEL_HINTS[model] || '';
     const pl = document.getElementById('printTopLabel');
-    if (pl) pl.textContent = model === 'all' ? 'Print checklist' : 'Print ' + model.toUpperCase() + ' checklist';
+    if (pl) pl.textContent = model === 'all' ? 'Print' : 'Print ' + model.toUpperCase() + ' list';
     recompute();
   }
 
@@ -1629,24 +1707,6 @@
     c.appendChild(b); c.appendChild(n); c.appendChild(pn);
   });
 
-  // Affiliate click tracking: where on the page the click happened (inline pick vs. shopping list).
-  document.addEventListener('click', e => {
-    const a = e.target.closest('a[rel~="sponsored"]');
-    if (!a || typeof gtag !== 'function') return;
-    const inline = !!a.closest('.checklist-item');
-    let product = '';
-    if (inline) {
-      const pick = a.closest('.check-pick');
-      const label = a.closest('.checklist-item').querySelector('.check-label');
-      product = (pick ? pick.textContent.replace(/^[^:]*:/, '').split(/—|·/)[0].trim() : '') || (label ? label.textContent.trim() : '');
-      if (/^(Amazon|R1|R2)$/.test(product) && label) product = label.textContent.trim();
-    } else {
-      const n = a.closest('.fb-item') && a.closest('.fb-item').querySelector('.fb-name');
-      product = n ? n.firstChild.textContent.trim() : '';
-    }
-    if (a.dataset.product) product = a.dataset.product;
-    gtag('event', 'affiliate_click', { placement: inline ? 'inline' : 'list', product: product, link_text: a.textContent.trim(), page: location.pathname });
-  }, true);
   restoreState();
   applyIssues();
   applyModelFilter('all');
