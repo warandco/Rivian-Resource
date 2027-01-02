@@ -21,10 +21,6 @@
     <loc>https://www.rivianresource.com/delivery/</loc>
     <priority>0.8</priority>
   </url>
-  <url>
-    <loc>https://www.rivianresource.com/r2-delivery-checklist/</loc>
-    <priority>0.8</priority>
-  </url>
 
   <url>
     <loc>https://www.rivianresource.com/first-week/</loc>
